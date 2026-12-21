@@ -114,6 +114,13 @@ internal static partial class Program
         toggle.IsChecked=false;
         Check(!idleDisabled,"iPad releases the idle timer when switched off");
         toggle.IsChecked=true;
+        Click("Publishing");
+        var deviceName=stage.GetVisualDescendants().OfType<TextBox>().Single(t=>AutomationProperties.GetName(t)=="Device name");
+        Check(deviceName.Text!.StartsWith("iPad ") && new ApprovedDevices(profile).TabletName()==deviceName.Text,
+            "tablet generates a persistent friendly name for sharing");
+        deviceName.Text="David’s iPad";
+        Click("Save name");
+        Check(new ApprovedDevices(profile).TabletName()=="David’s iPad","tablet saves a custom name for Bonjour");
         Click("Close");
         Click("Edit");
         Capture("ipad-editor");
@@ -252,11 +259,17 @@ internal static partial class Program
         Click("Exit full screen");
         if (network)
         {
-            using var publisher=new Publisher(new Library(profile).Last,IPAddress.Loopback,approve:AllowTestJoin);
+            string? requestedBy=null;
+            using var publisher=new Publisher(new Library(profile).Last,IPAddress.Loopback,approve:(request,token)=>
+            {
+                requestedBy=request.Device;
+                return AllowTestJoin(request,token);
+            });
             Click("Join"); Click("Enter address");
             stage.GetVisualDescendants().OfType<TextBox>().Single(t=>t.IsEffectivelyVisible).Text=$"127.0.0.1:{publisher.Port}";
             Click("Request to join");
             WaitFor(()=>ButtonNamed("Leave")!=null,"tablet joins a group");
+            Check(requestedBy=="David’s iPad","join request uses the saved tablet name");
             publisher.Local(new(null,1,ControlProjector:true));
             publisher.Local(new(null,1,Cue:ProjectionCue.From(selected)));
             WaitFor(()=>display.Lyrics==selected.Section.Lyrics,"another controller drives the iPad external screen");

@@ -32,7 +32,7 @@ public record ApprovedDevice(string Fingerprint,string Device,string Access,stri
 public record SavedPublisher(string Fingerprint,string Name,bool Sync,bool SongsOnly=false);
 public enum PublishMode { Playlist, Library, Everything, Musician, Editor }
 internal record SharingPreferences(ApprovedDevice[] Devices,SavedPublisher[] Publishers,
-    PublishMode Mode=PublishMode.Playlist,string? Container=null);
+    PublishMode Mode=PublishMode.Playlist,string? Container=null,string? TabletName=null);
 
 public sealed class ApprovedDevices
 {
@@ -44,6 +44,7 @@ public sealed class ApprovedDevices
     public string? Warning { get; private set; }
     public PublishMode Mode { get; private set; }
     public string? Container { get; private set; }
+    private string? tabletName;
     public ApprovedDevice[] All { get { lock (gate) return [..entries]; } }
     public SavedPublisher[] Publishers { get { lock (gate) return [..publishers]; } }
 
@@ -63,6 +64,7 @@ public sealed class ApprovedDevices
             publishers=saved.Publishers;
             Mode=saved.Mode;
             Container=saved.Container;
+            tabletName=saved.TabletName;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
@@ -105,10 +107,35 @@ public sealed class ApprovedDevices
         lock (gate) Save(entries,publishers,mode,container);
     }
 
-    private void Save(ApprovedDevice[] next,SavedPublisher[] choices) => Save(next,choices,Mode,Container);
-    private void Save(ApprovedDevice[] next,SavedPublisher[] choices,PublishMode mode,string? container)
+    public string TabletName()
     {
-        Library.Write(path,JsonSerializer.Serialize(new SharingPreferences(next,choices,mode,container),WireJson.Default.SharingPreferences));
+        lock (gate)
+        {
+            if (tabletName!=null) return tabletName;
+            var name="iPad "+Guid.NewGuid().ToString("N")[..4].ToUpperInvariant();
+            Save(entries,publishers,Mode,Container,name);
+            return name;
+        }
+    }
+
+    public void RenameTablet(string name)
+    {
+        name=name.Trim();
+        // A Bonjour instance label has 63 bytes including our prefix and certificate pin.
+        if (name.Length==0 || name.Equals("localhost",StringComparison.OrdinalIgnoreCase) ||
+            name.Any(c=>!char.IsLetterOrDigit(c) && c is not (' ' or '-' or '_' or '\'' or '’')))
+            throw new ArgumentException("Choose a device name using letters, numbers, spaces, hyphens, underscores or apostrophes.");
+        if (System.Text.Encoding.UTF8.GetByteCount(name)>34)
+            throw new ArgumentException("Please choose a shorter device name.");
+        lock (gate) Save(entries,publishers,Mode,Container,name);
+    }
+
+    private void Save(ApprovedDevice[] next,SavedPublisher[] choices) => Save(next,choices,Mode,Container);
+    private void Save(ApprovedDevice[] next,SavedPublisher[] choices,PublishMode mode,string? container,string? name=null)
+    {
+        name??=tabletName;
+        Library.Write(path,JsonSerializer.Serialize(new SharingPreferences(next,choices,mode,container,name),WireJson.Default.SharingPreferences));
+        tabletName=name;
         entries=next;
         publishers=choices;
         Mode=mode;

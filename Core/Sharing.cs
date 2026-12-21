@@ -112,7 +112,7 @@ public sealed class Publisher : IDisposable
     private async Task<bool> Admit(TcpClient socket,string? device,string? identity,CancellationToken token)
     {
         if (socket.Client.RemoteEndPoint is not IPEndPoint remote) return false;
-        string name=new((device??"").Where(c=>char.IsLetterOrDigit(c) || c is ' ' or '-' or '_').Take(48).ToArray());
+        string name=new((device??"").Where(c=>char.IsLetterOrDigit(c) || c is ' ' or '-' or '_' or '\'' or '’').Take(48).ToArray());
         string access=grant!=null ? grant.Editor ? "Playlist and Azure editor access" : "Playlist and Azure read access"
             : songsOnly ? "Two-way local song sync only"
             : catalog!=null ? "Playlist and two-way local library sync" : "Playlist only";
@@ -350,7 +350,7 @@ public sealed class Publisher : IDisposable
     }
 }
 
-public sealed class Peer(string? profile=null) : IDisposable
+public sealed class Peer(string? profile=null, string? deviceName=null) : IDisposable
 {
     private readonly TcpClient socket = new() { NoDelay = true };
     private X509Certificate2? identity;
@@ -403,7 +403,7 @@ public sealed class Peer(string? profile=null) : IDisposable
         },timeout.Token);
         if (tls.RemoteCertificate is X509Certificate2 server) PublisherId=JoinIdentity.Id(server);
         timeout.CancelAfter(TimeSpan.FromSeconds(70));
-        await Frame.Send(channel,new Request(Environment.MachineName,0,Live:Changed!=null),WireJson.Default.Request,timeout.Token);
+        await Frame.Send(channel,new Request(deviceName ?? Environment.MachineName,0,Live:Changed!=null),WireJson.Default.Request,timeout.Token);
         awaitingApproval?.Invoke();
         Reply result;
         try { result=await Frame.Read(channel,WireJson.Default.Reply,timeout.Token); }

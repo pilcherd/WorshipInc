@@ -406,6 +406,27 @@ public sealed partial class Stage
     private void PublishingSettings()
     {
         var options = new StackPanel { Spacing=10 };
+        if (SingleView)
+        {
+            string current;
+            try { current=approvals.TabletName(); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Fail(ex); return; }
+            var name=new TextBox { Text=current,MaxLength=34,Watermark="e.g. David’s iPad" };
+            Avalonia.Automation.AutomationProperties.SetName(name,"Device name");
+            var save=Btn("Save name",()=>
+            {
+                try
+                {
+                    approvals.RenameTablet(name.Text ?? "");
+                    if (publisher!=null) Advertise(publisher);
+                    Settings();
+                }
+                catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException) { Fail(ex); }
+            });
+            options.Children.Add(Text("Device name",17,bold:true));
+            options.Children.Add(Layout("Auto","*,8,Auto",(name,0,0),(save,0,2)));
+            options.Children.Add(Explanation("People on your local network see this name when you publish or request to join."));
+        }
         options.Children.Add(Explanation("Choose what Publish shares next time. Private songs and private playlists always stay on this device."));
         void Option(PublishMode mode,bool enabled=true)
         {
@@ -476,20 +497,26 @@ public sealed partial class Stage
                 Send(new(null,version,ControlProjector:true));
             }
             else Poll();
-            var name=NearbyPublishers.ThisDevice;
-            advertisement = new PlaylistAdvertisement($"Worship Inc {name}-{publisher.Fingerprint}",publisher.Port,
-                TimeProvider.System,Discovery.Create,LanAddress.Current);
-            advertisement.Changed += () =>
-            {
-                UpdateGroupLabel();
-                if (groupHeading!=null) groupHeading.Text=GroupStatus;
-                if (addressLabel!=null) addressLabel.Text=PublishingAddresses();
-            };
-            advertisement.Start();
+            Advertise(host);
         }
         catch (Exception ex) { StopGroup(); Fail(ex); }
         // The initial local exchange already drew the shared playlist.
         if (!Online || version==0) Draw();
+    }
+
+    private void Advertise(Publisher host)
+    {
+        var name=SingleView ? approvals.TabletName() : NearbyPublishers.ThisDevice;
+        advertisement?.Dispose();
+        advertisement = new PlaylistAdvertisement($"Worship Inc {name}-{host.Fingerprint}",host.Port,
+            TimeProvider.System,Discovery.Create,LanAddress.Current);
+        advertisement.Changed += () =>
+        {
+            UpdateGroupLabel();
+            if (groupHeading!=null) groupHeading.Text=GroupStatus;
+            if (addressLabel!=null) addressLabel.Text=PublishingAddresses();
+        };
+        advertisement.Start();
     }
 
     private void StopGroup()
@@ -535,8 +562,9 @@ public sealed partial class Stage
         HoverHint.SetTip(groupLabel,title);
     }
 
-    private string PublishingAddresses() => publisher==null ? "" : string.Join("\n",LanAddress.Current().Take(3)
-        .Select(lan=>$"{lan.Adapter}   {lan.Address}:{publisher.Port}").DefaultIfEmpty($"localhost:{publisher.Port}"));
+    private string PublishingAddresses() => publisher==null ? "" :
+        (SingleView ? approvals.TabletName()+"\n" : "") + string.Join("\n",LanAddress.Current().Take(3)
+        .Select(lan=>$"{lan.Adapter}   {lan.Address}:{publisher.Port}").DefaultIfEmpty("Waiting for a local network…"));
 
     private void ToggleLead()
     {
@@ -743,7 +771,7 @@ public sealed partial class Stage
         {
             if (closed || joining) return;
             var current=nearby.Rooms.ToArray();
-            status.Text=current.Length==0 ? "Looking for nearby publishers…" : "Select a computer to join its playlist.";
+            status.Text=current.Length==0 ? "Looking for nearby publishers…" : "Select a device to join its playlist.";
             if (found.Children.Select(b=>b.Tag).SequenceEqual(current)) return;
             found.Children.Clear();
             foreach (var room in current)
@@ -788,7 +816,7 @@ public sealed partial class Stage
         async Task Join(string host,int port,string? fingerprint,string? device=null)
         {
             if (closed || joining) return;
-            var client=new Peer(profile);
+            var client=new Peer(profile,SingleView ? approvals.TabletName() : null);
             client.Changed+=()=>Dispatcher.UIThread.Post(()=>{ if (peer==client) RefreshLive(); });
             try
             {
