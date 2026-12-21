@@ -29,7 +29,16 @@ cp "$work/profile.mobileprovision" "$profile"
 security create-keychain -p "$password" "$keychain"
 security set-keychain-settings -lut 3600 "$keychain"
 security unlock-keychain -p "$password" "$keychain"
-security import "$work/cert.p12" -P "$IOS_P12_PASSWORD" -T /usr/bin/codesign -k "$keychain"
+# macOS 26 can report a password error when inferring the PKCS#12 format.
+if ! security import "$work/cert.p12" -P "$IOS_P12_PASSWORD" -t cert -f pkcs12 \
+    -T /usr/bin/codesign -k "$keychain"; then
+    if openssl pkcs12 -in "$work/cert.p12" -passin env:IOS_P12_PASSWORD -noout >/dev/null 2>&1; then
+        echo "::error::OpenSSL accepted the runner's P12 and password. macOS Keychain could not import the file."
+    else
+        echo "::error::OpenSSL also failed to read the P12. Check IOS_P12_BASE64, IOS_P12_PASSWORD and the P12 export format."
+    fi
+    exit 1
+fi
 unset IOS_P12_BASE64 IOS_P12_PASSWORD IOS_PROFILE_BASE64
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
 security list-keychains -d user -s "$keychain"
