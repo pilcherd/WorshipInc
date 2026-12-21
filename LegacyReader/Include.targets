@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <!-- The Windows-only reader is outside the cross-platform solution. Keep its build configuration. -->
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and !$(RuntimeIdentifier.StartsWith('osx'))">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)LegacyReader.csproj" ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" Private="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />
+  </ItemGroup>
+  <Target Name="IncludeLegacyReader" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveProjectReferences"
+          Condition="$([MSBuild]::IsOSPlatform('Windows')) and !$(RuntimeIdentifier.StartsWith('osx'))">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)bin/$(Configuration)/net48/LegacyReader.exe')"
+           Text="The Windows first-run importer is missing from the build." />
+    <ItemGroup>
+      <_LegacyFile Include="$(MSBuildThisFileDirectory)bin/$(Configuration)/net48/**/*" Exclude="$(MSBuildThisFileDirectory)bin/$(Configuration)/net48/**/*.pdb" />
+      <Content Include="@(_LegacyFile)"
+               Link="Legacy/%(_LegacyFile.RecursiveDir)%(_LegacyFile.Filename)%(_LegacyFile.Extension)" CopyToOutputDirectory="PreserveNewest"
+               CopyToPublishDirectory="PreserveNewest"/>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>UIDeviceFamily</key><array><integer>2</integer></array>
+  <key>XSAppIconAssets</key><string>Assets.xcassets/AppIcon.appiconset</string>
+  <key>UILaunchScreen</key><dict/>
+  <key>UIApplicationSceneManifest</key>
+  <dict>
+    <key>UIApplicationSupportsMultipleScenes</key><true/>
+    <key>UISceneConfigurations</key>
+    <dict>
+      <key>UIWindowSceneSessionRoleApplication</key>
+      <array><dict>
+        <key>UISceneConfigurationName</key><string>Operator</string>
+        <key>UISceneDelegateClassName</key><string>WorshipOperatorScene</string>
+      </dict></array>
+      <key>UIWindowSceneSessionRoleExternalDisplay</key>
+      <array><dict>
+        <key>UISceneConfigurationName</key><string>Lyrics</string>
+        <key>UISceneDelegateClassName</key><string>WorshipLyricsScene</string>
+      </dict></array>
+      <key>UIWindowSceneSessionRoleExternalDisplayNonInteractive</key>
+      <array><dict>
+        <key>UISceneConfigurationName</key><string>Lyrics</string>
+        <key>UISceneDelegateClassName</key><string>WorshipLyricsScene</string>
+      </dict></array>
+    </dict>
+  </dict>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Find and share Worship Inc playlists with other musicians on your Wi-Fi.</string>
+  <key>NSBonjourServices</key><array><string>_worshipinc._tcp</string></array>
+</dict>
+</plist>

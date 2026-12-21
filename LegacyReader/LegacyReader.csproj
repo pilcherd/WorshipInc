@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <PackageReference Include="Microsoft.SqlServer.Compact" Version="4.0.8876.1" GeneratePathProperty="true" PrivateAssets="all"/>
+    <Content Include="$(PkgMicrosoft_SqlServer_Compact)/NativeBinaries/amd64/**/*"
+             Link="amd64/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(PkgMicrosoft_SqlServer_Compact)/SQLCE_EULA_ENU.rtf" Link="SQLCE_EULA_ENU.rtf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

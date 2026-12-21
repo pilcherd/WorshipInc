@@ -1,0 +1,160 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Worship.App" RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Client/Phosphor.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <SolidColorBrush x:Key="Accent">#08786E</SolidColorBrush>
+      <SolidColorBrush x:Key="Ink">#192C41</SolidColorBrush>
+      <SolidColorBrush x:Key="Mint">#65E4CC</SolidColorBrush>
+      <SolidColorBrush x:Key="SidebarDisabledInk">#B3C6D9</SolidColorBrush>
+      <StreamGeometry x:Key="ph-playlists">M2 4H17V6H2Z M2 10H12V12H2Z M2 16H9V18H2Z M17 10L23 8V10L19 11.4V18A4 3.5 0 1 1 17 15Z</StreamGeometry>
+      <StreamGeometry x:Key="ph-clipboard-plus">F0 M0 0h0 M24 24h0 M8 3V2H16V3H19Q21 3 21 5V20Q21 22 19 22H5Q3 22 3 20V5Q3 3 5 3Z M8 5H5V20H19V5H16V8H8Z M10 4V6H14V4Z M11 10H13V13H16V15H13V18H11V15H8V13H11Z</StreamGeometry>
+      <!-- Two views of the same lyric sheet. The filled band marks a single section. -->
+      <StreamGeometry x:Key="ph-verse-only">F0 M0 0h0 M24 24h0 M4 2H20V22H4Z M6 4V20H18V4Z M8 6H16V7.5H8Z M3 9H21V15H3Z M8 16.5H16V18H8Z</StreamGeometry>
+      <StreamGeometry x:Key="ph-whole-song">F0 M0 0h0 M24 24h0 M4 2H20V22H4Z M6 4V20H18V4Z M8 6H16V8H8Z M8 9.5H16V11.5H8Z M8 13H16V15H8Z M8 16.5H16V18.5H8Z</StreamGeometry>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#08786E"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Icon" Value="avares://Client/worshipinc_icon.ico" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="{StaticResource Accent}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="MinHeight" Value="42"/>
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Button.light">
+      <Setter Property="Background" Value="#F5F8FB"/>
+      <Setter Property="BorderBrush" Value="#DEE6EE"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    </Style>
+    <Style Selector="Button.night">
+      <Setter Property="Background" Value="#16FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#22FFFFFF"/>
+      <Setter Property="Foreground" Value="#F4FAFF"/>
+    </Style>
+    <Style Selector="Button.mint">
+      <Setter Property="Background" Value="{StaticResource Mint}"/>
+      <Setter Property="Foreground" Value="#093A3A"/>
+    </Style>
+    <Style Selector="ToggleButton.role">
+      <Setter Property="Background" Value="#F5F8FB"/>
+      <Setter Property="BorderBrush" Value="#D9E2EB"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="ToggleButton.role.sidebar">
+      <Setter Property="Background" Value="#16FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="ToggleButton.role:checked">
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="ToggleButton.role:checked PathIcon, ToggleButton.role.sidebar PathIcon, ToggleButton.role:pointerover PathIcon">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="ToggleButton.role:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#365368"/>
+      <Setter Property="TextElement.Foreground" Value="White"/>
+    </Style>
+    <Style Selector="ToggleButton.role:checked:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#09645F"/>
+    </Style>
+    <Style Selector="ToggleButton.role.sidebar:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#660D1C2E"/>
+      <Setter Property="BorderBrush" Value="#22FFFFFF"/>
+      <Setter Property="TextElement.Foreground" Value="{StaticResource SidebarDisabledInk}"/>
+    </Style>
+    <Style Selector="ToggleButton.role.sidebar:disabled PathIcon">
+      <Setter Property="Foreground" Value="{StaticResource SidebarDisabledInk}"/>
+    </Style>
+    <Style Selector="Button.track">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="MinHeight" Value="46"/>
+    </Style>
+    <Style Selector="Button.track.current">
+      <Setter Property="Background" Value="#3835DBBE"/>
+      <Setter Property="BorderBrush" Value="#7657DCC8"/>
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="#BA3646"/>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#09645F"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="TextElement.Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.light:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#E4F4F1"/>
+      <Setter Property="TextElement.Foreground" Value="#075F59"/>
+      <Setter Property="BorderBrush" Value="#9BD7CD"/>
+    </Style>
+    <Style Selector="Button.mint:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#91F1DF"/>
+      <Setter Property="TextElement.Foreground" Value="#093A3A"/>
+    </Style>
+    <Style Selector="Button.night:pointerover /template/ ContentPresenter, Button.track:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#365368"/>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#9F2B3A"/>
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#104E50"/>
+      <Setter Property="TextElement.Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#EFF3F7"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="TextElement.Foreground" Value="#8796A8"/>
+    </Style>
+    <Style Selector="Button.night:disabled /template/ ContentPresenter, Button.mint:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#0BFFFFFF"/>
+      <Setter Property="TextElement.Foreground" Value="#8194A9"/>
+    </Style>
+    <Style Selector="Button.track:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button PathIcon">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.light PathIcon, Button.mint PathIcon">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    </Style>
+    <Style Selector="Button:pressed PathIcon">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button:disabled PathIcon">
+      <Setter Property="Foreground" Value="#8294A8"/>
+    </Style>
+    <Style Selector="ListBox.songs ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="5,0"/>
+      <Setter Property="Margin" Value="0"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="BorderBrush" Value="#CBD7E2"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="MinHeight" Value="42"/>
+    </Style>
+  </Application.Styles>
+</Application>

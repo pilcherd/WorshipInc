@@ -424,3 +424,25 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Worship Inc local builds and signing material
+bin/
+obj/
+.vs/
+*.user
+*.local/
+artifacts/
+*.p8
+*.mobileprovision
+*.p12
+*.pem
+*.cer
+*.key
+.env
+.env.*
+*.sdf
+*.wipl
+*.ipa
+*.xcarchive/
+!Desktop/Properties/PublishProfiles/WindowsX64.pubxml
+!Desktop/Properties/PublishProfiles/WindowsArm64.pubxml
