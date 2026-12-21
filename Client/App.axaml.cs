@@ -155,7 +155,8 @@ public partial class App : Application
             try
             {
                 var library = await Task.Run(() => new Library(path));
-                view.Child = new Stage(path,library) { SingleView = true, TabletDisplay=display, TabletAwake=awake };
+                var stage = new Stage(path,library) { SingleView = true, TabletDisplay=display, TabletAwake=awake };
+                view.Child = new TabletViewport(stage);
             }
             catch (Exception ex)
             {

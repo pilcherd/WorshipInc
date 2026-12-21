@@ -2,6 +2,7 @@ using System.Net;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -171,6 +172,78 @@ internal static partial class Program
         window.Width=1024;
         window.Height=724;
         CheckChartFit(window,"single view refits after rotation to landscape");
+        var viewport=root.GetVisualDescendants().OfType<TabletViewport>().Single();
+        var keyboard=new Rect(0,350,1024,374);
+        void Layout()
+        {
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+        }
+        bool Visible(TextBox box)
+        {
+            var y=box.TranslatePoint(default,window)!.Value.Y;
+            return y>=0 && y+box.Bounds.Height<=keyboard.Top;
+        }
+        Click("Join"); Click("Enter address");
+        var address=stage.GetVisualDescendants().OfType<TextBox>().Single(t=>t.IsEffectivelyVisible);
+        address.Focus();
+        Layout();
+        Check(!Visible(address),"landscape keyboard would cover the publisher address");
+        viewport.SetKeyboard(keyboard);
+        Layout();
+        Check(Visible(address) && address.IsFocused,"iPad scrolls the focused network address above the keyboard");
+        var position=stage.TranslatePoint(default,window)!.Value.Y;
+        window.MouseWheel(new Point(80,200),new Vector(0,-2));
+        Layout();
+        Check(stage.TranslatePoint(default,window)!.Value.Y<position,"operator can scroll the whole tablet view with keyboard open");
+        viewport.SetKeyboard(new Rect(0,210,1024,514));
+        Layout();
+        Check(address.TranslatePoint(new Point(0,address.Bounds.Height),window)!.Value.Y<=210,
+            "keyboard height changes keep the address visible");
+        viewport.SetKeyboard(default);
+        Layout();
+        Check(stage.TranslatePoint(default,window)!.Value.Y==0,"hiding the keyboard restores the operator view");
+        Click("Close");
+        Click("Edit");
+        Layout();
+        var lyrics=stage.GetVisualDescendants().OfType<TextBox>().Where(t=>t.IsEffectivelyVisible &&
+            AutomationProperties.GetName(t)=="Lyrics").ToArray();
+        var low=lyrics.Where(t=>t.TranslatePoint(default,window)!.Value.Y<600)
+            .MaxBy(t=>t.TranslatePoint(default,window)!.Value.Y)!;
+        low.Focus();
+        Layout();
+        viewport.SetKeyboard(keyboard);
+        Layout();
+        Check(Visible(low) && low.IsFocused,"iPad keeps the selected lyric visible while editing");
+        var high=lyrics.MinBy(t=>t.TranslatePoint(default,window)!.Value.Y)!;
+        high.Focus();
+        Layout();
+        Check(Visible(high) && high.IsFocused,"switching fields with the keyboard open scrolls back up");
+        var floating=new Rect(high.TranslatePoint(default,window)!.Value.X,10,310,240);
+        viewport.SetKeyboard(floating);
+        Layout();
+        Check(high.TranslatePoint(default,window)!.Value.Y>=floating.Bottom,
+            "editing moves below a floating keyboard near the top of the screen");
+        viewport.SetKeyboard(default);
+        Layout();
+        Click("ChordPro");
+        var source=stage.GetVisualDescendants().OfType<TextBox>().Single(t=>t.IsEffectivelyVisible &&
+            AutomationProperties.GetName(t)=="ChordPro source");
+        source.Focus();
+        source.CaretIndex=0;
+        viewport.SetKeyboard(keyboard);
+        Layout();
+        source.CaretIndex=source.Text!.Length;
+        Layout();
+        var presenter=source.GetVisualDescendants().OfType<TextPresenter>().First();
+        var cursor=presenter.TextLayout.HitTestTextPosition(presenter.CaretIndex);
+        var caretBottom=presenter.TranslatePoint(cursor.BottomLeft,window)!.Value.Y;
+        Check(caretBottom>0 && caretBottom<=keyboard.Top,"iPad follows the caret through multiline ChordPro");
+        viewport.SetKeyboard(default);
+        Layout();
+        Click("Cancel edit");
         Click("Full screen");
         Swipe(-150,0);
         Check(new Library(profile).Last.Index==1,"swipe left in full screen section mode changes song");

@@ -12,6 +12,13 @@ public sealed class OperatorScene : UIWindowSceneDelegate
     public override UIWindow? Window { get; set; }
     private AvaloniaView? view;
     private NSObject? registration;
+    private NSObject? keyboardFrame, keyboardHide;
+
+    private void SetKeyboard(Avalonia.Rect frame)
+    {
+        if (view?.Content is Border { Child: TabletViewport viewport })
+            viewport.SetKeyboard(frame);
+    }
 
     public override void WillConnect(UIScene scene,UISceneSession session,UISceneConnectionOptions options)
     {
@@ -28,6 +35,16 @@ public sealed class OperatorScene : UIWindowSceneDelegate
         view.InitWithController(controller);
         Window=app.Window=new UIWindow(screen) { RootViewController=controller };
         view.Content=app.MainView ??= App.MobileView(Stage.DataPath,app.Output,app.Awake);
+        // Keyboard frames are screen-relative, including in Split View and Stage Manager.
+        var center=NSNotificationCenter.DefaultCenter;
+        keyboardFrame=center.AddObserver(UIKeyboard.WillChangeFrameNotification,notification=>
+        {
+            if (view==null) return;
+            var frame=view.ConvertRectFromCoordinateSpace(UIKeyboard.FrameEndFromNotification(notification),
+                screen.Screen.CoordinateSpace);
+            SetKeyboard(new Avalonia.Rect(frame.X,frame.Y,frame.Width,frame.Height));
+        });
+        keyboardHide=center.AddObserver(UIKeyboard.WillHideNotification,_=>SetKeyboard(default));
         Window.MakeKeyAndVisible();
         if (OperatingSystem.IsIOSVersionAtLeast(27))
             registration=RegisterDisplay(controller);
@@ -53,6 +70,10 @@ public sealed class OperatorScene : UIWindowSceneDelegate
     {
         if (view==null || Window==null) return;
         AppDelegate.Current.Awake.SetActive(false);
+        keyboardFrame?.Dispose();
+        keyboardHide?.Dispose();
+        keyboardFrame=keyboardHide=null;
+        SetKeyboard(default);
         if (registration!=null)
         {
             Window.RootViewController?.PerformSelector(new Selector("unregisterSceneAccessory:"),registration);
