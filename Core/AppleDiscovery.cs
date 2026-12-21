@@ -10,6 +10,8 @@ internal sealed unsafe class AppleDiscovery : Discovery
     private volatile bool stopped;
     private readonly List<nint> services = [];
     private readonly HashSet<nint> resolved = [];
+    private readonly Dictionary<nint,(uint Index,Room Room)> queries = [];
+    private const uint Add = 2, IPv4 = 1;
     private GCHandle handle;
     public override void Browse() => Start(null, 0);
     public override void Publish(string name, int port) => Start(name, port);
@@ -39,12 +41,19 @@ internal sealed unsafe class AppleDiscovery : Discovery
                     var current = services[i];
                     status = DNSServiceProcessResult(current);
                     if (status != 0) Error(status);
-                    if (resolved.Remove(current) || status != 0)
+                    if (status != 0) resolved.Add(current);
+                }
+                // A goodbye can cancel a different query during a callback.
+                // Release handles only after processing this poll's snapshot.
+                foreach (var current in resolved)
+                {
+                    if (services.Remove(current))
                     {
-                        services.RemoveAt(i);
+                        queries.Remove(current);
                         DNSServiceRefDeallocate(current);
                     }
                 }
+                resolved.Clear();
             }
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException) { Error(-1); }
@@ -68,14 +77,21 @@ internal sealed unsafe class AppleDiscovery : Discovery
     {
         var owner = Owner(context);
         if (status != 0) { owner.Error(status); return; }
-        if ((flags & 2) == 0)
+        if (Marshal.PtrToStringUTF8(name) is not {} instance) return;
+        foreach (var (queryId, pending) in owner.queries)
+            if (pending.Index == index && pending.Room.Name == instance) owner.resolved.Add(queryId);
+        if ((flags & Add) == 0)
         {
-            if (Marshal.PtrToStringUTF8(name) is {} removed) owner.Withdraw(removed);
+            owner.Withdraw(instance);
             return;
         }
         if (owner.services.Count >= 64) return;
         status = DNSServiceResolve(out var query, 0, index, name, type, domain, &OnResolve, context);
-        if (status == 0) owner.services.Add(query);
+        if (status == 0)
+        {
+            owner.queries[query]=(index,new Room(instance,"",0));
+            owner.services.Add(query);
+        }
         else owner.Error(status);
     }
 
@@ -84,12 +100,35 @@ internal sealed unsafe class AppleDiscovery : Discovery
         ushort size, nint txt, nint context)
     {
         var owner = Owner(context);
-        owner.resolved.Add(sd);
+        if (!owner.resolved.Add(sd) || !owner.queries.TryGetValue(sd,out var pending)) return;
         if (status != 0) { owner.Error(status); return; }
-        var name = Marshal.PtrToStringUTF8(full)?.Split('.')[0].Replace(@"\032", " ") ?? "Worship Inc";
-        if (Marshal.PtrToStringUTF8(host) is {} target)
-            owner.Report(new(name, target.TrimEnd('.'), (ushort)IPAddress.NetworkToHostOrder((short)port)));
+        if (host == 0 || port == 0) return;
+        // Publishers listen on IPv4. Resolving the .local name again in TcpClient
+        // loses Bonjour's interface and can select a VPN or IPv6 address.
+        status = DNSServiceGetAddrInfo(out var query, 0, index, IPv4, host, &OnAddress, context);
+        if (status != 0) { owner.Error(status); return; }
+        owner.queries[query]=(index,pending.Room with { Port=(ushort)IPAddress.NetworkToHostOrder((short)port) });
+        owner.services.Add(query);
     }
+
+    [UnmanagedCallersOnly]
+    private static void OnAddress(nint sd, uint flags, uint index, int status, nint host, byte* address,
+        uint ttl, nint context)
+    {
+        var owner = Owner(context);
+        if (owner.resolved.Contains(sd) || !owner.queries.TryGetValue(sd,out var pending)) return;
+        if (status != 0) { owner.resolved.Add(sd); owner.Error(status); return; }
+        if ((flags & Add) == 0 || address == null || pending.Index != index) return;
+        if (WithAddress(pending.Room,new ReadOnlySpan<byte>(address,address[0])) is {} room)
+            owner.Report(room);
+    }
+
+    // Darwin sockaddr_in has a length byte, AF_INET, two port bytes and the
+    // address in network order. The service port comes from DNSServiceResolve.
+    internal static Room? WithAddress(Room service, ReadOnlySpan<byte> address) =>
+        address.Length >= 8 && address[1] == 2
+            ? service with { Host=new IPAddress(address.Slice(4,4)).ToString() }
+            : null;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Descriptor { public int Socket; public short Events, Returned; }
@@ -105,4 +144,6 @@ internal sealed unsafe class AppleDiscovery : Discovery
         string type, string domain, delegate* unmanaged<nint,uint,uint,int,nint,nint,nint,nint,void> reply, nint context);
     [DllImport(Lib)] private static extern int DNSServiceResolve(out nint sd, uint flags, uint index, nint name,
         nint type, nint domain, delegate* unmanaged<nint,uint,uint,int,nint,nint,ushort,ushort,nint,nint,void> reply, nint context);
+    [DllImport(Lib)] private static extern int DNSServiceGetAddrInfo(out nint sd, uint flags, uint index,
+        uint protocol, nint host, delegate* unmanaged<nint,uint,uint,int,nint,byte*,uint,nint,void> reply, nint context);
 }

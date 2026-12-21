@@ -827,7 +827,10 @@ public sealed partial class Stage
                 toggle.IsEnabled=manual.IsEnabled=found.IsEnabled=true;
                 Render();
                 if (ex is SocketException or TimeoutException)
-                    throw new IOException("Could not reach the publisher. Check that sharing is active and the publisher’s firewall allows Worship Inc.",ex);
+                {
+                    var reason=ex is SocketException socket ? socket.SocketErrorCode.ToString() : "Timed out";
+                    throw new IOException($"Could not reach the publisher at {host}:{port} ({reason}). Check the Wi-Fi address and port shown on the publisher in Play together.",ex);
+                }
                 throw;
             }
         }

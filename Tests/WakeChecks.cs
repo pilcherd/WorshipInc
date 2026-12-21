@@ -34,6 +34,18 @@ internal static partial class Program
 
     private static void CheckLiveBrowser(string path)
     {
+        var nearby=new NearbyPublishers();
+        nearby.BeginSweep([new LanAddress("Wi-Fi",IPAddress.Parse("192.0.2.11"),24)]);
+        var service=new Room("Worship Inc MUSIC-PC-0123456789ABCDEF","",61945);
+        var wifi=AppleDiscovery.WithAddress(service,[16,2,0,0,192,0,2,118,0,0,0,0,0,0,0,0]);
+        var vpn=AppleDiscovery.WithAddress(service,[16,2,0,0,198,51,100,2,0,0,0,0,0,0,0,0]);
+        Check(wifi==service with { Host="192.0.2.118" } && vpn==service with { Host="198.51.100.2" },
+            "Apple address conversion keeps the service port and certificate pin");
+        Check(nearby.Found(vpn!) && nearby.Found(wifi!) && !nearby.Found(vpn!) && nearby.Rooms.Single()==wifi,
+            "Bonjour keeps the IPv4 Wi-Fi endpoint across VPN answers");
+        Check(AppleDiscovery.WithAddress(service,[28,30,0,0,0,0,0,0])==null &&
+            AppleDiscovery.WithAddress(service,[4,2,0,0])==null,"ignore IPv6 and truncated Apple addresses");
+
         var browsers=new List<TestAnnouncement>();
         TestAnnouncement Create()
         {
