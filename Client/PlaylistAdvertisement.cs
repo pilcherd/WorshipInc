@@ -37,7 +37,7 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
         {
             wakePending = false;
             retrySeconds = 2;
-            Reset(now, "Reconnecting…");
+            Reset(now, Ui.T("Reconnecting…"));
             return;
         }
         if (active == null)
@@ -55,14 +55,14 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
         if (now < checkNetwork) return;
         checkNetwork = now.AddSeconds(5);
         if (!networks.ToHashSet().SetEquals(addresses()))
-            Reset(now, "Reconnecting…");
+            Reset(now, Ui.T("Reconnecting…"));
     }
 
     private void Announce(DateTimeOffset now)
     {
         if (OperatingSystem.IsWindows() && networks.Length == 0)
         {
-            Reset(now, "Waiting for LAN…");
+            Reset(now, Ui.T("Waiting for LAN…"));
             return;
         }
         var service = active = create();
@@ -90,7 +90,7 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
 
     private void Retry(DateTimeOffset now)
     {
-        Reset(now, "Retrying Bonjour…");
+        Reset(now, Ui.T("Retrying Bonjour…"));
         retrySeconds = Math.Min(30, retrySeconds * 2);
     }
 

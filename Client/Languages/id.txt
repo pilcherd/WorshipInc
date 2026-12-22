@@ -1,0 +1,469 @@
+A shared version differs from your saved song.	Versi bersama berbeda dari versi Anda.
+Access confirmed. No files written.	Akses dikonfirmasi tanpa menulis berkas.
+Add	Tambah
+Add a new song from the clipboard	Tambah lagu dari papan klip
+Add a song	Tambah lagu
+Add lyric line	Tambah baris
+Add section	Tambah bagian
+Add song	Tambah lagu
+Add songs to the current playlist or open a saved one below.	Tambah lagu atau buka daftar tersimpan.
+Added	Ditambahkan
+Address and port, e.g. 192.168.1.8:51722	Alamat dan port, mis. 192.168.1.8:51722
+All songs will stay in your library.	Lagu tetap ada di pustaka.
+Allow join	Izinkan
+Allow local publishing	Izinkan berbagi lokal
+Allow this device to join?	Izinkan perangkat bergabung?
+Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs.	Pemilik URL mendapat izinnya. Pakai SAS khusus HTTPS tanpa izin hapus. Kredensial disimpan di sini dan lagu bersama diunduh.
+App default	Bawaan
+Appearance	Tampilan
+Append	Tambahkan
+Apply sequence	Terapkan urutan
+Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.	Anggota dapat meneruskan kredensial Azure. Berhenti berbagi tidak mencabut akses. Cabut di Azure.
+Archive shared song	Arsipkan lagu bersama
+Archived	Diarsipkan
+Archived songs	Lagu diarsipkan
+Archived • Hidden from the main library	Diarsipkan • Disembunyikan di pustaka
+Ask next time	Tanya lain kali
+Author	Penulis
+Auto font size	Ukuran otomatis
+Automatic approvals and local library choices	Persetujuan dan pustaka lokal
+Automatic • first other screen	Otomatis • Layar lain pertama
+Azure SAS settings	Pengaturan SAS Azure
+Azure library	Pustaka Azure
+Back	Kembali
+Back to settings	Kembali ke pengaturan
+Background	Latar
+Background colour	Warna latar
+Bold lyrics	Lirik tebal
+Bottom	Bawah
+Bridge	Bridge
+Browse songs	Lihat lagu
+Browsing	Menjelajah
+CCLI licence number	Nomor lisensi CCLI
+CURRENT SONG	LAGU SAAT INI
+Cancel	Batal
+Cancel edit	Batalkan edit
+Capo	Kapo
+Central website address (https://…)	Alamat Central (https://…)
+Centre	Tengah
+Change image	Ganti gambar
+Change logo	Ganti logo
+Change section	Ubah bagian
+Check Windows Firewall	Periksa Windows Firewall
+Check access for local publishing	Periksa akses jaringan lokal
+Check that Wi-Fi or Ethernet is connected.	Periksa Wi-Fi atau Ethernet.
+Check that the editor policy excludes delete and the musician policy is read-only.	Editor tidak boleh menghapus, musisi hanya baca.
+Checking access without writing any songs…	Memeriksa tanpa menulis…
+Choose a background	Pilih gambar
+Choose a connected external display.	Pilih layar terhubung.
+Choose a projection image	Pilih gambar
+Choose a valid JPEG or PNG image.	Pilih JPEG atau PNG yang valid.
+Choose image	Pilih gambar
+Choose logo	Pilih logo
+Choose song key	Pilih nada
+Choose what Publish shares next time. Private songs and private playlists always stay on this device.	Pilih yang dibagikan. Lagu dan daftar pribadi tetap di sini.
+Chord	Akor
+Chord name	Nama akor
+ChordPro source	Sumber ChordPro
+Chords	Akor
+Chorus	Refrain
+Clear	Kosongkan
+Clear playlist	Kosongkan daftar
+Clear sequence	Kosongkan urutan
+Clear the playlist?	Kosongkan daftar?
+Close	Tutup
+Conflict	Konflik
+Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available.	Hubungkan lewat kabel atau AirPlay. Otomatis aktif saat terdeteksi.
+Connect and sync	Hubungkan dan sinkronkan
+Connected to {0}. Saved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles.	Terhubung ke {0}. URL tersembunyi. Masukkan ulang keduanya untuk menyimpan.
+Connecting local library…	Menghubungkan pustaka…
+Connecting to {0}…	Menghubungkan ke {0}…
+Control projector	Kendalikan proyektor
+Copyright	Hak cipta
+Could not open the library.	Gagal membuka pustaka.
+Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together.	Gagal terhubung ke {0} ({1}). Periksa alamat Wi-Fi dan port host.
+Could not save play history. Retrying…	Gagal menyimpan riwayat. Mencoba lagi…
+Create draft	Buat draf
+Create private copy	Buat salinan pribadi
+Credit font size	Ukuran kredit
+Current playlist	Daftar saat ini
+Custom image	Gambar khusus
+Custom style for this song	Gaya khusus lagu ini
+DISPLAY	TAMPILAN
+Darken image	Gelapkan gambar
+Default for songs without an override.	Gaya bawaan.
+Delete playlist	Hapus daftar
+Delete saved playlist?	Hapus daftar tersimpan?
+Delete “{0}”? {1} Songs and the current playlist will stay in place.	Hapus “{0}”? {1} Lagu dan daftar saat ini tetap ada.
+Deny	Tolak
+Device language	Bahasa perangkat
+Device name	Nama perangkat
+Direction	Arah
+Disconnect	Putuskan
+Disconnect before changing containers.	Putuskan sebelum ganti kontainer.
+Disconnect shared library?	Putuskan pustaka?
+Displayed once at the bottom left with the title, author and any copyright notice.	Kiri bawah dengan judul, penulis dan hak cipta.
+Done	Selesai
+Double-click a song to add it and keep browsing.	Klik dua kali untuk menambah dan lanjut mencari.
+Download only	Hanya unduh
+Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access.	Salinan lokal tetap. Kredensial dihapus tanpa mencabut akses lain.
+Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one.	Seret akor ke atas suku kata. Ketuk akor untuk edit atau celah untuk menambah.
+Drag to move • Click to edit	Seret untuk memindah • Klik untuk edit
+Edit	Edit
+Edit sequence	Edit urutan
+Edit shared songs	Edit lagu bersama
+Edit song	Edit lagu
+Editor	Editor
+Editor SAS URL   •   Read, List, Write	URL SAS editor • Baca, daftar, tulis
+Editor and musician	Editor dan musisi
+Editor • Read and update shared songs	Editor • Baca dan edit lagu
+Enable verse selection	Aktifkan pilihan bait
+Enter a different name to save a private copy. The shared playlist will stay available.	Beri nama lain untuk salinan pribadi. Daftar bersama tetap ada.
+Enter address	Masukkan alamat
+Enter the CCLI number using digits only, or leave it blank.	Hanya angka atau kosong.
+Enter the address and port shown in Sharing.	Masukkan alamat dan port berbagi.
+Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.	Tukar lagu lokal ({0}) yang dapat diedit grup? Tanpa daftar, lagu pribadi dan lagu Azure.
+Exit full screen	Keluar layar penuh
+External display	Layar eksternal
+Extra line spacing	Jarak baris ekstra
+Fill and crop	Isi dan potong
+Finish syncing and stop sharing access before changing credentials.	Selesaikan sinkronisasi dan hentikan berbagi sebelum ubah kredensial.
+Fit inside	Sesuaikan
+Follow	Ikuti
+Follow the leader’s song and section	Ikuti lagu dan bagian pemimpin
+Following	Mengikuti
+Font size, layout, colours, backgrounds, CCLI and control	Huruf, tata letak, warna, latar dan CCLI
+Forget	Lupakan
+Full screen	Layar penuh
+Future changes stay on this device. Other devices keep any copies they already have.	Perubahan lokal. Perangkat lain menyimpan salinannya.
+General background	Latar umum
+Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists.	Gunakan judul lain. Salinan terpisah hanya di sini.
+Group details	Detail grup
+History & options	Riwayat dan opsi
+Horizontal	Horizontal
+Horizontal alignment	Horizontal
+I verified the stored policy permissions in Azure.	Saya telah memeriksa izin di Azure.
+If edits conflict, the publisher’s version wins and your draft is kept as a private copy.	Jika konflik, versi host dipakai. Draf Anda disimpan pribadi.
+Image fit	Penyesuaian gambar
+Import	Impor
+Import ChordPro or Worship Inc XML	Impor ChordPro atau XML Worship Inc
+Import from Central	Impor dari Central
+Import personal copy	Impor salinan pribadi
+Importing your Worship Inc songs and playlist…	Mengimpor lagu dan daftar…
+Intro	Intro
+Join	Gabung
+Join a playlist	Gabung daftar
+Join shared library?	Gabung pustaka bersama?
+Joined	Terhubung
+Joined this time. Could not save this device for future joins.	Terhubung. Perangkat gagal disimpan.
+Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.	Simpan akses dan unduh lagu? URL pustaka tersimpan diganti. Lagu pribadi tetap pribadi.
+Keep both	Simpan keduanya
+Keep both saves your draft as a personal song and uses the shared version in the playlist.	Simpan keduanya menyimpan draf terpisah dan memakai versi bersama di daftar.
+Keep locally	Simpan lokal
+Keep screen awake	Layar tetap menyala
+Keep this playlist on this device. Song sharing stays unchanged.	Hanya di perangkat ini. Berbagi lagu tetap sama.
+Key	Nada
+Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose.	Nada tertulis. Transposisi dengan ♭ dan ♯.
+Language	Bahasa
+Larger text	Perbesar teks
+Last played	Terakhir dimainkan
+Last sync	Sinkronisasi terakhir
+Latest first	Terbaru dulu
+Lead	Pimpin
+Leave	Keluar
+Leave blank to hide credits	Kosongkan untuk sembunyikan kredit
+Leave local library sync before changing Azure credentials.	Hentikan sinkronisasi lokal sebelum ubah akses Azure.
+Leave local library sync before disconnecting Azure.	Hentikan sinkronisasi lokal sebelum ubah akses Azure.
+Leave local library sync before sharing songs with Azure.	Hentikan sinkronisasi lokal sebelum ubah akses Azure.
+Leave the group to change privacy, or make a private copy.	Keluar untuk ubah privasi atau buat salinan pribadi.
+Leave the group to open a private playlist.	Keluar dari grup untuk membuka daftar pribadi.
+Left	Kiri
+Library only	Pustaka saja
+Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.	Pustaka saja memungkinkan edit lagu lokal tanpa daftar. Daftar + pustaka juga membagikan daftar aktif dan menyinkronkan daftar tersimpan. Lagu Azure dikecualikan.
+Line	Baris
+Local	Lokal
+Local group	Grup lokal
+Local library	Pustaka lokal
+Logo fit	Penyesuaian logo
+Logo preview	Pratinjau logo
+Looking for nearby publishers…	Mencari perangkat terdekat…
+Lower key for playlist	Turunkan nada daftar
+Lower my capo	Turunkan kapo saya
+Lyric font size	Ukuran lirik
+Lyrics	Lirik
+Make private copy	Buat salinan pribadi
+Manage library	Kelola pustaka
+Maximum song text size	Ukuran teks maksimum
+Middle	Tengah
+Minor keys	Nada minor
+Missing song	Lagu hilang
+Move chord left	Geser akor ke kiri
+Move chord right	Geser akor ke kanan
+Move down	Turun
+Move up	Naik
+Musician	Musisi
+Musician SAS URL   •   Read and List only	URL SAS musisi • Hanya baca dan daftar
+Musician • Download shared songs	Musisi • Unduh lagu
+Musician • Read only	Musisi • Hanya baca
+Never played	Belum dimainkan
+New song	Lagu baru
+Next	Berikut
+Next section	Bagian berikutnya
+Next song	Lagu berikutnya
+No approved devices yet.	Belum ada perangkat disetujui.
+No approved songs found.	Tidak ada lagu yang disetujui.
+No extended display detected.	Layar tambahan tidak ditemukan.
+No matching songs.	Tidak ada hasil.
+No one is leading. Take the lead to guide the playlist.	Belum ada pemimpin. Ambil alih daftar.
+No projector controller	Proyektor bebas
+No saved library choices yet.	Belum ada pilihan.
+No saved playlists yet.	Belum ada daftar.
+No screen on this device. You can still use the projector icon to control other screens in the group.	Tanpa layar lokal. Kontrol layar lain lewat ikon proyektor.
+No versions available. Enable blob versioning on the Azure storage account to retain history.	Tanpa versi. Aktifkan versi blob di Azure.
+None	Tidak ada
+Not connected	Terputus
+Not now	Nanti
+Off list	Di luar daftar
+Only on this device. Never sync or publish this song.	Hanya di sini. Jangan sinkronkan atau bagikan.
+Only on this device. This playlist cannot be synced or published. Song sharing stays unchanged.	Lokal saja. Tanpa sinkronisasi atau publikasi. Berbagi lagu tetap.
+Only this song uses these changes.	Hanya lagu ini.
+Open	Buka
+Open file	Buka berkas
+Open playlist	Buka
+Open playlist?	Buka daftar?
+Open “{0}” and replace the current group playlist?	Buka “{0}” dan ganti daftar grup?
+Open “{0}” and replace the current playlist?	Buka “{0}” dan ganti daftar ini?
+Opening your song library…	Membuka pustaka…
+Other	Lainnya
+Outline	Garis tepi
+Outline and shadow colour	Warna tepi dan bayangan
+Output & CCLI	Keluaran dan CCLI
+Output settings apply to this device.	Keluaran perangkat ini.
+Outro	Penutup
+PLAYLIST	DAFTAR
+Password	Kata sandi
+Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them.	Tempel URL SAS kontainer Azure lengkap. Gunakan dua URL berbeda untuk kedua peran. Lagu pribadi tetap privat hingga dibagikan.
+Paste lyrics, chords or ChordPro	Tempel lirik, akor atau ChordPro
+Paste song	Tempel lagu
+Pending	Tertunda
+People on your local network see this name when you publish or request to join.	Terlihat di jaringan saat berbagi atau bergabung.
+Play together	Main bersama
+Play {0} shapes	Bentuk {0}
+Playlist + editor access	Daftar + akses editor
+Playlist + local library	Daftar + pustaka lokal
+Playlist + musician access	Daftar + akses musisi
+Playlist key	Nada
+Playlist name	Nama daftar
+Playlist only	Daftar saja
+Playlist unavailable.	Daftar tidak tersedia.
+Playlists	Daftar putar
+Playlists containing private songs always stay on this device.	Daftar berisi lagu pribadi tetap di sini.
+Plays	Pemutaran
+Pre-Chorus	Pra-refrain
+Prevent idle sleep while Worship Inc is active.	Cegah tidur saat aplikasi aktif.
+Preview	Pratinjau
+Previous	Sebelum
+Previous section	Bagian sebelumnya
+Previous song	Lagu sebelumnya
+Private	Pribadi
+Private copy	Salinan pribadi
+Private only	Hanya pribadi
+Private playlist	Daftar pribadi
+Private playlist. Open a public playlist or select Library only in Settings.	Daftar pribadi. Buka daftar publik atau pilih Pustaka saja.
+Private song title	Judul pribadi
+Private songs can only be used in your own playlist.	Lagu pribadi hanya untuk daftar Anda.
+Project lyrics on	Proyeksikan lirik ke
+Project whole song	Proyeksikan seluruh lagu
+Projection background	Latar
+Projection screen	Layar proyeksi
+Projector	Proyektor
+Publish	Bagikan
+Publish or join a local group	Buat atau ikuti grup lokal
+Publisher address	Alamat host
+Publishing	Publikasi
+Raise key for playlist	Naikkan nada daftar
+Raise my capo	Naikkan kapo saya
+Read-only playlist. Enter a different name to save your own copy.	Hanya baca. Ganti nama untuk menyalin.
+Reconnect Azure before sharing local songs.	Hubungkan kembali Azure sebelum sinkronisasi.
+Reconnect required	Hubungkan ulang
+Reconnect your Azure library before syncing local songs.	Hubungkan kembali Azure sebelum sinkronisasi.
+Reconnecting…	Menghubungkan ulang…
+Recreate shared	Buat ulang salinan bersama
+Redo	Ulangi
+Refresh status	Perbarui status
+Release lead	Lepas pimpinan
+Release projector	Lepas proyektor
+Remember my choice for this publisher	Ingat untuk host ini
+Remember this device for this access	Ingat perangkat dan akses ini
+Remembered devices	Perangkat tersimpan
+Remembered devices join automatically with the same access. For manual connections, use one of these addresses.	Perangkat tersimpan otomatis bergabung. Alamat untuk koneksi manual.
+Remove	Hapus
+Remove chord	Hapus akor
+Remove song	Hapus lagu
+Replace credentials	Ganti kredensial
+Replace local copy	Ganti salinan lokal
+Replace shared	Ganti salinan bersama
+Request to join	Minta bergabung
+Reset style	Atur ulang gaya
+Restore as new version	Pulihkan sebagai versi baru
+Restore sea	Pulihkan laut
+Retry	Coba lagi
+Retry import	Ulangi impor
+Retrying Bonjour…	Mencoba lagi Bonjour…
+Retrying local discovery… You can also enter an address.	Mencari lagi… Bisa masukkan alamat.
+Review changes	Tinjau perubahan
+Review song changes	Tinjau perubahan lagu
+Right	Kanan
+SHARING	BERBAGI
+Sample slide	Contoh
+Save	Simpan
+Save and add to playlist	Simpan dan tambahkan ke daftar
+Save as new	Simpan sebagai baru
+Save changes to this playlist, or enter a different name to save a copy.	Simpan atau ganti nama untuk menyalin.
+Save name	Simpan nama
+Save playlist	Simpan daftar
+Save privately without adding to the shared playlist.	Simpan pribadi tanpa menambah ke daftar bersama.
+Save sequence	Simpan urutan
+Save settings	Simpan pengaturan
+Save shared	Simpan bersama
+Save to library	Simpan di pustaka
+Saved playlists	Daftar tersimpan
+Saves a private copy on this device. The live group playlist stays shared.	Salinan pribadi lokal. Daftar grup tetap dibagikan.
+Saves the order, keys and selected section.	Simpan urutan, nada dan bagian.
+Saving this shared playlist also shares the new songs with everyone in the Azure library.	Lagu baru dibagikan ke semua pengguna pustaka Azure.
+Screen margins	Margin layar
+Search	Cari
+Search songs	Cari lagu
+Search titles, lyrics or authors	Cari judul, lirik atau penulis
+Section	Bagian
+Section name	Nama bagian
+Sections	Bagian
+Select a device to join its playlist.	Pilih perangkat untuk bergabung.
+Select a section to project	Pilih bagian untuk ditampilkan
+Select a song or tap the chart to project	Pilih lagu atau ketuk lembar lagu
+Sequence	Urutan
+Settings	Pengaturan
+Shadow	Bayangan
+Shadow depth	Kedalaman bayangan
+Share	Bagikan
+Share added songs?	Bagikan lagu tambahan?
+Share and save	Bagikan dan simpan
+Share and sync	Bagikan dan sinkronkan
+Share matching songs	Bagikan hasil
+Share personal songs	Bagikan lagu pribadi
+Share playlist	Bagikan daftar
+Share playlist?	Bagikan daftar?
+Share songs	Bagikan lagu
+Share songs?	Bagikan lagu?
+Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.	Bagikan lagu lokal ({0}) dan daftar lewat koneksi terenkripsi? Anggota bisa mengedit lagu, menyimpan dan menghapus daftar. Konten pribadi, Azure dan daftar yang memuatnya dikecualikan.
+Share {0} songs with everyone who has access to {1}? Their ChordPro text and future edits will sync. Your other data stays local.	Bagikan lagu ({0}) ke semua di {1}? ChordPro dan perubahan disinkronkan. Data lain tetap lokal.
+Share “{0}” and all its songs with everyone in your Azure library? Future changes and deletions will sync.	Bagikan “{0}” dan lagunya ke semua di Azure? Perubahan dan penghapusan ikut disinkronkan.
+Shared	Bersama
+Shared library	Pustaka bersama
+Shared song	Lagu bersama
+Shared songs	Lagu bersama
+Shared version	Versi bersama
+Sharing	Berbagi
+Show chords on my song sheet	Tampilkan akor di lembar lagu
+Show credits when a CCLI number is set	Tampilkan kredit jika ada nomor CCLI
+Show logo	Tampilkan logo
+Show lyrics	Tampilkan lirik
+Show or hide chords	Tampilkan/sembunyikan akor
+Show sequence panel	Tampilkan urutan untuk semua lagu
+Show sequence panel for all songs	Tampilkan urutan untuk semua lagu
+Sign in	Masuk
+Size & layout	Ukuran dan tata letak
+Smaller text	Perkecil teks
+Solid colour	Warna polos
+Song background	Latar lagu
+Song library	Pustaka lagu
+Song results	Hasil
+Song sequence	Urutan lagu
+Song sheet	Lembar lagu
+Song title	Judul lagu
+Standby logo	Logo siaga
+Steps	Langkah
+Stop following the leader	Berhenti mengikuti
+Stop publishing library access first.	Hentikan berbagi akses dahulu.
+Stop sharing	Berhenti berbagi
+Stretch	Regangkan
+Sync local library	Sinkronkan pustaka lokal
+Sync local library?	Sinkronkan pustaka lokal?
+Sync now	Sinkronkan
+Sync pending edits before switching to read-only.	Sinkronkan sebelum beralih ke hanya baca.
+Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends.	Sinkronisasi setelah edit dan tiap lima menit. Lagu aktif tetap sampai sesi berakhir.
+Sync songs	Sinkronkan lagu
+Sync the songs to your library before saving this playlist.	Sinkronkan lagu sebelum menyimpan.
+Sync, share and review songs	Sinkronkan, bagikan dan tinjau lagu
+Syncing library…	Sinkronisasi pustaka…
+Syncing…	Menyinkronkan…
+Tag	Ulangan
+Take control	Ambil kendali
+Take lead	Ambil alih
+Take projector control to enable verse selection	Kendalikan proyektor untuk memilih bait
+Take the lead to change the playlist.	Pimpin untuk mengganti daftar.
+Take the lead to open a playlist for the group.	Pimpin untuk membuka daftar grup.
+Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.	Ketuk bagian sesuai urutan. Ketuk lagi untuk mengulang. Kosong untuk urutan asli.
+Test access	Uji akses
+Text colour	Warna teks
+Text size, chords, sequence panel and backgrounds	Teks, akor, urutan dan latar
+The library changed. Copy your ChordPro draft and reopen this song.	Pustaka berubah. Salin draf ChordPro dan buka ulang lagu.
+The playlist is empty	Daftar kosong
+The shared copy has changed.	Salinan bersama berubah.
+The shared file is missing. Your local chart is intact.	Berkas bersama hilang. Salinan lokal aman.
+The song or your permissions changed. Reopen the sequence.	Lagu atau izin berubah. Buka ulang urutan.
+These choices apply the next time you join a publisher offering local library sync.	Berlaku saat bergabung lagi dengan sinkronisasi lokal.
+These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.	Akses otomatis. Lupakan meminta izin berikutnya tanpa memutus koneksi.
+This account has no groups.	Akun tanpa grup.
+This clears the playlist for everyone. The leader’s live song stays on screen until they select another song.	Daftar dikosongkan untuk semua. Lagu tetap sampai pemimpin menggantinya.
+This deletion will also sync with your local library group.	Juga dihapus dari grup lokal.
+This playlist changed on another device. Open the latest version or enter a new name.	Daftar berubah. Buka ulang atau ganti nama.
+This playlist will be available to publish and sync with a local group.	Bisa dibagikan dan disinkronkan dengan grup lokal.
+This removes it from the Azure library for everyone.	Dihapus dari Azure untuk semua.
+This removes the saved copy on this device.	Salinan lokal akan dihapus.
+This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.	Layar hitam sampai kendali diambil dan lagu atau bagian dipilih. Pilih Tidak ada untuk mematikan.
+Timed out	Waktu habis
+Top	Atas
+Turn off Auto to choose a size. Long sections still shrink to fit.	Nonaktifkan Auto untuk mengatur ukuran. Teks panjang diperkecil.
+Type lyrics	Ketik lirik
+Typeface	Jenis huruf
+Unarchive	Keluarkan dari arsip
+Unavailable	Tidak tersedia
+Undo	Urungkan
+Unfollow	Berhenti mengikuti
+Unsaved changes to the current list will be lost.	Perubahan yang belum disimpan akan hilang.
+Update the publisher to use projector control.	Perbarui host untuk mengendalikan proyektor.
+Update the publishing app to enable shared playlist editing.	Perbarui host untuk mengedit daftar bersama.
+Updated	Diperbarui
+Use general	Pakai bawaan
+Use shared	Pakai bersama
+Use song sheet background	Latar lembar lagu
+Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device.	Gunakan tombol gambar untuk beralih lirik dan logo.
+Use written order	Urutan tertulis
+Username	Nama pengguna
+Verse	Bait
+Version history	Riwayat versi
+Vertical	Vertikal
+Vertical alignment	Vertikal
+View	Lihat
+Visual editor	Editor visual
+Wait for sync to finish before changing credentials.	Tunggu sinkronisasi selesai.
+Waiting for LAN…	Menunggu LAN…
+Waiting for a local network…	Menunggu jaringan lokal…
+Waiting for {0} to approve…	Menunggu izin {0}…
+Waiting to sync	Menunggu sinkronisasi
+When I join	Saat bergabung
+When I publish	Saat berbagi
+Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.	Firewall dapat memblokir koneksi. Periksa Pengaturan → Windows Firewall.
+Working…	Memproses…
+Written order	Urutan tertulis
+You control the projector	Anda mengendalikan proyektor
+Your name in song history (optional)	Nama di riwayat (opsional)
+Your name in version history	Nama di riwayat (opsional)
+Your version	Versi Anda
+You’ll follow automatically when someone takes the lead	Otomatis mengikuti pemimpin baru
+You’re leading	Anda memimpin
+e.g. David’s iPad	Mis. iPad David
+song	lagu
+songs	lagu
+the publisher	host

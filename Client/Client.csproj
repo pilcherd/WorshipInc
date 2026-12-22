@@ -6,6 +6,7 @@
     <InternalsVisibleTo Include="Tests" />
     <InternalsVisibleTo Include="iPad" />
     <AvaloniaResource Include="Sea.png" />
+    <EmbeddedResource Include="Languages/*.txt" WithCulture="false" LogicalName="Languages/%(Filename)%(Extension)" />
     <AvaloniaResource Include="worshipinc_icon.ico" />
     <None Update="Phosphor-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Core/Core.csproj" />

@@ -1,0 +1,469 @@
+A shared version differs from your saved song.	Toleo la pamoja ni tofauti na lako.
+Access confirmed. No files written.	Ruhusa imethibitishwa bila kuandika.
+Add	Ongeza
+Add a new song from the clipboard	Ongeza wimbo kutoka ubao wa kunakili
+Add a song	Ongeza wimbo
+Add lyric line	Ongeza mstari
+Add section	Ongeza sehemu
+Add song	Ongeza wimbo
+Add songs to the current playlist or open a saved one below.	Ongeza nyimbo au fungua orodha iliyohifadhiwa.
+Added	Zimeongezwa
+Address and port, e.g. 192.168.1.8:51722	Anwani na porti, mf. 192.168.1.8:51722
+All songs will stay in your library.	Nyimbo zitabaki maktabani.
+Allow join	Ruhusu
+Allow local publishing	Ruhusu kushiriki ndani
+Allow this device to join?	Ruhusu kifaa hiki kujiunga?
+Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs.	Yeyote mwenye URL hupata ruhusa zake. Tumia SAS ya HTTPS tu bila kufuta. Vitambulisho vitahifadhiwa hapa na nyimbo za pamoja zitapakuliwa.
+App default	Chaguo-msingi
+Appearance	Mwonekano
+Append	Ongeza
+Apply sequence	Tumia mpangilio
+Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.	Wanachama wanaweza kusambaza kitambulisho. Kusitisha kushiriki hakuondoi ruhusa. Ziondoe Azure.
+Archive shared song	Hifadhi wimbo wa pamoja
+Archived	Kumbukumbu
+Archived songs	Nyimbo za kumbukumbu
+Archived • Hidden from the main library	Kumbukumbu • Imefichwa maktabani
+Ask next time	Uliza tena
+Author	Mwandishi
+Auto font size	Ukubwa otomatiki
+Automatic approvals and local library choices	Idhini na maktaba ya kifaa
+Automatic • first other screen	Otomatiki • Skrini nyingine ya kwanza
+Azure SAS settings	Mipangilio ya Azure SAS
+Azure library	Maktaba ya Azure
+Back	Rudi
+Back to settings	Rudi kwenye mipangilio
+Background	Mandharinyuma
+Background colour	Rangi ya mandharinyuma
+Bold lyrics	Maneno mazito
+Bottom	Chini
+Bridge	Daraja
+Browse songs	Angalia nyimbo
+Browsing	Unavinjari
+CCLI licence number	Nambari ya leseni CCLI
+CURRENT SONG	WIMBO WA SASA
+Cancel	Ghairi
+Cancel edit	Ghairi uhariri
+Capo	Kapo
+Central website address (https://…)	Anwani ya Central (https://…)
+Centre	Katikati
+Change image	Badili picha
+Change logo	Badili nembo
+Change section	Badili sehemu
+Check Windows Firewall	Kagua Windows Firewall
+Check access for local publishing	Kagua ufikiaji wa mtandao wa ndani
+Check that Wi-Fi or Ethernet is connected.	Kagua Wi-Fi au Ethernet.
+Check that the editor policy excludes delete and the musician policy is read-only.	Mhariri asifute, mwanamuziki asome tu.
+Checking access without writing any songs…	Inakagua bila kuandika…
+Choose a background	Chagua picha
+Choose a connected external display.	Chagua skrini iliyounganishwa.
+Choose a projection image	Chagua picha
+Choose a valid JPEG or PNG image.	Chagua JPEG au PNG halali.
+Choose image	Chagua picha
+Choose logo	Chagua nembo
+Choose song key	Chagua toni
+Choose what Publish shares next time. Private songs and private playlists always stay on this device.	Chagua cha kushiriki. Nyimbo na orodha binafsi hubaki hapa.
+Chord	Kodi
+Chord name	Jina la kodi
+ChordPro source	Chanzo cha ChordPro
+Chords	Kodi
+Chorus	Kiitikio
+Clear	Futa
+Clear playlist	Futa orodha
+Clear sequence	Futa mpangilio
+Clear the playlist?	Futa orodha?
+Close	Funga
+Conflict	Mgongano
+Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available.	Unganisha kwa kebo au AirPlay. Otomatiki itaanza ikigunduliwa.
+Connect and sync	Unganisha na usawazishe
+Connected to {0}. Saved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles.	Imeunganishwa na {0}. URL zimefichwa. Ingiza zote tena ili kuzihifadhi.
+Connecting local library…	Inaunganisha maktaba…
+Connecting to {0}…	Inaunganisha na {0}…
+Control projector	Dhibiti projekta
+Copyright	Hakimiliki
+Could not open the library.	Imeshindwa kufungua maktaba.
+Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together.	Imeshindwa kuunganisha kwa {0} ({1}). Kagua anwani ya Wi-Fi na porti ya mwenyeji.
+Could not save play history. Retrying…	Historia haikuhifadhiwa. Inajaribu tena…
+Create draft	Unda rasimu
+Create private copy	Unda nakala binafsi
+Credit font size	Ukubwa wa sifa
+Current playlist	Orodha ya sasa
+Custom image	Picha maalum
+Custom style for this song	Mtindo wa wimbo huu
+DISPLAY	SKRINI
+Darken image	Tia giza picha
+Default for songs without an override.	Mtindo chaguo-msingi.
+Delete playlist	Futa orodha
+Delete saved playlist?	Futa orodha iliyohifadhiwa?
+Delete “{0}”? {1} Songs and the current playlist will stay in place.	Futa “{0}”? {1} Nyimbo na orodha ya sasa zitabaki.
+Deny	Kataa
+Device language	Lugha ya kifaa
+Device name	Jina la kifaa
+Direction	Mwelekeo
+Disconnect	Tenganisha
+Disconnect before changing containers.	Tenganisha kabla ya kubadili kontena.
+Disconnect shared library?	Tenganisha maktaba?
+Displayed once at the bottom left with the title, author and any copyright notice.	Chini kushoto na kichwa, mwandishi na hakimiliki.
+Done	Tayari
+Double-click a song to add it and keep browsing.	Bofya mara mbili kuongeza na kuendelea.
+Download only	Pakua tu
+Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access.	Nakala zitabaki. Vitambulisho vitaondolewa bila kufuta ruhusa za wengine.
+Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one.	Buruta kodi juu ya silabi. Gusa kuhariri au gusa nafasi kuongeza.
+Drag to move • Click to edit	Buruta kusogeza • Bofya kuhariri
+Edit	Hariri
+Edit sequence	Hariri mpangilio
+Edit shared songs	Hariri nyimbo za pamoja
+Edit song	Hariri wimbo
+Editor	Mhariri
+Editor SAS URL   •   Read, List, Write	URL ya SAS ya mhariri • Soma, orodhesha, andika
+Editor and musician	Mhariri na mwanamuziki
+Editor • Read and update shared songs	Mhariri • Soma na hariri nyimbo
+Enable verse selection	Washa uteuzi wa beti
+Enter a different name to save a private copy. The shared playlist will stay available.	Tumia jina tofauti kwa nakala binafsi. Orodha ya pamoja itabaki.
+Enter address	Ingiza anwani
+Enter the CCLI number using digits only, or leave it blank.	Tarakimu tu au acha wazi.
+Enter the address and port shown in Sharing.	Ingiza anwani na porti ya kushiriki.
+Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.	Badilishana nyimbo za ndani ({0}) zinazoweza kuhaririwa na kikundi? Bila orodha au nyimbo binafsi au za Azure.
+Exit full screen	Ondoka skrini nzima
+External display	Skrini ya nje
+Extra line spacing	Nafasi ya mistari
+Fill and crop	Jaza na kata
+Finish syncing and stop sharing access before changing credentials.	Maliza usawazishaji na uache kushiriki kabla ya kubadili vitambulisho.
+Fit inside	Tosheleza
+Follow	Fuata
+Follow the leader’s song and section	Fuata wimbo na sehemu ya kiongozi
+Following	Unafuata
+Font size, layout, colours, backgrounds, CCLI and control	Fonti, mpangilio, rangi, mandharinyuma na CCLI
+Forget	Sahau
+Full screen	Skrini nzima
+Future changes stay on this device. Other devices keep any copies they already have.	Mabadiliko hapa tu. Vifaa vingine vinabaki na nakala.
+General background	Mandharinyuma ya jumla
+Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists.	Tumia kichwa tofauti. Nakala hii ni binafsi hapa tu.
+Group details	Maelezo ya kikundi
+History & options	Historia na chaguo
+Horizontal	Mlalo
+Horizontal alignment	Mlalo
+I verified the stored policy permissions in Azure.	Nimehakiki ruhusa katika Azure.
+If edits conflict, the publisher’s version wins and your draft is kept as a private copy.	Kukitokea mgongano, toleo la mwenyeji hutumika. Rasimu yako hubaki binafsi.
+Image fit	Ukubwa wa picha
+Import	Leta
+Import ChordPro or Worship Inc XML	Leta ChordPro au XML ya Worship Inc
+Import from Central	Leta kutoka Central
+Import personal copy	Leta nakala binafsi
+Importing your Worship Inc songs and playlist…	Inaleta nyimbo na orodha…
+Intro	Utangulizi
+Join	Jiunge
+Join a playlist	Jiunge na orodha
+Join shared library?	Jiunge na maktaba ya pamoja?
+Joined	Umejiunga
+Joined this time. Could not save this device for future joins.	Imejiunga. Kifaa hakikuhifadhiwa.
+Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.	Hifadhi ruhusa na upakue nyimbo? URL iliyohifadhiwa itabadilishwa. Nyimbo binafsi zitabaki binafsi.
+Keep both	Weka zote mbili
+Keep both saves your draft as a personal song and uses the shared version in the playlist.	Ukiweka zote mbili rasimu itahifadhiwa kando na orodha itatumia toleo la pamoja.
+Keep locally	Weka hapa
+Keep screen awake	Weka skrini ikiwaka
+Keep this playlist on this device. Song sharing stays unchanged.	Kwenye kifaa hiki tu. Ushiriki wa nyimbo haubadiliki.
+Key	Toni
+Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose.	Toni iliyoandikwa. Tumia ♭ na ♯ kubadili.
+Language	Lugha
+Larger text	Kuza maandishi
+Last played	Mara ya mwisho
+Last sync	Usawazishaji wa mwisho
+Latest first	Mpya kwanza
+Lead	Ongoza
+Leave	Ondoka
+Leave blank to hide credits	Acha wazi kuficha sifa
+Leave local library sync before changing Azure credentials.	Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.
+Leave local library sync before disconnecting Azure.	Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.
+Leave local library sync before sharing songs with Azure.	Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.
+Leave the group to change privacy, or make a private copy.	Ondoka kubadili faragha au unda nakala binafsi.
+Leave the group to open a private playlist.	Ondoka kwenye kikundi kufungua orodha binafsi.
+Left	Kushoto
+Library only	Maktaba tu
+Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.	Maktaba tu huruhusu kuhariri nyimbo za ndani bila orodha. Orodha + maktaba hushiriki pia orodha ya sasa na kusawazisha orodha zilizohifadhiwa. Nyimbo za Azure hazijumuishwi.
+Line	Mstari
+Local	Ndani
+Local group	Kikundi cha ndani
+Local library	Maktaba ya ndani
+Logo fit	Ukubwa wa nembo
+Logo preview	Hakiki nembo
+Looking for nearby publishers…	Inatafuta vifaa vya karibu…
+Lower key for playlist	Shusha toni ya orodha
+Lower my capo	Shusha kapo yangu
+Lyric font size	Ukubwa wa maneno
+Lyrics	Maneno
+Make private copy	Unda nakala binafsi
+Manage library	Dhibiti maktaba
+Maximum song text size	Ukubwa wa juu wa maandishi
+Middle	Katikati
+Minor keys	Toni ndogo
+Missing song	Wimbo haupo
+Move chord left	Sogeza kodi kushoto
+Move chord right	Sogeza kodi kulia
+Move down	Shusha
+Move up	Pandisha
+Musician	Mwanamuziki
+Musician SAS URL   •   Read and List only	URL ya SAS ya mwanamuziki • Soma na orodhesha tu
+Musician • Download shared songs	Mwanamuziki • Pakua nyimbo
+Musician • Read only	Mwanamuziki • Kusoma tu
+Never played	Bado haujachezwa
+New song	Wimbo mpya
+Next	Mbele
+Next section	Sehemu inayofuata
+Next song	Wimbo unaofuata
+No approved devices yet.	Hakuna vifaa vilivyoidhinishwa.
+No approved songs found.	Hakuna nyimbo zilizoidhinishwa.
+No extended display detected.	Hakuna skrini ya ziada.
+No matching songs.	Hakuna matokeo.
+No one is leading. Take the lead to guide the playlist.	Hakuna kiongozi. Chukua uongozi.
+No projector controller	Hakuna mdhibiti
+No saved library choices yet.	Hakuna chaguo lililohifadhiwa.
+No saved playlists yet.	Hakuna orodha zilizohifadhiwa.
+No screen on this device. You can still use the projector icon to control other screens in the group.	Hakuna skrini hapa. Dhibiti nyingine kwa ikoni ya projekta.
+No versions available. Enable blob versioning on the Azure storage account to retain history.	Hakuna matoleo. Washa matoleo ya blob katika Azure.
+None	Hakuna
+Not connected	Haijaunganishwa
+Not now	Si sasa
+Off list	Nje ya orodha
+Only on this device. Never sync or publish this song.	Hapa tu. Usisawazishe au kushiriki.
+Only on this device. This playlist cannot be synced or published. Song sharing stays unchanged.	Hapa tu. Hakuna usawazishaji au uchapishaji. Nyimbo hazibadiliki.
+Only this song uses these changes.	Wimbo huu tu.
+Open	Fungua
+Open file	Fungua faili
+Open playlist	Fungua
+Open playlist?	Fungua orodha?
+Open “{0}” and replace the current group playlist?	Fungua “{0}” na ubadilishe orodha ya kikundi?
+Open “{0}” and replace the current playlist?	Fungua “{0}” na ubadilishe orodha?
+Opening your song library…	Inafungua maktaba…
+Other	Nyingine
+Outline	Mpaka
+Outline and shadow colour	Rangi ya mpaka na kivuli
+Output & CCLI	Pato na CCLI
+Output settings apply to this device.	Pato la kifaa hiki.
+Outro	Mwisho
+PLAYLIST	ORODHA
+Password	Nenosiri
+Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them.	Bandika URL kamili ya SAS ya kontena la Azure. Tumia URL tofauti kwa majukumu mawili. Nyimbo binafsi hubaki binafsi hadi uzishiriki.
+Paste lyrics, chords or ChordPro	Bandika maneno, kodi au ChordPro
+Paste song	Bandika wimbo
+Pending	Inasubiri
+People on your local network see this name when you publish or request to join.	Huonekana mtandaoni ukishiriki au kujiunga.
+Play together	Cheza pamoja
+Play {0} shapes	Maumbo ya {0}
+Playlist + editor access	Orodha + ruhusa ya mhariri
+Playlist + local library	Orodha + maktaba ya ndani
+Playlist + musician access	Orodha + ruhusa ya mwanamuziki
+Playlist key	Toni
+Playlist name	Jina la orodha
+Playlist only	Orodha tu
+Playlist unavailable.	Orodha haipatikani.
+Playlists	Orodha
+Playlists containing private songs always stay on this device.	Orodha zenye nyimbo binafsi hubaki hapa.
+Plays	Mara
+Pre-Chorus	Kabla ya kiitikio
+Prevent idle sleep while Worship Inc is active.	Zuia usingizi wa kifaa wakati wa matumizi.
+Preview	Hakiki
+Previous	Nyuma
+Previous section	Sehemu iliyopita
+Previous song	Wimbo uliopita
+Private	Binafsi
+Private copy	Nakala binafsi
+Private only	Binafsi tu
+Private playlist	Orodha binafsi
+Private playlist. Open a public playlist or select Library only in Settings.	Orodha binafsi. Fungua ya umma au chagua Maktaba tu.
+Private song title	Kichwa binafsi
+Private songs can only be used in your own playlist.	Nyimbo binafsi ni za orodha yako tu.
+Project lyrics on	Onyesha maneno kwenye
+Project whole song	Onyesha wimbo mzima
+Projection background	Mandharinyuma
+Projection screen	Skrini ya projekta
+Projector	Projekta
+Publish	Shiriki
+Publish or join a local group	Anzisha au jiunge na kikundi cha karibu
+Publisher address	Anwani ya mwenyeji
+Publishing	Utangazaji
+Raise key for playlist	Pandisha toni ya orodha
+Raise my capo	Pandisha kapo yangu
+Read-only playlist. Enter a different name to save your own copy.	Kusoma tu. Badili jina kuhifadhi nakala.
+Reconnect Azure before sharing local songs.	Unganisha tena Azure kabla ya kusawazisha.
+Reconnect required	Unganisha tena
+Reconnect your Azure library before syncing local songs.	Unganisha tena Azure kabla ya kusawazisha.
+Reconnecting…	Inaunganisha tena…
+Recreate shared	Unda tena ya pamoja
+Redo	Rudia
+Refresh status	Sasisha hali
+Release lead	Acha kuongoza
+Release projector	Achia projekta
+Remember my choice for this publisher	Kumbuka kwa mwenyeji huyu
+Remember this device for this access	Kumbuka kifaa na ruhusa
+Remembered devices	Vifaa vilivyohifadhiwa
+Remembered devices join automatically with the same access. For manual connections, use one of these addresses.	Vifaa vilivyohifadhiwa hujiunga vyenyewe. Anwani za kuunganisha mwenyewe.
+Remove	Ondoa
+Remove chord	Ondoa kodi
+Remove song	Ondoa wimbo
+Replace credentials	Badili vitambulisho
+Replace local copy	Badilisha nakala ya hapa
+Replace shared	Badilisha ya pamoja
+Request to join	Omba kujiunga
+Reset style	Rejesha mtindo
+Restore as new version	Rejesha kama toleo jipya
+Restore sea	Rejesha bahari
+Retry	Jaribu tena
+Retry import	Jaribu kuleta tena
+Retrying Bonjour…	Inajaribu Bonjour tena…
+Retrying local discovery… You can also enter an address.	Inatafuta tena… Unaweza pia kuingiza anwani.
+Review changes	Kagua mabadiliko
+Review song changes	Kagua mabadiliko ya wimbo
+Right	Kulia
+SHARING	KUSHIRIKI
+Sample slide	Mfano
+Save	Hifadhi
+Save and add to playlist	Hifadhi na ongeza kwenye orodha
+Save as new	Hifadhi kama mpya
+Save changes to this playlist, or enter a different name to save a copy.	Hifadhi au badili jina kunakili.
+Save name	Hifadhi jina
+Save playlist	Hifadhi orodha
+Save privately without adding to the shared playlist.	Hifadhi binafsi bila kuongeza kwenye orodha ya pamoja.
+Save sequence	Hifadhi mpangilio
+Save settings	Hifadhi mipangilio
+Save shared	Hifadhi kwa wote
+Save to library	Hifadhi maktabani
+Saved playlists	Orodha zilizohifadhiwa
+Saves a private copy on this device. The live group playlist stays shared.	Nakala binafsi hapa. Orodha ya kikundi bado inashirikiwa.
+Saves the order, keys and selected section.	Hifadhi mpangilio, toni na sehemu.
+Saving this shared playlist also shares the new songs with everyone in the Azure library.	Nyimbo mpya zitashirikiwa na wote kwenye maktaba ya Azure.
+Screen margins	Pambizo
+Search	Tafuta
+Search songs	Tafuta nyimbo
+Search titles, lyrics or authors	Tafuta kichwa, maneno au mwandishi
+Section	Sehemu
+Section name	Jina la sehemu
+Sections	Sehemu
+Select a device to join its playlist.	Chagua kifaa ili kujiunga.
+Select a section to project	Chagua sehemu ya kuonyesha
+Select a song or tap the chart to project	Chagua wimbo au gusa ukurasa
+Sequence	Mpangilio
+Settings	Mipangilio
+Shadow	Kivuli
+Shadow depth	Kina cha kivuli
+Share	Shiriki
+Share added songs?	Shiriki nyimbo zilizoongezwa?
+Share and save	Shiriki na uhifadhi
+Share and sync	Shiriki na sawazisha
+Share matching songs	Shiriki matokeo
+Share personal songs	Shiriki nyimbo zangu
+Share playlist	Shiriki orodha
+Share playlist?	Shiriki orodha?
+Share songs	Shiriki nyimbo
+Share songs?	Shiriki nyimbo?
+Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.	Shiriki nyimbo ({0}) na orodha kwa muunganisho uliosimbwa? Wanachama wanaweza kuhariri nyimbo, kuhifadhi na kufuta orodha. Bila vya binafsi, vya Azure au orodha zenye nyimbo hizo.
+Share {0} songs with everyone who has access to {1}? Their ChordPro text and future edits will sync. Your other data stays local.	Shiriki nyimbo ({0}) na wote katika {1}? ChordPro na mabadiliko yatasawazishwa. Data nyingine itabaki hapa.
+Share “{0}” and all its songs with everyone in your Azure library? Future changes and deletions will sync.	Shiriki “{0}” na nyimbo zake kwa wote Azure? Mabadiliko na ufutaji vitasawazishwa.
+Shared	Imeshirikiwa
+Shared library	Maktaba ya pamoja
+Shared song	Wimbo wa pamoja
+Shared songs	Nyimbo zilizoshirikiwa
+Shared version	Toleo la pamoja
+Sharing	Unashiriki
+Show chords on my song sheet	Onyesha kodi kwenye wimbo
+Show credits when a CCLI number is set	Onyesha sifa ikiwa CCLI ipo
+Show logo	Onyesha nembo
+Show lyrics	Onyesha maneno
+Show or hide chords	Onyesha au ficha kodi
+Show sequence panel	Onyesha mpangilio wa nyimbo zote
+Show sequence panel for all songs	Onyesha mpangilio wa nyimbo zote
+Sign in	Ingia
+Size & layout	Ukubwa na mpangilio
+Smaller text	Punguza maandishi
+Solid colour	Rangi moja
+Song background	Mandharinyuma ya wimbo
+Song library	Maktaba ya nyimbo
+Song results	Matokeo
+Song sequence	Mpangilio wa wimbo
+Song sheet	Ukurasa wa wimbo
+Song title	Kichwa cha wimbo
+Standby logo	Nembo ya kusubiri
+Steps	Hatua
+Stop following the leader	Acha kufuata
+Stop publishing library access first.	Acha kushiriki ruhusa kwanza.
+Stop sharing	Acha kushiriki
+Stretch	Nyosha
+Sync local library	Sawazisha maktaba ya ndani
+Sync local library?	Sawazisha maktaba ya ndani?
+Sync now	Sawazisha
+Sync pending edits before switching to read-only.	Sawazisha kabla ya kubadili kwenda kusoma tu.
+Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends.	Husawazisha baada ya kuhariri na kila dakika tano. Nyimbo za live hubaki hadi mwisho.
+Sync songs	Sawazisha nyimbo
+Sync the songs to your library before saving this playlist.	Sawazisha nyimbo kabla ya kuhifadhi.
+Sync, share and review songs	Sawazisha, shiriki na kagua nyimbo
+Syncing library…	Inasawazisha maktaba…
+Syncing…	Inasawazisha…
+Tag	Marudio
+Take control	Chukua udhibiti
+Take lead	Chukua uongozi
+Take projector control to enable verse selection	Dhibiti projekta ili kuchagua ubeti
+Take the lead to change the playlist.	Chukua uongozi kubadilisha orodha.
+Take the lead to open a playlist for the group.	Chukua uongozi kufungua orodha ya kikundi.
+Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.	Gusa sehemu kwa mpangilio. Gusa tena kurudia. Acha wazi kwa mpangilio ulioandikwa.
+Test access	Jaribu ufikiaji
+Text colour	Rangi ya maandishi
+Text size, chords, sequence panel and backgrounds	Maandishi, kodi, mpangilio na mandharinyuma
+The library changed. Copy your ChordPro draft and reopen this song.	Maktaba imebadilika. Nakili rasimu ya ChordPro na ufungue wimbo tena.
+The playlist is empty	Orodha ni tupu
+The shared copy has changed.	Nakala ya pamoja imebadilika.
+The shared file is missing. Your local chart is intact.	Faili ya pamoja haipo. Nakala ya hapa iko salama.
+The song or your permissions changed. Reopen the sequence.	Wimbo au ruhusa zimebadilika. Fungua mpangilio tena.
+These choices apply the next time you join a publisher offering local library sync.	Itatumika unapojiunga tena na usawazishaji wa ndani.
+These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.	Ruhusa otomatiki. Ukisahau, idhini itahitajika wakati ujao bila kukata muunganisho.
+This account has no groups.	Akaunti haina vikundi.
+This clears the playlist for everyone. The leader’s live song stays on screen until they select another song.	Orodha itafutwa kwa wote. Wimbo utabaki hadi kiongozi aubadilishe.
+This deletion will also sync with your local library group.	Itafutwa pia kwenye kikundi cha ndani.
+This playlist changed on another device. Open the latest version or enter a new name.	Orodha imebadilika. Fungua tena au badili jina.
+This playlist will be available to publish and sync with a local group.	Unaweza kushiriki na kusawazisha na kikundi cha ndani.
+This removes it from the Azure library for everyone.	Itaondolewa kwenye Azure kwa wote.
+This removes the saved copy on this device.	Nakala ya hapa itafutwa.
+This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.	Skrini nyeusi hadi mtu achukue udhibiti na kuchagua wimbo au sehemu. Chagua Hakuna kuzima.
+Timed out	Muda umeisha
+Top	Juu
+Turn off Auto to choose a size. Long sections still shrink to fit.	Zima Auto kuchagua ukubwa. Maandishi marefu yatapunguzwa.
+Type lyrics	Andika maneno
+Typeface	Fonti
+Unarchive	Toa kumbukumbuni
+Unavailable	Haipatikani
+Undo	Tendua
+Unfollow	Acha kufuata
+Unsaved changes to the current list will be lost.	Mabadiliko yasiyohifadhiwa yatapotea.
+Update the publisher to use projector control.	Sasisha programu ya mwenyeji kudhibiti projekta.
+Update the publishing app to enable shared playlist editing.	Sasisha programu ya mwenyeji kuhariri orodha.
+Updated	Zimesasishwa
+Use general	Tumia chaguo-msingi
+Use shared	Tumia ya pamoja
+Use song sheet background	Mandharinyuma ya wimbo
+Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device.	Tumia kitufe cha picha kubadili kati ya maneno na nembo.
+Use written order	Mpangilio ulioandikwa
+Username	Jina la mtumiaji
+Verse	Ubeti
+Version history	Historia ya matoleo
+Vertical	Wima
+Vertical alignment	Wima
+View	Angalia
+Visual editor	Kihariri cha kuona
+Wait for sync to finish before changing credentials.	Subiri usawazishaji ukamilike.
+Waiting for LAN…	Inasubiri LAN…
+Waiting for a local network…	Inasubiri mtandao wa ndani…
+Waiting for {0} to approve…	Inasubiri idhini ya {0}…
+Waiting to sync	Inasubiri usawazishaji
+When I join	Ninapojiunga
+When I publish	Ninaposhiriki
+Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.	Firewall inaweza kuzuia miunganisho. Kagua Mipangilio → Windows Firewall.
+Working…	Inachakata…
+Written order	Mpangilio ulioandikwa
+You control the projector	Unadhibiti projekta
+Your name in song history (optional)	Jina katika historia (si lazima)
+Your name in version history	Jina katika historia (si lazima)
+Your version	Toleo lako
+You’ll follow automatically when someone takes the lead	Utamfuata kiongozi mpya kiotomatiki
+You’re leading	Unaongoza
+e.g. David’s iPad	Mf. iPad ya David
+song	wimbo
+songs	nyimbo
+the publisher	mwenyeji

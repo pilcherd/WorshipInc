@@ -28,7 +28,7 @@ public sealed partial class Stage
                 return;
             }
             var overlay=new Border { Background=Brush.Parse("#9D09172A") };
-            var remember=new CheckBox { Content="Remember this device for this access",IsChecked=true,
+            var remember=new CheckBox { Content=Ui.T("Remember this device for this access"),IsChecked=true,
                 IsVisible=request.Fingerprint!=null };
             CancellationTokenRegistration registration=default;
             var previous=TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement();
@@ -41,7 +41,7 @@ public sealed partial class Stage
                 {
                     try { approvals.Remember(request); }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                    { warning="Joined this time. Could not save this device for future joins."; }
+                    { warning=Ui.T("Joined this time. Could not save this device for future joins."); }
                 }
                 decision.TrySetResult(allow);
                 registration.Dispose();
@@ -52,15 +52,15 @@ public sealed partial class Stage
                 previous?.Focus();
                 if (warning!=null) Fail(new IOException(warning));
             }
-            var deny=Btn("Deny",()=>Finish(false),light:true);
-            var buttons=Row(deny,Btn("Allow join",()=>Finish(true)));
+            var deny=Btn(Ui.T("Deny"),()=>Finish(false),light:true);
+            var buttons=Row(deny,Btn(Ui.T("Allow join"),()=>Finish(true)));
             buttons.HorizontalAlignment=HorizontalAlignment.Right;
             overlay.Child=new Border
             {
                 Background=Brushes.White,Padding=new(20),CornerRadius=new(14),MaxWidth=420,
                 VerticalAlignment=VerticalAlignment.Center,Margin=new(16),
                 Child=new StackPanel { Spacing=10,Children={
-                    Text("Allow this device to join?",20,bold:true),
+                    Text(Ui.T("Allow this device to join?"),20,bold:true),
                     Explanation($"{request.Device}  •  {request.Address}"),
                     Explanation(request.Access+(request.Container==null ? "" : "\n"+request.Container)),
                     remember,buttons
@@ -120,7 +120,7 @@ public sealed partial class Stage
         }
         if (!sharedEditing)
         {
-            Fail(new InvalidOperationException("Update the publishing app to enable shared playlist editing."));
+            Fail(new InvalidOperationException(Ui.T("Update the publishing app to enable shared playlist editing.")));
             return;
         }
         var edit=new PlaylistChange(kind,list.Current?.RowId ?? Guid.Empty,song);
@@ -161,7 +161,7 @@ public sealed partial class Stage
         }
         if (next.Items.Any(e=>e.Song.IsPrivate))
         {
-            Message("Private songs can only be used in your own playlist.");
+            Message(Ui.T("Private songs can only be used in your own playlist."));
             return;
         }
         if (!leading)
@@ -275,7 +275,7 @@ public sealed partial class Stage
         if (reply.Sync is {} page && localSync is {} sync)
         {
             sync.Receive(page);
-            var status = sync.Ready ? $"Local library • {sync.Count} songs" : $"Syncing library… {sync.Count}";
+            var status = sync.Ready ? Ui.T("Local library")+" • "+Ui.Songs(sync.Count) : Ui.T("Syncing library…")+" "+sync.Count;
             if (sync.Conflicts>0) status += $"\n{sync.Conflicts} conflict(s) saved as private copies.";
             bool changed=localStatus!=status;
             localStatus=status;
@@ -361,7 +361,7 @@ public sealed partial class Stage
                 if (!library.Songs.TryGetValue(entry.Song.Id,out var old))
                     library.Store(entry.Song);
                 else if (old.Source != entry.Song.Source && localSync==null)
-                    notice = "A shared version differs from your saved song.";
+                    notice = Ui.T("A shared version differs from your saved song.");
             }
         }
         if (controlsChanged || roleChanged || incoming.Items!=before.Items || list.Held!=before.Held) Draw();
@@ -388,18 +388,18 @@ public sealed partial class Stage
 
     private static string PublishLabel(PublishMode mode) => mode switch
     {
-        PublishMode.Library => "Library only",
-        PublishMode.Everything => "Playlist + local library",
-        PublishMode.Musician => "Playlist + musician access",
-        PublishMode.Editor => "Playlist + editor access",
-        _ => "Playlist only"
+        PublishMode.Library => Ui.T("Library only"),
+        PublishMode.Everything => Ui.T("Playlist + local library"),
+        PublishMode.Musician => Ui.T("Playlist + musician access"),
+        PublishMode.Editor => Ui.T("Playlist + editor access"),
+        _ => Ui.T("Playlist only")
     };
 
     private string? PublishBlock => PublishingMode switch
     {
-        PublishMode.Library or PublishMode.Everything when credentialProblem => "Reconnect Azure before sharing local songs.",
+        PublishMode.Library or PublishMode.Everything when credentialProblem => Ui.T("Reconnect Azure before sharing local songs."),
         _ when PublishingMode!=PublishMode.Library && library.Playlists.Active(named)?.LocalOnly==true
-            => "Private playlist. Open a public playlist or select Library only in Settings.",
+            => Ui.T("Private playlist. Open a public playlist or select Library only in Settings."),
         _ => null
     };
 
@@ -411,9 +411,9 @@ public sealed partial class Stage
             string current;
             try { current=approvals.TabletName(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Fail(ex); return; }
-            var name=new TextBox { Text=current,MaxLength=34,Watermark="e.g. David’s iPad" };
-            Avalonia.Automation.AutomationProperties.SetName(name,"Device name");
-            var save=Btn("Save name",()=>
+            var name=new TextBox { Text=current,MaxLength=34,Watermark=Ui.T("e.g. David’s iPad") };
+            Avalonia.Automation.AutomationProperties.SetName(name,Ui.T("Device name"));
+            var save=Btn(Ui.T("Save name"),()=>
             {
                 try
                 {
@@ -423,11 +423,11 @@ public sealed partial class Stage
                 }
                 catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException) { Fail(ex); }
             });
-            options.Children.Add(Text("Device name",17,bold:true));
+            options.Children.Add(Text(Ui.T("Device name"),17,bold:true));
             options.Children.Add(Layout("Auto","*,8,Auto",(name,0,0),(save,0,2)));
-            options.Children.Add(Explanation("People on your local network see this name when you publish or request to join."));
+            options.Children.Add(Explanation(Ui.T("People on your local network see this name when you publish or request to join.")));
         }
-        options.Children.Add(Explanation("Choose what Publish shares next time. Private songs and private playlists always stay on this device."));
+        options.Children.Add(Explanation(Ui.T("Choose what Publish shares next time. Private songs and private playlists always stay on this device.")));
         void Option(PublishMode mode,bool enabled=true)
         {
             bool selected=mode==PublishingMode;
@@ -447,29 +447,32 @@ public sealed partial class Stage
         Option(PublishMode.Playlist);
         Option(PublishMode.Library,!credentialProblem);
         Option(PublishMode.Everything,!credentialProblem);
-        options.Children.Add(Explanation("Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync."));
-        if (credentialProblem) options.Children.Add(Explanation("Reconnect your Azure library before syncing local songs."));
+        options.Children.Add(Explanation(Ui.T("Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.")));
+        if (credentialProblem) options.Children.Add(Explanation(Ui.T("Reconnect your Azure library before syncing local songs.")));
         if (keys!=null)
         {
-            options.Children.Add(Text("Azure library",17,bold:true));
+            options.Children.Add(Text(Ui.T("Azure library"),17,bold:true));
             options.Children.Add(Explanation(keys.Primary.Container));
             if (keys.Reader!=null) Option(PublishMode.Musician);
             if (keys.Editor!=null) Option(PublishMode.Editor);
-            options.Children.Add(Explanation("Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure."));
+            options.Children.Add(Explanation(Ui.T("Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.")));
         }
         if (firewall is { Ready:false } accessCheck)
         {
             options.Children.Add(Explanation(accessCheck.Registration==null ? accessCheck.Message :
-                "Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall."));
-            options.Children.Add(TaskButton("Check Windows Firewall",()=>CheckFirewall()));
+                Ui.T("Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.")));
+            options.Children.Add(TaskButton(Ui.T("Check Windows Firewall"),()=>CheckFirewall()));
         }
-        Dialog("Publishing",options,back:Settings,maxWidth:550);
+        Dialog(Ui.T("Publishing"),options,back:Settings,maxWidth:550);
     }
 
     private bool LocalEligible(Guid id) => cloud?.Find(id)==null;
     private string LocalInvite()
     {
         int count = library.Songs.Values.Count(s=>!s.IsPrivate && LocalEligible(s.Id));
+        if (Ui.Language!="en") return string.Format(songsOnly
+            ? Ui.T("Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.")
+            : Ui.T("Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs."), count);
         if (songsOnly) return $"Exchange {count} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.";
         return $"Share {count} local {(count==1 ? "song" : "songs")} and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.";
     }
@@ -547,8 +550,8 @@ public sealed partial class Stage
         }).Clamp();
         if (!disposed) Persist();
     }
-    private string GroupStatus => advertisement?.Status ?? (songsOnly ? "Library only" : leading ? "You’re leading" : leader.Length==0 ?
-        publisher!=null ? "Sharing" : "Joined" : (following ? "Following " : "Browsing  /  ")+leader);
+    private string GroupStatus => advertisement?.Status ?? (songsOnly ? Ui.T("Library only") : leading ? Ui.T("You’re leading") : leader.Length==0 ?
+        publisher!=null ? Ui.T("Sharing") : Ui.T("Joined") : (following ? Ui.T("Following")+" " : Ui.T("Browsing")+"  /  ")+leader);
 
     private void UpdateGroupLabel()
     {
@@ -564,7 +567,7 @@ public sealed partial class Stage
 
     private string PublishingAddresses() => publisher==null ? "" :
         (SingleView ? approvals.TabletName()+"\n" : "") + string.Join("\n",LanAddress.Current().Take(3)
-        .Select(lan=>$"{lan.Adapter}   {lan.Address}:{publisher.Port}").DefaultIfEmpty("Waiting for a local network…"));
+        .Select(lan=>$"{lan.Adapter}   {lan.Address}:{publisher.Port}").DefaultIfEmpty(Ui.T("Waiting for a local network…")));
 
     private void ToggleLead()
     {
@@ -613,7 +616,7 @@ public sealed partial class Stage
     private void ShowGroup(Action? back=null)
     {
         var body=new Border { Child=GroupPanel() };
-        Dialog("Play together",body,()=>{ groupDetails=null; syncLabel=groupHeading=addressLabel=null; },back,maxWidth:470);
+        Dialog(Ui.T("Play together"),body,()=>{ groupDetails=null; syncLabel=groupHeading=addressLabel=null; },back,maxWidth:470);
         groupDetails=body;
     }
 
@@ -634,8 +637,8 @@ public sealed partial class Stage
             button.Click+=(_,_)=>toggle();
             return button;
         }
-        var lead=ToggleRole("Lead",ToggleLead);
-        var follow=ToggleRole("Follow",ToggleFollow);
+        var lead=ToggleRole(Ui.T("Lead"),ToggleLead);
+        var follow=ToggleRole(Ui.T("Follow"),ToggleFollow);
         follow.IsEnabled=!leading;
         void SetRole(ToggleButton button,bool active,string icon,string label,string command,string help)
         {
@@ -644,18 +647,18 @@ public sealed partial class Stage
             Avalonia.Automation.AutomationProperties.SetName(button,command);
             HoverHint.SetTip(button,help);
         }
-        var leadAction=leading ? "Release lead" : "Take lead";
-        SetRole(lead,leading,"broadcast","Lead",leadAction,leadAction+" (Ctrl+L)");
+        var leadAction=leading ? Ui.T("Release lead") : Ui.T("Take lead");
+        SetRole(lead,leading,"broadcast",Ui.T("Lead"),leadAction,leadAction+" (Ctrl+L)");
         bool? wasFollowing=null;
         updateFollow=()=>
         {
             UpdateGroupLabel();
             if (wasFollowing==following) return;
             wasFollowing=following;
-            var action=following ? "Unfollow" : "Follow";
-            var help=leading ? "You’ll follow automatically when someone takes the lead" :
-                (following ? "Stop following the leader" : "Follow the leader’s song and section")+" (Ctrl+F)";
-            SetRole(follow,following,"users-three","Follow",action,help);
+            var action=following ? Ui.T("Unfollow") : Ui.T("Follow");
+            var help=leading ? Ui.T("You’ll follow automatically when someone takes the lead") :
+                (following ? Ui.T("Stop following the leader") : Ui.T("Follow the leader’s song and section"))+" (Ctrl+F)";
+            SetRole(follow,following,"users-three",Ui.T("Follow"),action,help);
         };
         updateFollow();
         return Layout("Auto",full ? "Auto,6,Auto" : "*,6,*",(lead,0,0),(follow,0,2));
@@ -663,15 +666,15 @@ public sealed partial class Stage
 
     private Control GroupBar()
     {
-        var details=Btn("",()=>ShowGroup(),"Group details");
+        var details=Btn("",()=>ShowGroup(),Ui.T("Group details"));
         details.Classes.Add("night");
         details.HorizontalAlignment=HorizontalAlignment.Stretch;
         details.HorizontalContentAlignment=HorizontalAlignment.Stretch;
         var label=groupLabel=Text(GroupStatus,13,"#FFFFFF",true);
         var symbol=Glyph(publisher!=null ? "broadcast" : "users-three",18,"#66E4D1");
         details.Content=Layout("*","24,*",(symbol,0,0),(label,0,1));
-        var leave=publisher!=null ? Icon("stop-circle","Stop sharing",LeaveGroup,night:true)
-            : Icon("sign-out","Leave",LeaveGroup,night:true);
+        var leave=publisher!=null ? Icon("stop-circle",Ui.T("Stop sharing"),LeaveGroup,night:true)
+            : Icon("sign-out",Ui.T("Leave"),LeaveGroup,night:true);
         foreach (var button in new[]{details,leave})
         {
             button.MinWidth=button.MinHeight=button.Height=34;
@@ -690,31 +693,33 @@ public sealed partial class Stage
         var actions = new WrapPanel();
         void Add(string label, Action run, bool light = false)
         {
-            var button = Btn(label,run,light:light,icon:label=="Leave" ? "sign-out" : null);
+            var button = Btn(label,run,light:light,icon:label==Ui.T("Leave") ? "sign-out" : null);
             button.Margin = new(0,2,5,2);
             button.Padding = new(9,5);
             actions.Children.Add(button);
         }
-        var heading = groupHeading = Text(Connected ? GroupStatus : "Play together",15,bold:true);
+        var heading = groupHeading = Text(Connected ? GroupStatus : Ui.T("Play together"),15,bold:true);
         panel.Children.Add(Layout("Auto","26,*",(Glyph("users-three",20,"#08786E"),0,0),(heading,0,1)));
         if (!Connected)
         {
             var block=PublishBlock;
-            var publish = Btn("Publish",Publish,enabled:block==null,icon:"broadcast");
+            var publish = Btn(Ui.T("Publish"),Publish,enabled:block==null,icon:"broadcast");
             HoverHint.SetTip(publish,block ?? PublishLabel(PublishingMode));
             if (block!=null) panel.Children.Add(Explanation(block));
-            var join = Btn("Join",JoinDialog,light:true,icon:"sign-in");
+            var join = Btn(Ui.T("Join"),JoinDialog,light:true,icon:"sign-in");
             publish.HorizontalAlignment = join.HorizontalAlignment = HorizontalAlignment.Stretch;
             publish.Padding = join.Padding = new(4,5);
-            panel.Children.Add(Layout("Auto","1.2*,6,*",(publish,0,0),(join,0,2)));
+            panel.Children.Add(sidebar<290 && Ui.Language!="en"
+                ? Layout("Auto,6,Auto","*",(publish,0,0),(join,2,0))
+                : Layout("Auto","1.2*,6,*",(publish,0,0),(join,0,2)));
         }
         else
         {
             if (localSync!=null)
-                panel.Children.Add(syncLabel=Explanation(localStatus.Length==0 ? "Connecting local library…" : localStatus));
+                panel.Children.Add(syncLabel=Explanation(localStatus.Length==0 ? Ui.T("Connecting local library…") : localStatus));
             if (publisher != null)
             {
-                panel.Children.Add(Explanation("Remembered devices join automatically with the same access. For manual connections, use one of these addresses."));
+                panel.Children.Add(Explanation(Ui.T("Remembered devices join automatically with the same access. For manual connections, use one of these addresses.")));
                 addressLabel=Text(PublishingAddresses(),13);
                 addressLabel.TextWrapping=TextWrapping.Wrap;
                 panel.Children.Add(addressLabel);
@@ -722,11 +727,11 @@ public sealed partial class Stage
             if (notice.Length!=0) panel.Children.Add(Explanation(notice));
             if (!songsOnly)
             {
-                if (leader.Length==0) panel.Children.Add(Explanation("No one is leading. Take the lead to guide the playlist."));
-                Add(leading ? "Release lead" : "Take lead",ToggleLead);
-                if (!leading) Add(following ? "Unfollow" : "Follow",ToggleFollow,true);
+                if (leader.Length==0) panel.Children.Add(Explanation(Ui.T("No one is leading. Take the lead to guide the playlist.")));
+                Add(leading ? Ui.T("Release lead") : Ui.T("Take lead"),ToggleLead);
+                if (!leading) Add(following ? Ui.T("Unfollow") : Ui.T("Follow"),ToggleFollow,true);
             }
-            Add(publisher == null ? "Leave" : "Stop sharing",LeaveGroup,true);
+            Add(publisher == null ? Ui.T("Leave") : Ui.T("Stop sharing"),LeaveGroup,true);
             panel.Children.Add(actions);
         }
         return new Border { Background = Brush.Parse("#F1F7FA"), CornerRadius = new(12), Padding = new(10),
@@ -735,7 +740,7 @@ public sealed partial class Stage
 
     internal static string NetworkHint(string? input, LanAddress[] networks)
     {
-        if (networks.Length == 0) return "Check that Wi-Fi or Ethernet is connected.";
+        if (networks.Length == 0) return Ui.T("Check that Wi-Fi or Ethernet is connected.");
         var local = string.Join("   ·   ", networks.Take(2).Select(lan=>$"{lan.Adapter}  {lan.Address}"));
         if (IPEndPoint.TryParse(input?.Trim() ?? "", out var remote) && remote.AddressFamily == AddressFamily.InterNetwork &&
             !IPAddress.IsLoopback(remote.Address) && !networks.Any(lan=>lan.Contains(remote.Address)))
@@ -747,15 +752,15 @@ public sealed partial class Stage
 
     private void JoinDialog()
     {
-        var address=new TextBox { Watermark="Address and port, e.g. 192.168.1.8:51722" };
+        var address=new TextBox { Watermark=Ui.T("Address and port, e.g. 192.168.1.8:51722") };
         var cancellation=new CancellationTokenSource();
         var networks=LanAddress.Current();
         var hint=Explanation(NetworkHint(null,networks));
         address.TextChanged+=(_,_)=>hint.Text=NetworkHint(address.Text,networks);
-        var status=Explanation("Looking for nearby publishers…");
+        var status=Explanation(Ui.T("Looking for nearby publishers…"));
         var found=new StackPanel { Spacing=7 };
         var manual=new StackPanel { IsVisible=false, Spacing=9 };
-        var toggle=Btn("Enter address",null,light:true);
+        var toggle=Btn(Ui.T("Enter address"),null,light:true);
         toggle.Click+=(_,_)=>
         {
             toggle.IsVisible=false;
@@ -771,7 +776,7 @@ public sealed partial class Stage
         {
             if (closed || joining) return;
             var current=nearby.Rooms.ToArray();
-            status.Text=current.Length==0 ? "Looking for nearby publishers…" : "Select a device to join its playlist.";
+            status.Text=current.Length==0 ? Ui.T("Looking for nearby publishers…") : Ui.T("Select a device to join its playlist.");
             if (found.Children.Select(b=>b.Tag).SequenceEqual(current)) return;
             found.Children.Clear();
             foreach (var room in current)
@@ -806,7 +811,7 @@ public sealed partial class Stage
             void Failed()
             {
                 if (!closed && browser==next && !joining && found.Children.Count==0)
-                    status.Text="Retrying local discovery… You can also enter an address.";
+                    status.Text=Ui.T("Retrying local discovery… You can also enter an address.");
             }
             next.Failed+=_=>Dispatcher.UIThread.Post(Failed);
             try { next.Browse(); }
@@ -827,12 +832,12 @@ public sealed partial class Stage
                     toggle.IsVisible=true;
                 }
                 toggle.IsEnabled=manual.IsEnabled=found.IsEnabled=false;
-                var publisherName=device ?? "the publisher";
-                status.Text=$"Connecting to {publisherName}…";
+                var publisherName=device ?? Ui.T("the publisher");
+                status.Text=string.Format(Ui.T("Connecting to {0}…"),publisherName);
                 var reply=await client.Join(host,port,fingerprint,cancellation.Token,
-                    ()=>Dispatcher.UIThread.Post(()=> { if (!closed && joining) status.Text=$"Waiting for {publisherName} to approve…"; }));
+                    ()=>Dispatcher.UIThread.Post(()=> { if (!closed && joining) status.Text=string.Format(Ui.T("Waiting for {0} to approve…"),publisherName); }));
                 if (closed) { client.Dispose(); return; }
-                if (reply.List == null) throw new InvalidDataException(reply.Error ?? "Playlist unavailable.");
+                if (reply.List == null) throw new InvalidDataException(reply.Error ?? Ui.T("Playlist unavailable."));
                 peer = client;
                 songsOnly=client.SongsOnly;
                 if (!songsOnly)
@@ -856,23 +861,23 @@ public sealed partial class Stage
                 Render();
                 if (ex is SocketException or TimeoutException)
                 {
-                    var reason=ex is SocketException socket ? socket.SocketErrorCode.ToString() : "Timed out";
-                    throw new IOException($"Could not reach the publisher at {host}:{port} ({reason}). Check the Wi-Fi address and port shown on the publisher in Play together.",ex);
+                    var reason=ex is SocketException socket ? socket.SocketErrorCode.ToString() : Ui.T("Timed out");
+                    throw new IOException(string.Format(Ui.T("Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together."),$"{host}:{port}",reason),ex);
                 }
                 throw;
             }
         }
 
-        manual.Children.AddRange([Text("Publisher address"),address,hint,TaskButton("Request to join",async ()=>
+        manual.Children.AddRange([Text(Ui.T("Publisher address")),address,hint,TaskButton(Ui.T("Request to join"),async ()=>
         {
             var input=address.Text?.Trim() ?? "";
             int split=input.LastIndexOf(':');
             if (split<1 || !int.TryParse(input[(split+1)..],out int port) || port is < 1 or > 65535)
-                throw new ArgumentException("Enter the address and port shown in Sharing.");
+                throw new ArgumentException(Ui.T("Enter the address and port shown in Sharing."));
             var pin=nearby.Rooms.FirstOrDefault(r=>$"{r.Host}:{r.Port}".Equals(input,StringComparison.OrdinalIgnoreCase))?.Fingerprint;
             await Join(input[..split],port,pin);
         })]);
-        Dialog("Join a playlist",new StackPanel { Spacing=12,Children={status,found,toggle,manual} },()=>
+        Dialog(Ui.T("Join a playlist"),new StackPanel { Spacing=12,Children={status,found,toggle,manual} },()=>
         {
             closed=true;
             timer.Stop();
@@ -893,7 +898,7 @@ public sealed partial class Stage
         if (credentialProblem)
         {
             if (songsOnly) LeaveGroup();
-            Message("Reconnect your Azure library before syncing local songs.");
+            Message(Ui.T("Reconnect your Azure library before syncing local songs."));
             return;
         }
         void Choose(bool sync,bool remember)
@@ -911,15 +916,15 @@ public sealed partial class Stage
             catch (Exception ex) { Fail(ex); }
         }
         if (choice is { Sync:true }) { Choose(true,false); return; }
-        var save=new CheckBox { Content="Remember my choice for this publisher",IsChecked=true,IsVisible=id!=null };
-        Dialog("Sync local library?",new StackPanel { Spacing=14, Children=
+        var save=new CheckBox { Content=Ui.T("Remember my choice for this publisher"),IsChecked=true,IsVisible=id!=null };
+        Dialog(Ui.T("Sync local library?"),new StackPanel { Spacing=14, Children=
         {
             Text(name,17,bold:true),
             Explanation(LocalInvite()),
-            Explanation("If edits conflict, the publisher’s version wins and your draft is kept as a private copy."),
+            Explanation(Ui.T("If edits conflict, the publisher’s version wins and your draft is kept as a private copy.")),
             save,
-            Row(songsOnly ? Btn("Cancel",CloseDialog,light:true) : Btn("Playlist only",()=>Choose(false,save.IsChecked==true),light:true),
-                Btn("Sync local library",()=>Choose(true,save.IsChecked==true)))
+            Row(songsOnly ? Btn(Ui.T("Cancel"),CloseDialog,light:true) : Btn(Ui.T("Playlist only"),()=>Choose(false,save.IsChecked==true),light:true),
+                Btn(Ui.T("Sync local library"),()=>Choose(true,save.IsChecked==true)))
         }},cleanup:()=>
         {
             if (peer==client && songsOnly && localSync==null) { StopGroup(); Draw(); }
@@ -930,39 +935,39 @@ public sealed partial class Stage
     {
         var panel=new StackPanel { Spacing=10 };
         if (approvals.Warning is {} warning) panel.Children.Add(Explanation(warning));
-        panel.Children.Add(Text("When I publish",17,bold:true));
-        panel.Children.Add(Explanation("These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open."));
+        panel.Children.Add(Text(Ui.T("When I publish"),17,bold:true));
+        panel.Children.Add(Explanation(Ui.T("These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.")));
         var allowed=approvals.All;
-        if (allowed.Length==0) panel.Children.Add(Explanation("No approved devices yet."));
+        if (allowed.Length==0) panel.Children.Add(Explanation(Ui.T("No approved devices yet.")));
         foreach (var group in allowed.GroupBy(d=>d.Fingerprint))
         {
             var device=group.First();
             var details=new StackPanel { Spacing=3,Children={Text(device.Device,15,bold:true)} };
             foreach (var item in group)
                 details.Children.Add(Explanation(item.Access+(item.Container==null ? "" : "\n"+item.Container)));
-            var forget=Btn("Forget",()=>
+            var forget=Btn(Ui.T("Forget"),()=>
             {
                 try { approvals.Forget(device.Fingerprint); RememberedDevices(); }
                 catch (Exception ex) { Fail(ex); }
-            },"Forget "+device.Device,light:true);
+            },Ui.T("Forget")+" "+device.Device,light:true);
             panel.Children.Add(Layout("Auto","*,10,Auto",(details,0,0),(forget,0,2)));
         }
-        panel.Children.Add(Text("When I join",17,bold:true));
-        panel.Children.Add(Explanation("These choices apply the next time you join a publisher offering local library sync."));
+        panel.Children.Add(Text(Ui.T("When I join"),17,bold:true));
+        panel.Children.Add(Explanation(Ui.T("These choices apply the next time you join a publisher offering local library sync.")));
         var publishers=approvals.Publishers;
-        if (publishers.Length==0) panel.Children.Add(Explanation("No saved library choices yet."));
+        if (publishers.Length==0) panel.Children.Add(Explanation(Ui.T("No saved library choices yet.")));
         foreach (var saved in publishers)
         {
-            string[] choices=saved.SongsOnly ? ["Ask next time","Sync songs"] : ["Ask next time","Playlist only","Sync local library"];
-            var select=Choice("Library choice for "+saved.Name,choices,saved.Sync ? choices.Length-1 : 1,index=>
+            string[] choices=saved.SongsOnly ? [Ui.T("Ask next time"),Ui.T("Sync songs")] : [Ui.T("Ask next time"),Ui.T("Playlist only"),Ui.T("Sync local library")];
+            var select=Choice(Ui.T("Local library")+" • "+saved.Name,choices,saved.Sync ? choices.Length-1 : 1,index=>
             {
                 try { approvals.SetChoice(saved.Fingerprint,saved.Name,index==0 ? null : index==choices.Length-1,saved.SongsOnly); }
                 catch (Exception ex) { Fail(ex); }
             });
-            var name=saved.SongsOnly ? saved.Name+" • Library only" : saved.Name;
+            var name=saved.SongsOnly ? saved.Name+" • "+Ui.T("Library only") : saved.Name;
             panel.Children.Add(Layout("Auto","*,10,Auto",(Text(name,15,bold:true),0,0),(select,0,2)));
         }
-        Dialog("Remembered devices",panel,back:Settings,maxWidth:590);
+        Dialog(Ui.T("Remembered devices"),panel,back:Settings,maxWidth:590);
     }
 
     private void OfferLibrary(LibraryAccess access)
@@ -974,12 +979,12 @@ public sealed partial class Stage
         }
         if (keys?.Editor != null && !access.Editor) return;
         if (access.Matches(keys?.Primary)) return;
-        var rights = access.Editor ? "Editor • Read and update shared songs" : "Musician • Download shared songs";
-        Dialog("Join shared library?",new StackPanel { Spacing=14, Children=
+        var rights = access.Editor ? Ui.T("Editor • Read and update shared songs") : Ui.T("Musician • Download shared songs");
+        Dialog(Ui.T("Join shared library?"),new StackPanel { Spacing=14, Children=
         {
             Text(access.Container,16,bold:true), Text(rights,15),
-            Explanation("Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private."),
-            Row(Btn("Playlist only",CloseDialog,light:true),Btn("Connect and sync",()=>
+            Explanation(Ui.T("Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.")),
+            Row(Btn(Ui.T("Playlist only"),CloseDialog,light:true),Btn(Ui.T("Connect and sync"),()=>
             {
                 LibraryKeys updated;
                 try { updated=new LibraryKeys(access,keys?.Reader); }

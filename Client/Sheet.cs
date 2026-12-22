@@ -28,14 +28,15 @@ public sealed partial class Stage
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             bool firstFailure=historyError==null;
-            historyError="Could not save play history. Retrying…";
+            historyError=Ui.T("Could not save play history. Retrying…");
             if (!disposed && firstFailure) refreshBrowser?.Invoke();
         }
     }
 
     private string PlaySummary(Guid id) => historyError ?? history.Warning ?? (history.For(id) is {} stats
-        ? $"{stats.Count} {(stats.Count==1 ? "play" : "plays")}   •   Last played {stats.LastPlayed:d MMM yyyy}"
-        : "0 plays   •   Never played");
+        ? Ui.Language!="en" ? $"{Ui.T("Plays")} {stats.Count}   •   {Ui.T("Last played")} {stats.LastPlayed:d}"
+            : $"{stats.Count} {(stats.Count==1 ? "play" : "plays")}   •   Last played {stats.LastPlayed:d MMM yyyy}"
+        : Ui.Language=="en" ? "0 plays   •   Never played" : Ui.T("Never played"));
     internal Func<ProjectionWindow> CreateProjection { get; init; } = () => new();
     private readonly ProjectionPictures projectionPictures;
     // This musician's sheet mode is independent of incoming projector cues.
@@ -75,32 +76,32 @@ public sealed partial class Stage
     {
         updateSection=updateSequence=null;
         Button? logoButton=null;
-        var toggle = Btn("Chords", () =>
+        var toggle = Btn(Ui.T("Chords"), () =>
         {
             chords = !chords;
             Persist(); Draw();
-        }, "Show or hide chords", !chords, icon:"guitar");
+        }, Ui.T("Show or hide chords"), !chords, icon:"guitar");
         var tools = Row(toggle);
         if (Online && full) tools.Children.Add(RoleButtons());
         if ((projection!=null || TabletDisplay?.Slide!=null) && display.Logo!=null && Driving)
-            tools.Children.Add(logoButton=Icon(showLogo?"music-notes":"image-square",showLogo?"Show lyrics":"Show logo",()=>{ showLogo=!showLogo; Draw(); }));
+            tools.Children.Add(logoButton=Icon(showLogo?"music-notes":"image-square",showLogo?Ui.T("Show lyrics"):Ui.T("Show logo"),()=>{ showLogo=!showLogo; Draw(); }));
         if (Main!=null || TabletDisplay!=null || Online)
         {
-            var control=Icon("projector-screen",Driving ? "Release projector" : "Control projector",Project,
+            var control=Icon("projector-screen",Driving ? Ui.T("Release projector") : Ui.T("Control projector"),Project,
                 Driving || list.Current?.Song.IsPrivate!=true);
             if (Driving) control.Classes.Remove("light");
-            HoverHint.SetTip(control,(Driving ? "Release projector" :
-                RemoteDriver ? ProjectorStatus+" • Take control" : "Control projector")+" (Ctrl+P)");
+            HoverHint.SetTip(control,(Driving ? Ui.T("Release projector") :
+                RemoteDriver ? ProjectorStatus+" • "+Ui.T("Take control") : Ui.T("Control projector"))+" (Ctrl+P)");
             tools.Children.Add(control);
         }
-        var mode=Icon("whole-song","Enable verse selection",null,Driving);
+        var mode=Icon("whole-song",Ui.T("Enable verse selection"),null,Driving);
         void UpdateMode()
         {
             mode.Classes.Set("light",!CanSelectVerse);
             mode.Content=Glyph(CanSelectVerse ? "verse-only" : "whole-song",22);
-            var action=CanSelectVerse ? "Project whole song" : "Enable verse selection";
+            var action=CanSelectVerse ? Ui.T("Project whole song") : Ui.T("Enable verse selection");
             Avalonia.Automation.AutomationProperties.SetName(mode,action);
-            HoverHint.SetTip(mode,Driving ? action : "Take projector control to enable verse selection");
+            HoverHint.SetTip(mode,Driving ? action : Ui.T("Take projector control to enable verse selection"));
         }
         mode.Click+=(_,_) =>
         {
@@ -112,13 +113,13 @@ public sealed partial class Stage
         };
         UpdateMode();
         tools.Children.Add(mode);
-        tools.Children.Add(Icon(full ? "arrows-in" : "arrows-out",full ? "Exit full screen" : "Full screen",Fullscreen));
-        if (full) tools.Children.Add(Icon("gear-six","Settings", Settings));
+        tools.Children.Add(Icon(full ? "arrows-in" : "arrows-out",full ? Ui.T("Exit full screen") : Ui.T("Full screen"),Fullscreen));
+        if (full) tools.Children.Add(Icon("gear-six",Ui.T("Settings"), Settings));
         if (list.Current is not {} entry)
         {
             var empty = new StackPanel { Spacing = 20, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
-            empty.Children.Add(Text("The playlist is empty",23,bold:true));
-            empty.Children.Add(Btn("Add a song",LibraryDialog,icon:"plus"));
+            empty.Children.Add(Text(Ui.T("The playlist is empty"),23,bold:true));
+            empty.Children.Add(Btn(Ui.T("Add a song"),LibraryDialog,icon:"plus"));
             tools.HorizontalAlignment = HorizontalAlignment.Right;
             return new Border { Padding = new(16), Child = Layout("Auto,*","*",(tools,0,0),(empty,1,0)) };
         }
@@ -126,16 +127,16 @@ public sealed partial class Stage
         var tune = player.For(entry);
         var key = tune.Concert(chart.Key);
         var title = Text(chart.Title, compact ? 19 : 25, bold:true);
-        var capo=tune.Capo==0 ? "" : $"   •   Capo {tune.Capo}"+
-            (chart.Key.Length==0 ? "" : $"   •   Play {tune.ShapeKey(chart.Key)} shapes");
-        var subtitle = Text((entry.Song.IsPrivate ? "Private   •   " : "")+$"Key {key}" + capo +
+        var capo=tune.Capo==0 ? "" : "   •   "+Ui.T("Capo")+" "+tune.Capo+
+            (chart.Key.Length==0 ? "" : "   •   "+string.Format(Ui.T("Play {0} shapes"),tune.ShapeKey(chart.Key)));
+        var subtitle = Text((entry.Song.IsPrivate ? Ui.T("Private")+"   •   " : "")+Ui.T("Key")+" "+key + capo +
             (chart.Author.Length == 0 ? "" : "   /   " + chart.Author), 14, "#47627A");
         var songInfo=subtitle.Text;
         var name = new StackPanel { Spacing = 3, Margin = new(0,0,10,0), VerticalAlignment = VerticalAlignment.Center, Children = { title, subtitle } };
         if (peer == null || songsOnly)
             tools.Children.Insert(0,compact
-                ? Icon("pencil-simple","Edit",()=>Editor(entry.Song),CanEdit)
-                : Btn("Edit",()=>Editor(entry.Song),light:true,enabled:CanEdit,icon:"pencil-simple"));
+                ? Icon("pencil-simple",Ui.T("Edit"),()=>Editor(entry.Song),CanEdit)
+                : Btn(Ui.T("Edit"),()=>Editor(entry.Song),light:true,enabled:CanEdit,icon:"pencil-simple"));
         var head = full
             ? Layout("*","Auto,*,Auto",(new Border { Child = clock, Background = Brush.Parse("#182D45"),
                 CornerRadius = new(8), Padding = new(9,5), Margin = new(0,0,12,0), VerticalAlignment=VerticalAlignment.Center },0,0),
@@ -180,12 +181,12 @@ public sealed partial class Stage
         updateSection=()=>
         {
             subtitle.Text=Driving && OutputCue==null && !showLogo
-                ? wholeSong ? "Select a song or tap the chart to project" : "Select a section to project"
+                ? wholeSong ? Ui.T("Select a song or tap the chart to project") : Ui.T("Select a section to project")
                 : songInfo;
             if (logoButton!=null && logoVisible!=showLogo)
             {
                 logoVisible=showLogo;
-                var tip=showLogo ? "Show lyrics" : "Show logo";
+                var tip=showLogo ? Ui.T("Show lyrics") : Ui.T("Show logo");
                 logoButton.Content=Glyph(showLogo ? "music-notes" : "image-square",22);
                 Avalonia.Automation.AutomationProperties.SetName(logoButton,tip);
                 HoverHint.SetTip(logoButton,tip);
@@ -212,16 +213,16 @@ public sealed partial class Stage
             HoverHint.SetTip(button,$"{label} ({shortcut})");
             return button;
         }
-        var tuning = Row(TuningButton("♭","Lower key for playlist","Page Down",()=>ChangeKey(-1),CanEdit),
-            Text("Key "+key,14,bold:true),TuningButton("♯","Raise key for playlist","Page Up",()=>ChangeKey(1),CanEdit),
+        var tuning = Row(TuningButton("♭",Ui.T("Lower key for playlist"),"Page Down",()=>ChangeKey(-1),CanEdit),
+            Text(Ui.T("Key")+" "+key,14,bold:true),TuningButton("♯",Ui.T("Raise key for playlist"),"Page Up",()=>ChangeKey(1),CanEdit),
             new Border { Background=Brush.Parse("#D9E2EB"), Width=1, Height=24, Margin=new(3,0) },
-            TuningButton("minus","Lower my capo","Ctrl+Page Down",()=>ChangeCapo(-1), tune.Capo > 0),
-            Text("Capo "+tune.Capo,14,bold:true),TuningButton("plus","Raise my capo","Ctrl+Page Up",()=>ChangeCapo(1), tune.Capo<11));
-        var paging = Row(compact ? Icon("caret-left","Previous song",()=>Step(-1),list.Index>0)
-                : Btn("Previous",()=>Step(-1),"Previous song",light:true,enabled:list.Index>0,icon:"caret-left"),
-            Text(list.Held==null ? $"{list.Index+1} / {list.Items.Length}" : "Off list",14,"#44556A",true),
-            compact ? Icon("caret-right","Next song",()=>Step(1),list.NextIndex<list.Items.Length)
-                : Btn("Next",()=>Step(1),"Next song",enabled:list.NextIndex<list.Items.Length,icon:"caret-right",trailing:true));
+            TuningButton("minus",Ui.T("Lower my capo"),"Ctrl+Page Down",()=>ChangeCapo(-1), tune.Capo > 0),
+            Text(Ui.T("Capo")+" "+tune.Capo,14,bold:true),TuningButton("plus",Ui.T("Raise my capo"),"Ctrl+Page Up",()=>ChangeCapo(1), tune.Capo<11));
+        var paging = Row(compact ? Icon("caret-left",Ui.T("Previous song"),()=>Step(-1),list.Index>0)
+                : Btn(Ui.T("Previous"),()=>Step(-1),Ui.T("Previous song"),light:true,enabled:list.Index>0,icon:"caret-left"),
+            Text(list.Held==null ? $"{list.Index+1} / {list.Items.Length}" : Ui.T("Off list"),14,"#44556A",true),
+            compact ? Icon("caret-right",Ui.T("Next song"),()=>Step(1),list.NextIndex<list.Items.Length)
+                : Btn(Ui.T("Next"),()=>Step(1),Ui.T("Next song"),enabled:list.NextIndex<list.Items.Length,icon:"caret-right",trailing:true));
         var bottom = new Border { BorderThickness = new(0,1,0,0), BorderBrush = Brush.Parse("#DFE6ED"), Padding = new(14,10),
             Child = Layout("*","Auto,*,Auto",(tuning,0,0),(paging,0,2)) };
         return Layout("76,*,Auto","*",(header,0,0),(body,1,0),(bottom,2,0));
@@ -341,7 +342,7 @@ public sealed partial class Stage
         {
             if (projectorState==null)
             {
-                Message("Update the publisher to use projector control.");
+                Message(Ui.T("Update the publisher to use projector control."));
                 return;
             }
             Send(new(null,version,ControlProjector:!Driving));

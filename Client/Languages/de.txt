@@ -1,0 +1,469 @@
+A shared version differs from your saved song.	Geteilte Version weicht von deiner ab.
+Access confirmed. No files written.	Zugriff bestätigt, nichts geschrieben.
+Add	Hinzufügen
+Add a new song from the clipboard	Lied aus Zwischenablage hinzufügen
+Add a song	Lied hinzufügen
+Add lyric line	Textzeile hinzufügen
+Add section	Abschnitt hinzufügen
+Add song	Lied hinzufügen
+Add songs to the current playlist or open a saved one below.	Lieder hinzufügen oder Setlist öffnen.
+Added	Hinzugefügt
+Address and port, e.g. 192.168.1.8:51722	Adresse und Port, z. B. 192.168.1.8:51722
+All songs will stay in your library.	Alle Lieder bleiben in der Bibliothek.
+Allow join	Zulassen
+Allow local publishing	Lokale Freigabe erlauben
+Allow this device to join?	Gerätebeitritt zulassen?
+Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs.	Jeder mit der URL erhält deren Rechte. Nur HTTPS-SAS ohne Löschrecht verwenden. Zugangsdaten werden hier gespeichert und geteilte Lieder geladen.
+App default	Standard
+Appearance	Aussehen
+Append	Anhängen
+Apply sequence	Ablauf anwenden
+Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.	Mitglieder können Azure-Zugangsdaten weitergeben. Beenden widerruft keinen Zugriff. In Azure widerrufen.
+Archive shared song	Geteiltes Lied archivieren
+Archived	Archiviert
+Archived songs	Archivierte Lieder
+Archived • Hidden from the main library	Archiviert • In Bibliothek ausgeblendet
+Ask next time	Nächstes Mal fragen
+Author	Autor
+Auto font size	Automatische Größe
+Automatic approvals and local library choices	Freigaben und lokale Bibliothek
+Automatic • first other screen	Automatisch • Zweiter Bildschirm
+Azure SAS settings	Azure-SAS-Einstellungen
+Azure library	Azure-Bibliothek
+Back	Zurück
+Back to settings	Zurück zu Einstellungen
+Background	Hintergrund
+Background colour	Hintergrundfarbe
+Bold lyrics	Fettdruck
+Bottom	Unten
+Bridge	Bridge
+Browse songs	Lieder ansehen
+Browsing	Durchsuchen
+CCLI licence number	CCLI-Lizenznummer
+CURRENT SONG	AKTUELLES LIED
+Cancel	Abbrechen
+Cancel edit	Bearbeitung abbrechen
+Capo	Kapo
+Central website address (https://…)	Central-Adresse (https://…)
+Centre	Mitte
+Change image	Bild ändern
+Change logo	Logo ändern
+Change section	Abschnitt ändern
+Check Windows Firewall	Windows-Firewall prüfen
+Check access for local publishing	Lokalen Netzwerkzugriff prüfen
+Check that Wi-Fi or Ethernet is connected.	WLAN oder Ethernet prüfen.
+Check that the editor policy excludes delete and the musician policy is read-only.	Redaktion ohne Löschrecht, Musiker nur lesen.
+Checking access without writing any songs…	Prüfung ohne Schreibzugriff…
+Choose a background	Bild wählen
+Choose a connected external display.	Verbundenen Bildschirm wählen.
+Choose a projection image	Bild wählen
+Choose a valid JPEG or PNG image.	Gültiges JPEG oder PNG wählen.
+Choose image	Bild wählen
+Choose logo	Logo wählen
+Choose song key	Tonart wählen
+Choose what Publish shares next time. Private songs and private playlists always stay on this device.	Freigabe wählen. Private Lieder und Listen bleiben hier.
+Chord	Akkord
+Chord name	Akkordname
+ChordPro source	ChordPro-Quelltext
+Chords	Akkorde
+Chorus	Refrain
+Clear	Leeren
+Clear playlist	Setlist leeren
+Clear sequence	Ablauf leeren
+Clear the playlist?	Setlist leeren?
+Close	Schließen
+Conflict	Konflikt
+Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available.	Per Kabel oder AirPlay verbinden. Automatik startet bei Erkennung.
+Connect and sync	Verbinden und abgleichen
+Connected to {0}. Saved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles.	Verbunden mit {0}. URLs verborgen. Beide zum Behalten erneut eingeben.
+Connecting local library…	Verbinde Bibliothek…
+Connecting to {0}…	Verbinde mit {0}…
+Control projector	Projektor steuern
+Copyright	Urheberrecht
+Could not open the library.	Bibliothek konnte nicht geöffnet werden.
+Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together.	Verbindung zu {0} fehlgeschlagen ({1}). WLAN-Adresse und Port des Hosts prüfen.
+Could not save play history. Retrying…	Verlauf nicht gespeichert. Neuer Versuch…
+Create draft	Entwurf erstellen
+Create private copy	Private Kopie erstellen
+Credit font size	Größe der Angaben
+Current playlist	Aktuelle Setlist
+Custom image	Eigenes Bild
+Custom style for this song	Stil für dieses Lied
+DISPLAY	ANZEIGE
+Darken image	Bild abdunkeln
+Default for songs without an override.	Standardstil.
+Delete playlist	Setlist löschen
+Delete saved playlist?	Gespeicherte Setlist löschen?
+Delete “{0}”? {1} Songs and the current playlist will stay in place.	„{0}“ löschen? {1} Lieder und aktuelle Liste bleiben.
+Deny	Ablehnen
+Device language	Gerätesprache
+Device name	Gerätename
+Direction	Richtung
+Disconnect	Trennen
+Disconnect before changing containers.	Vor Containerwechsel trennen.
+Disconnect shared library?	Bibliothek trennen?
+Displayed once at the bottom left with the title, author and any copyright notice.	Unten links mit Titel, Autor und Urheberrecht.
+Done	Fertig
+Double-click a song to add it and keep browsing.	Doppelklick zum Hinzufügen und Weitersuchen.
+Download only	Nur Download
+Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access.	Kopien bleiben lokal. Zugangsdaten entfernt, andere Zugriffe bleiben.
+Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one.	Akkord über Silbe ziehen. Zum Ändern antippen, zum Hinzufügen Lücke antippen.
+Drag to move • Click to edit	Ziehen zum Verschieben • Klicken zum Bearbeiten
+Edit	Ändern
+Edit sequence	Ablauf bearbeiten
+Edit shared songs	Geteilte Lieder bearbeiten
+Edit song	Lied bearbeiten
+Editor	Redakteur
+Editor SAS URL   •   Read, List, Write	SAS-URL Redaktion • Lesen, Auflisten, Schreiben
+Editor and musician	Redakteur und Musiker
+Editor • Read and update shared songs	Redakteur • Lesen und Bearbeiten
+Enable verse selection	Strophenauswahl aktivieren
+Enter a different name to save a private copy. The shared playlist will stay available.	Privatkopie anders benennen. Die geteilte Liste bleibt.
+Enter address	Adresse eingeben
+Enter the CCLI number using digits only, or leave it blank.	Nur Ziffern oder leer lassen.
+Enter the address and port shown in Sharing.	Adresse und Port der Freigabe eingeben.
+Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.	Lokale Lieder ({0}) zum Bearbeiten austauschen? Ohne Listen, private und Azure-Lieder.
+Exit full screen	Vollbild verlassen
+External display	Externer Bildschirm
+Extra line spacing	Zusätzlicher Zeilenabstand
+Fill and crop	Füllen und zuschneiden
+Finish syncing and stop sharing access before changing credentials.	Vor dem Ändern der Zugangsdaten Abgleich und Freigabe beenden.
+Fit inside	Einpassen
+Follow	Folgen
+Follow the leader’s song and section	Lied und Abschnitt der Leitung folgen
+Following	Folge
+Font size, layout, colours, backgrounds, CCLI and control	Schrift, Layout, Farben, Hintergründe und CCLI
+Forget	Vergessen
+Full screen	Vollbild
+Future changes stay on this device. Other devices keep any copies they already have.	Änderungen bleiben hier. Andere Geräte behalten Kopien.
+General background	Standardhintergrund
+Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists.	Anderen Titel wählen. Unabhängige Privatkopie nur auf diesem Gerät.
+Group details	Gruppendetails
+History & options	Verlauf und Optionen
+Horizontal	Horizontal
+Horizontal alignment	Horizontal
+I verified the stored policy permissions in Azure.	Ich habe die Azure-Berechtigungen geprüft.
+If edits conflict, the publisher’s version wins and your draft is kept as a private copy.	Bei Konflikten gilt die Hostversion. Dein Entwurf bleibt als Privatkopie.
+Image fit	Bildanpassung
+Import	Importieren
+Import ChordPro or Worship Inc XML	ChordPro oder Worship Inc XML importieren
+Import from Central	Aus Central importieren
+Import personal copy	Eigene Kopie importieren
+Importing your Worship Inc songs and playlist…	Importiere Lieder und Setlist…
+Intro	Intro
+Join	Beitreten
+Join a playlist	Setlist beitreten
+Join shared library?	Geteilter Bibliothek beitreten?
+Joined	Verbunden
+Joined this time. Could not save this device for future joins.	Verbunden. Gerät konnte nicht gespeichert werden.
+Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.	Zugang speichern und Lieder laden? Ersetzt die gespeicherte URL. Eigene Lieder bleiben privat.
+Keep both	Beide behalten
+Keep both saves your draft as a personal song and uses the shared version in the playlist.	Beide behalten speichert den Entwurf separat und nutzt die geteilte Version in der Liste.
+Keep locally	Lokal behalten
+Keep screen awake	Bildschirm wach halten
+Keep this playlist on this device. Song sharing stays unchanged.	Nur auf diesem Gerät. Liedfreigaben bleiben gleich.
+Key	Tonart
+Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose.	Geschriebene Tonart. Mit ♭ und ♯ transponieren.
+Language	Sprache
+Larger text	Text vergrößern
+Last played	Zuletzt gespielt
+Last sync	Letzter Abgleich
+Latest first	Neueste zuerst
+Lead	Leiten
+Leave	Verlassen
+Leave blank to hide credits	Leer lassen zum Ausblenden
+Leave local library sync before changing Azure credentials.	Vor Änderung des Azure-Zugriffs lokalen Abgleich beenden.
+Leave local library sync before disconnecting Azure.	Vor Änderung des Azure-Zugriffs lokalen Abgleich beenden.
+Leave local library sync before sharing songs with Azure.	Vor Änderung des Azure-Zugriffs lokalen Abgleich beenden.
+Leave the group to change privacy, or make a private copy.	Gruppe zum Ändern der Privatsphäre verlassen oder Privatkopie erstellen.
+Leave the group to open a private playlist.	Für private Setlists Gruppe verlassen.
+Left	Links
+Library only	Nur Bibliothek
+Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.	Nur Bibliothek erlaubt das Bearbeiten lokaler Lieder ohne Listen. Setlist + Bibliothek teilt auch die aktuelle Liste und synchronisiert gespeicherte Listen. Ohne Azure-Lieder.
+Line	Zeile
+Local	Lokal
+Local group	Lokale Gruppe
+Local library	Lokale Bibliothek
+Logo fit	Logoanpassung
+Logo preview	Logovorschau
+Looking for nearby publishers…	Suche Geräte in der Nähe…
+Lower key for playlist	Tonart der Setlist senken
+Lower my capo	Kapo tiefer
+Lyric font size	Textgröße
+Lyrics	Liedtext
+Make private copy	Private Kopie erstellen
+Manage library	Bibliothek verwalten
+Maximum song text size	Maximale Textgröße
+Middle	Mitte
+Minor keys	Molltonarten
+Missing song	Lied fehlt
+Move chord left	Akkord nach links
+Move chord right	Akkord nach rechts
+Move down	Nach unten
+Move up	Nach oben
+Musician	Musiker
+Musician SAS URL   •   Read and List only	SAS-URL Musiker • Nur Lesen und Auflisten
+Musician • Download shared songs	Musiker • Lieder laden
+Musician • Read only	Musiker • Nur lesen
+Never played	Nie gespielt
+New song	Neues Lied
+Next	Weiter
+Next section	Nächster Abschnitt
+Next song	Nächstes Lied
+No approved devices yet.	Keine zugelassenen Geräte.
+No approved songs found.	Keine freigegebenen Lieder.
+No extended display detected.	Kein erweiterter Bildschirm.
+No matching songs.	Keine Treffer.
+No one is leading. Take the lead to guide the playlist.	Keine Leitung. Übernimm die Setlist.
+No projector controller	Projektor frei
+No saved library choices yet.	Keine Auswahl gespeichert.
+No saved playlists yet.	Keine Setlists gespeichert.
+No screen on this device. You can still use the projector icon to control other screens in the group.	Kein lokaler Bildschirm. Andere per Projektorsymbol steuern.
+No versions available. Enable blob versioning on the Azure storage account to retain history.	Keine Versionen. Azure-Blobversionierung aktivieren.
+None	Keiner
+Not connected	Nicht verbunden
+Not now	Nicht jetzt
+Off list	Außerhalb
+Only on this device. Never sync or publish this song.	Nur hier. Nie synchronisieren oder teilen.
+Only on this device. This playlist cannot be synced or published. Song sharing stays unchanged.	Nur lokal. Kein Abgleich oder Teilen. Liedfreigaben bleiben gleich.
+Only this song uses these changes.	Nur dieses Lied.
+Open	Öffnen
+Open file	Datei öffnen
+Open playlist	Öffnen
+Open playlist?	Setlist öffnen?
+Open “{0}” and replace the current group playlist?	„{0}“ öffnen und Gruppenliste ersetzen?
+Open “{0}” and replace the current playlist?	„{0}“ öffnen und aktuelle Liste ersetzen?
+Opening your song library…	Bibliothek wird geöffnet…
+Other	Sonstiges
+Outline	Kontur
+Outline and shadow colour	Kontur- und Schattenfarbe
+Output & CCLI	Ausgabe und CCLI
+Output settings apply to this device.	Ausgabe dieses Geräts.
+Outro	Schluss
+PLAYLIST	SETLIST
+Password	Passwort
+Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them.	Vollständige Azure-Container-SAS-URL einfügen. Zwei verschiedene URLs für beide Rollen. Eigene Lieder bleiben bis zur Freigabe privat.
+Paste lyrics, chords or ChordPro	Text, Akkorde oder ChordPro einfügen
+Paste song	Lied einfügen
+Pending	Ausstehend
+People on your local network see this name when you publish or request to join.	Beim Teilen oder Beitritt im Netzwerk sichtbar.
+Play together	Zusammenspielen
+Play {0} shapes	Griffe in {0}
+Playlist + editor access	Setlist + Bearbeitungszugriff
+Playlist + local library	Setlist + lokale Bibliothek
+Playlist + musician access	Setlist + Musikerzugriff
+Playlist key	Tonart
+Playlist name	Name der Setlist
+Playlist only	Nur Setlist
+Playlist unavailable.	Setlist nicht verfügbar.
+Playlists	Setlists
+Playlists containing private songs always stay on this device.	Listen mit privaten Liedern bleiben hier.
+Plays	Einsätze
+Pre-Chorus	Pre-Chorus
+Prevent idle sleep while Worship Inc is active.	Verhindert den Standby bei Nutzung.
+Preview	Vorschau
+Previous	Zurück
+Previous section	Voriger Abschnitt
+Previous song	Voriges Lied
+Private	Privat
+Private copy	Private Kopie
+Private only	Nur private
+Private playlist	Private Setlist
+Private playlist. Open a public playlist or select Library only in Settings.	Private Liste. Öffentliche Liste öffnen oder Nur Bibliothek wählen.
+Private song title	Privater Titel
+Private songs can only be used in your own playlist.	Private Lieder nur in eigener Setlist.
+Project lyrics on	Text projizieren auf
+Project whole song	Ganzes Lied projizieren
+Projection background	Hintergrund
+Projection screen	Projektionsfläche
+Projector	Projektor
+Publish	Teilen
+Publish or join a local group	Lokale Gruppe starten oder beitreten
+Publisher address	Hostadresse
+Publishing	Veröffentlichung
+Raise key for playlist	Tonart der Setlist erhöhen
+Raise my capo	Kapo höher
+Read-only playlist. Enter a different name to save your own copy.	Schreibgeschützt. Anderen Namen für Kopie wählen.
+Reconnect Azure before sharing local songs.	Vor dem Abgleich Azure neu verbinden.
+Reconnect required	Neu verbinden
+Reconnect your Azure library before syncing local songs.	Vor dem Abgleich Azure neu verbinden.
+Reconnecting…	Neuverbinden…
+Recreate shared	Geteilte neu erstellen
+Redo	Wiederholen
+Refresh status	Status aktualisieren
+Release lead	Leitung abgeben
+Release projector	Projektor freigeben
+Remember my choice for this publisher	Für diesen Host merken
+Remember this device for this access	Gerät und Zugriff merken
+Remembered devices	Gespeicherte Geräte
+Remembered devices join automatically with the same access. For manual connections, use one of these addresses.	Gespeicherte Geräte treten automatisch bei. Adressen für manuelle Verbindung.
+Remove	Entfernen
+Remove chord	Akkord entfernen
+Remove song	Lied entfernen
+Replace credentials	Zugangsdaten ändern
+Replace local copy	Lokale Kopie ersetzen
+Replace shared	Geteilte ersetzen
+Request to join	Beitritt anfragen
+Reset style	Stil zurücksetzen
+Restore as new version	Als neue Version wiederherstellen
+Restore sea	Meer wiederherstellen
+Retry	Erneut versuchen
+Retry import	Import wiederholen
+Retrying Bonjour…	Bonjour erneut versuchen…
+Retrying local discovery… You can also enter an address.	Erneute Suche… Adresseingabe möglich.
+Review changes	Änderungen prüfen
+Review song changes	Liedänderungen prüfen
+Right	Rechts
+SHARING	FREIGABE
+Sample slide	Beispiel
+Save	Speichern
+Save and add to playlist	Speichern und zur Setlist
+Save as new	Neu speichern
+Save changes to this playlist, or enter a different name to save a copy.	Speichern oder für Kopie umbenennen.
+Save name	Name speichern
+Save playlist	Setlist speichern
+Save privately without adding to the shared playlist.	Privat speichern ohne zur geteilten Liste hinzuzufügen.
+Save sequence	Ablauf speichern
+Save settings	Einstellungen speichern
+Save shared	Geteilt speichern
+Save to library	In Bibliothek speichern
+Saved playlists	Gespeicherte Setlists
+Saves a private copy on this device. The live group playlist stays shared.	Lokale Privatkopie. Gruppenliste bleibt geteilt.
+Saves the order, keys and selected section.	Speichert Reihenfolge, Tonarten und Abschnitt.
+Saving this shared playlist also shares the new songs with everyone in the Azure library.	Neue Lieder werden mit allen in Azure geteilt.
+Screen margins	Bildschirmränder
+Search	Suchen
+Search songs	Lieder suchen
+Search titles, lyrics or authors	Titel, Text oder Autor suchen
+Section	Abschnitt
+Section name	Abschnittsname
+Sections	Abschnitte
+Select a device to join its playlist.	Gerät wählen, um der Setlist beizutreten.
+Select a section to project	Abschnitt zum Projizieren wählen
+Select a song or tap the chart to project	Lied wählen oder Liedblatt antippen
+Sequence	Ablauf
+Settings	Einstellungen
+Shadow	Schatten
+Shadow depth	Schattentiefe
+Share	Teilen
+Share added songs?	Hinzugefügte Lieder teilen?
+Share and save	Teilen und speichern
+Share and sync	Teilen und abgleichen
+Share matching songs	Treffer teilen
+Share personal songs	Eigene Lieder teilen
+Share playlist	Setlist teilen
+Share playlist?	Setlist teilen?
+Share songs	Lieder teilen
+Share songs?	Lieder teilen?
+Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.	Lokale Lieder ({0}) und Listen verschlüsselt teilen? Mitglieder dürfen Lieder bearbeiten und Listen speichern oder löschen. Ohne private und Azure-Inhalte und Listen damit.
+Share {0} songs with everyone who has access to {1}? Their ChordPro text and future edits will sync. Your other data stays local.	Lieder ({0}) mit allen in {1} teilen? ChordPro und Änderungen werden synchronisiert. Rest bleibt lokal.
+Share “{0}” and all its songs with everyone in your Azure library? Future changes and deletions will sync.	„{0}“ und Lieder mit allen in Azure teilen? Änderungen und Löschungen werden synchronisiert.
+Shared	Geteilt
+Shared library	Geteilte Bibliothek
+Shared song	Geteiltes Lied
+Shared songs	Geteilte Lieder
+Shared version	Geteilte Version
+Sharing	Freigabe aktiv
+Show chords on my song sheet	Akkorde im Liedblatt anzeigen
+Show credits when a CCLI number is set	Angaben bei CCLI-Nummer anzeigen
+Show logo	Logo zeigen
+Show lyrics	Text zeigen
+Show or hide chords	Akkorde ein-/ausblenden
+Show sequence panel	Ablauf für alle Lieder anzeigen
+Show sequence panel for all songs	Ablauf für alle Lieder anzeigen
+Sign in	Anmelden
+Size & layout	Größe und Layout
+Smaller text	Text verkleinern
+Solid colour	Einfarbig
+Song background	Liedhintergrund
+Song library	Liedbibliothek
+Song results	Ergebnisse
+Song sequence	Liedablauf
+Song sheet	Liedblatt
+Song title	Liedtitel
+Standby logo	Pausenlogo
+Steps	Schritte
+Stop following the leader	Nicht mehr folgen
+Stop publishing library access first.	Zuerst Zugriffsfreigabe beenden.
+Stop sharing	Freigabe beenden
+Stretch	Strecken
+Sync local library	Lokale Bibliothek synchronisieren
+Sync local library?	Lokale Bibliothek synchronisieren?
+Sync now	Synchronisieren
+Sync pending edits before switching to read-only.	Vor Wechsel zu Nur Lesen synchronisieren.
+Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends.	Abgleich nach Änderungen und alle fünf Minuten. Live-Lieder bleiben bis zum Ende unverändert.
+Sync songs	Lieder synchronisieren
+Sync the songs to your library before saving this playlist.	Vor dem Speichern Lieder synchronisieren.
+Sync, share and review songs	Lieder abgleichen, teilen und prüfen
+Syncing library…	Bibliothek wird synchronisiert…
+Syncing…	Synchronisiere…
+Tag	Wiederholung
+Take control	Steuerung übernehmen
+Take lead	Leitung übernehmen
+Take projector control to enable verse selection	Zur Strophenauswahl Projektor übernehmen
+Take the lead to change the playlist.	Zum Wechseln Leitung übernehmen.
+Take the lead to open a playlist for the group.	Zum Öffnen für die Gruppe Leitung übernehmen.
+Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.	Abschnitte der Reihe nach antippen, zum Wiederholen erneut. Leer für Originalfolge.
+Test access	Zugriff testen
+Text colour	Textfarbe
+Text size, chords, sequence panel and backgrounds	Text, Akkorde, Ablauf und Hintergründe
+The library changed. Copy your ChordPro draft and reopen this song.	Bibliothek geändert. ChordPro-Entwurf kopieren und Lied neu öffnen.
+The playlist is empty	Setlist ist leer
+The shared copy has changed.	Geteilte Kopie geändert.
+The shared file is missing. Your local chart is intact.	Geteilte Datei fehlt. Lokale Kopie intakt.
+The song or your permissions changed. Reopen the sequence.	Lied oder Rechte geändert. Ablauf erneut öffnen.
+These choices apply the next time you join a publisher offering local library sync.	Gilt beim nächsten Beitritt mit lokalem Abgleich.
+These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.	Automatischer Beitritt. Vergessen erfordert künftig Zustimmung und trennt niemanden.
+This account has no groups.	Dieses Konto hat keine Gruppen.
+This clears the playlist for everyone. The leader’s live song stays on screen until they select another song.	Leert die Liste für alle. Das Lied bleibt bis zum Wechsel durch die Leitung.
+This deletion will also sync with your local library group.	Auch in der lokalen Gruppe gelöscht.
+This playlist changed on another device. Open the latest version or enter a new name.	Liste geändert. Neu öffnen oder umbenennen.
+This playlist will be available to publish and sync with a local group.	Mit lokaler Gruppe teilbar und synchronisierbar.
+This removes it from the Azure library for everyone.	Wird für alle aus Azure gelöscht.
+This removes the saved copy on this device.	Die lokale Kopie wird gelöscht.
+This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.	Schwarz bis zur Übernahme und Auswahl eines Lieds oder Abschnitts. Zum Abschalten Keiner wählen.
+Timed out	Zeitüberschreitung
+Top	Oben
+Turn off Auto to choose a size. Long sections still shrink to fit.	Auto ausschalten, um die Größe zu wählen. Lange Texte werden verkleinert.
+Type lyrics	Text eingeben
+Typeface	Schriftart
+Unarchive	Aus Archiv holen
+Unavailable	Nicht verfügbar
+Undo	Zurück
+Unfollow	Nicht mehr folgen
+Unsaved changes to the current list will be lost.	Ungespeicherte Änderungen gehen verloren.
+Update the publisher to use projector control.	Host für Projektorsteuerung aktualisieren.
+Update the publishing app to enable shared playlist editing.	Host aktualisieren, um geteilte Listen zu bearbeiten.
+Updated	Aktualisiert
+Use general	Standard nutzen
+Use shared	Geteilte nutzen
+Use song sheet background	Liedblatthintergrund
+Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device.	Mit Bildtaste zwischen Text und Logo wechseln.
+Use written order	Originalfolge
+Username	Benutzername
+Verse	Strophe
+Version history	Versionsverlauf
+Vertical	Vertikal
+Vertical alignment	Vertikal
+View	Ansehen
+Visual editor	Visueller Editor
+Wait for sync to finish before changing credentials.	Ende der Synchronisierung abwarten.
+Waiting for LAN…	Warte auf LAN…
+Waiting for a local network…	Warte auf lokales Netz…
+Waiting for {0} to approve…	Warte auf Freigabe von {0}…
+Waiting to sync	Warte auf Abgleich
+When I join	Beim Beitritt
+When I publish	Beim Teilen
+Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.	Firewall kann Verbindungen blockieren. Einstellungen → Windows Firewall prüfen.
+Working…	Bitte warten…
+Written order	Originalfolge
+You control the projector	Du steuerst den Projektor
+Your name in song history (optional)	Name im Verlauf (optional)
+Your name in version history	Name im Verlauf (optional)
+Your version	Deine Version
+You’ll follow automatically when someone takes the lead	Du folgst der neuen Leitung automatisch
+You’re leading	Du leitest
+e.g. David’s iPad	z. B. Davids iPad
+song	Lied
+songs	Lieder
+the publisher	Host

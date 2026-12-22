@@ -1,0 +1,469 @@
+A shared version differs from your saved song.	Iba ang bersyong ibinahagi sa na-save mo.
+Access confirmed. No files written.	Kumpirmado ang access. Walang isinulat.
+Add	Idagdag
+Add a new song from the clipboard	Magdagdag mula sa clipboard
+Add a song	Magdagdag ng awit
+Add lyric line	Magdagdag ng linya
+Add section	Magdagdag ng bahagi
+Add song	Magdagdag ng awit
+Add songs to the current playlist or open a saved one below.	Magdagdag ng awit o buksan ang listahan.
+Added	Naidagdag
+Address and port, e.g. 192.168.1.8:51722	Address at port, hal. 192.168.1.8:51722
+All songs will stay in your library.	Mananatili ang mga awit sa library.
+Allow join	Payagan
+Allow local publishing	Payagan ang lokal na pagbabahagi
+Allow this device to join?	Payagang sumali ang device?
+Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs.	May pahintulot ang sinumang may URL. Gumamit ng HTTPS-only SAS na walang pahintulot magbura. Ise-save rito ang kredensyal at ida-download ang mga awit.
+App default	Default
+Appearance	Hitsura
+Append	Idagdag
+Apply sequence	Ilapat ang ayos
+Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.	Maipapasa ng mga miyembro ang kredensyal. Kahit ihinto ang pagbabahagi, bawiin ang access sa Azure.
+Archive shared song	I-archive ang ibinahaging awit
+Archived	Naka-archive
+Archived songs	Mga naka-archive na awit
+Archived • Hidden from the main library	Naka-archive • Nakatago sa library
+Ask next time	Itanong sa susunod
+Author	May-akda
+Auto font size	Awtomatikong laki
+Automatic approvals and local library choices	Mga pahintulot at lokal na library
+Automatic • first other screen	Auto • Unang ibang screen
+Azure SAS settings	Mga setting ng Azure SAS
+Azure library	Azure library
+Back	Bumalik
+Back to settings	Bumalik sa mga setting
+Background	Background
+Background colour	Kulay ng background
+Bold lyrics	Makapal na liriko
+Bottom	Ibaba
+Bridge	Tulay
+Browse songs	Tingnan ang mga awit
+Browsing	Nagba-browse
+CCLI licence number	Numero ng lisensya CCLI
+CURRENT SONG	KASALUKUYANG AWIT
+Cancel	Kanselahin
+Cancel edit	Kanselahin ang pag-edit
+Capo	Capo
+Central website address (https://…)	Address ng Central (https://…)
+Centre	Gitna
+Change image	Palitan ang larawan
+Change logo	Palitan ang logo
+Change section	Baguhin ang bahagi
+Check Windows Firewall	Suriin ang Windows Firewall
+Check access for local publishing	Suriin ang lokal na network
+Check that Wi-Fi or Ethernet is connected.	Suriin ang Wi-Fi o Ethernet.
+Check that the editor policy excludes delete and the musician policy is read-only.	Walang pagbura para sa editor, basa lang para sa musikero.
+Checking access without writing any songs…	Sinusuri nang walang isinusulat…
+Choose a background	Pumili ng larawan
+Choose a connected external display.	Pumili ng nakakonektang screen.
+Choose a projection image	Pumili ng larawan
+Choose a valid JPEG or PNG image.	Pumili ng wastong JPEG o PNG.
+Choose image	Pumili ng larawan
+Choose logo	Pumili ng logo
+Choose song key	Pumili ng tono
+Choose what Publish shares next time. Private songs and private playlists always stay on this device.	Piliin ang ibabahagi. Dito lang ang pribadong awit at listahan.
+Chord	Chord
+Chord name	Pangalan ng chord
+ChordPro source	Pinagmulan ng ChordPro
+Chords	Chord
+Chorus	Koro
+Clear	Linisin
+Clear playlist	Linisin ang listahan
+Clear sequence	Linisin ang ayos
+Clear the playlist?	Linisin ang listahan?
+Close	Isara
+Conflict	Salungatan
+Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available.	Ikonekta sa cable o AirPlay. Magsisimula ang Auto kapag nakita.
+Connect and sync	Kumonekta at i-sync
+Connected to {0}. Saved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles.	Konektado sa {0}. Nakatago ang mga URL. Ilagay muli ang dalawa upang mapanatili.
+Connecting local library…	Kumokonekta sa library…
+Connecting to {0}…	Kumokonekta sa {0}…
+Control projector	Kontrolin ang projector
+Copyright	Karapatang-ari
+Could not open the library.	Hindi mabuksan ang library.
+Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together.	Hindi makakonekta sa {0} ({1}). Suriin ang Wi-Fi address at port ng host.
+Could not save play history. Retrying…	Hindi na-save ang kasaysayan. Sinusubukang muli…
+Create draft	Gumawa ng draft
+Create private copy	Gumawa ng pribadong kopya
+Credit font size	Laki ng kredito
+Current playlist	Kasalukuyang listahan
+Custom image	Sariling larawan
+Custom style for this song	Estilo ng awit na ito
+DISPLAY	DISPLAY
+Darken image	Padilimin ang larawan
+Default for songs without an override.	Default na estilo.
+Delete playlist	Burahin ang listahan
+Delete saved playlist?	Burahin ang na-save na listahan?
+Delete “{0}”? {1} Songs and the current playlist will stay in place.	Burahin ang “{0}”? {1} Mananatili ang mga awit at kasalukuyang listahan.
+Deny	Tanggihan
+Device language	Wika ng device
+Device name	Pangalan ng device
+Direction	Direksiyon
+Disconnect	Idiskonekta
+Disconnect before changing containers.	Idiskonekta bago magpalit ng container.
+Disconnect shared library?	Idiskonekta ang library?
+Displayed once at the bottom left with the title, author and any copyright notice.	Sa ibabang kaliwa kasama ang pamagat, may-akda at copyright.
+Done	Tapos
+Double-click a song to add it and keep browsing.	I-double click para magdagdag at magpatuloy.
+Download only	I-download lang
+Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access.	Mananatili ang mga kopya. Aalisin ang kredensyal nang hindi binabawi ang ibang access.
+Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one.	I-drag ang chord sa ibabaw ng pantig. Pindutin para i-edit o pindutin ang puwang para magdagdag.
+Drag to move • Click to edit	I-drag para ilipat • I-click para i-edit
+Edit	I-edit
+Edit sequence	I-edit ang ayos
+Edit shared songs	I-edit ang ibinahaging awit
+Edit song	I-edit ang awit
+Editor	Editor
+Editor SAS URL   •   Read, List, Write	SAS URL ng editor • Basa, lista, sulat
+Editor and musician	Editor at musikero
+Editor • Read and update shared songs	Editor • Basahin at i-edit ang mga awit
+Enable verse selection	Paganahin ang pagpili ng saknong
+Enter a different name to save a private copy. The shared playlist will stay available.	Ibang pangalan para sa pribadong kopya. Mananatili ang listahan.
+Enter address	Ilagay ang address
+Enter the CCLI number using digits only, or leave it blank.	Numero lang o blangko.
+Enter the address and port shown in Sharing.	Ilagay ang address at port sa pagbabahagi.
+Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.	Ibahagi ang {0} lokal na awit na maaaring i-edit ng grupo? Hindi kasama ang mga listahan, pribado at Azure na awit.
+Exit full screen	Umalis sa full screen
+External display	Panlabas na screen
+Extra line spacing	Dagdag na pagitan
+Fill and crop	Punuin at gupitin
+Finish syncing and stop sharing access before changing credentials.	Tapusin ang sync at pagtitigil ng pagbabahagi bago palitan ang kredensyal.
+Fit inside	Pagkasyahin
+Follow	Sundan
+Follow the leader’s song and section	Sundan ang awit at bahagi ng lider
+Following	Sinusundan
+Font size, layout, colours, backgrounds, CCLI and control	Font, ayos, kulay, background at CCLI
+Forget	Kalimutan
+Full screen	Full screen
+Future changes stay on this device. Other devices keep any copies they already have.	Dito lang ang pagbabago. Mananatili ang ibang kopya.
+General background	Pangkalahatang background
+Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists.	Gumamit ng ibang pamagat. Hiwalay at pribado ang kopya rito.
+Group details	Detalye ng grupo
+History & options	Kasaysayan at opsyon
+Horizontal	Pahalang
+Horizontal alignment	Pahalang
+I verified the stored policy permissions in Azure.	Nasuri ko ang mga pahintulot sa Azure.
+If edits conflict, the publisher’s version wins and your draft is kept as a private copy.	Sa salungatan, bersyon ng host ang susundin. Pribadong kopya ang draft mo.
+Image fit	Ayos ng larawan
+Import	Mag-import
+Import ChordPro or Worship Inc XML	Mag-import ng ChordPro o Worship Inc XML
+Import from Central	Mag-import mula sa Central
+Import personal copy	Mag-import ng sariling kopya
+Importing your Worship Inc songs and playlist…	Ini-import ang mga awit at listahan…
+Intro	Panimula
+Join	Sumali
+Join a playlist	Sumali sa listahan
+Join shared library?	Sumali sa shared library?
+Joined	Konektado
+Joined this time. Could not save this device for future joins.	Nakakonekta. Hindi na-save ang device.
+Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.	I-save ang access at i-download ang mga awit? Papalitan ang na-save na URL. Pribado pa rin ang sariling awit.
+Keep both	Itago ang pareho
+Keep both saves your draft as a personal song and uses the shared version in the playlist.	Kapag itinago ang pareho, hiwalay ang draft at bersyong ibinahagi ang nasa listahan.
+Keep locally	Panatilihing lokal
+Keep screen awake	Panatilihing bukas ang screen
+Keep this playlist on this device. Song sharing stays unchanged.	Sa device lang na ito. Walang pagbabago sa pagbabahagi ng awit.
+Key	Tono
+Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose.	Nakasulat na tono. Gamitin ang ♭ at ♯ para ilipat.
+Language	Wika
+Larger text	Palakihin ang teksto
+Last played	Huling tinugtog
+Last sync	Huling sync
+Latest first	Pinakabago muna
+Lead	Lider
+Leave	Umalis
+Leave blank to hide credits	Iwanang blangko para itago
+Leave local library sync before changing Azure credentials.	Ihinto ang lokal na sync bago baguhin ang access sa Azure.
+Leave local library sync before disconnecting Azure.	Ihinto ang lokal na sync bago baguhin ang access sa Azure.
+Leave local library sync before sharing songs with Azure.	Ihinto ang lokal na sync bago baguhin ang access sa Azure.
+Leave the group to change privacy, or make a private copy.	Umalis para palitan ang privacy o gumawa ng pribadong kopya.
+Leave the group to open a private playlist.	Umalis sa grupo para buksan ang pribadong listahan.
+Left	Kaliwa
+Library only	Library lang
+Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.	Sa Library lang, maaaring i-edit ang mga lokal na awit pero hindi kasama ang mga listahan. Sa Listahan + library, ibabahagi rin ang aktibong listahan at isi-sync ang mga na-save. Hindi kasama ang mga awit sa Azure.
+Line	Linya
+Local	Lokal
+Local group	Lokal na grupo
+Local library	Lokal na library
+Logo fit	Ayos ng logo
+Logo preview	Silip sa logo
+Looking for nearby publishers…	Naghahanap ng kalapit na device…
+Lower key for playlist	Ibaba ang tono ng listahan
+Lower my capo	Ibaba ang capo ko
+Lyric font size	Laki ng liriko
+Lyrics	Liriko
+Make private copy	Gumawa ng pribadong kopya
+Manage library	Pamahalaan ang library
+Maximum song text size	Pinakamalaking teksto
+Middle	Gitna
+Minor keys	Mga tonong minor
+Missing song	Nawawalang awit
+Move chord left	Ilipat ang chord pakaliwa
+Move chord right	Ilipat ang chord pakanan
+Move down	Ibaba
+Move up	Itaas
+Musician	Musikero
+Musician SAS URL   •   Read and List only	SAS URL ng musikero • Basa at lista lang
+Musician • Download shared songs	Musikero • I-download ang mga awit
+Musician • Read only	Musikero • Basa lang
+Never played	Hindi pa natugtog
+New song	Bagong awit
+Next	Susunod
+Next section	Susunod na bahagi
+Next song	Susunod na awit
+No approved devices yet.	Walang aprubadong device.
+No approved songs found.	Walang aprubadong awit.
+No extended display detected.	Walang ibang screen.
+No matching songs.	Walang resulta.
+No one is leading. Take the lead to guide the playlist.	Walang lider. Mamuno sa listahan.
+No projector controller	Walang kumokontrol
+No saved library choices yet.	Walang na-save na pagpili.
+No saved playlists yet.	Wala pang listahan.
+No screen on this device. You can still use the projector icon to control other screens in the group.	Walang lokal na screen. Kontrolin ang iba gamit ang icon ng projector.
+No versions available. Enable blob versioning on the Azure storage account to retain history.	Walang bersyon. Paganahin ang blob versioning sa Azure.
+None	Wala
+Not connected	Di konektado
+Not now	Mamaya
+Off list	Wala sa listahan
+Only on this device. Never sync or publish this song.	Dito lang. Huwag i-sync o ibahagi.
+Only on this device. This playlist cannot be synced or published. Song sharing stays unchanged.	Dito lang. Walang sync o pag-publish. Walang pagbabago sa mga awit.
+Only this song uses these changes.	Awit na ito lang.
+Open	Buksan
+Open file	Buksan ang file
+Open playlist	Buksan
+Open playlist?	Buksan ang listahan?
+Open “{0}” and replace the current group playlist?	Buksan ang “{0}” at palitan ang listahan ng grupo?
+Open “{0}” and replace the current playlist?	Buksan ang “{0}” at palitan ang listahan?
+Opening your song library…	Binubuksan ang library…
+Other	Iba
+Outline	Balangkas
+Outline and shadow colour	Kulay ng gilid at anino
+Output & CCLI	Output at CCLI
+Output settings apply to this device.	Output ng device na ito.
+Outro	Wakas
+PLAYLIST	LISTAHAN
+Password	Password
+Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them.	Idikit ang buong SAS URL ng Azure container. Dalawang magkaibang URL para sa dalawang tungkulin. Pribado ang sariling awit hanggang ibahagi.
+Paste lyrics, chords or ChordPro	Idikit ang liriko, chord o ChordPro
+Paste song	Idikit ang awit
+Pending	Nakabinbin
+People on your local network see this name when you publish or request to join.	Makikita sa network kapag nagbahagi o sumali.
+Play together	Sabay tumugtog
+Play {0} shapes	Hugis {0}
+Playlist + editor access	Listahan + access ng editor
+Playlist + local library	Listahan + lokal na library
+Playlist + musician access	Listahan + access ng musikero
+Playlist key	Tono
+Playlist name	Pangalan ng listahan
+Playlist only	Listahan lang
+Playlist unavailable.	Di magagamit ang listahan.
+Playlists	Mga listahan
+Playlists containing private songs always stay on this device.	Dito lang ang listahang may pribadong awit.
+Plays	Mga pagtugtog
+Pre-Chorus	Bago ang koro
+Prevent idle sleep while Worship Inc is active.	Iwasan ang sleep habang aktibo ang app.
+Preview	Silip
+Previous	Nakaraan
+Previous section	Nakaraang bahagi
+Previous song	Nakaraang awit
+Private	Pribado
+Private copy	Pribadong kopya
+Private only	Pribado lang
+Private playlist	Pribadong listahan
+Private playlist. Open a public playlist or select Library only in Settings.	Pribadong listahan. Magbukas ng pampubliko o piliin ang Library lang.
+Private song title	Pribadong pamagat
+Private songs can only be used in your own playlist.	Sa sariling listahan lang ang pribadong awit.
+Project lyrics on	Ipakita ang liriko sa
+Project whole song	Ipakita ang buong awit
+Projection background	Background
+Projection screen	Screen ng projector
+Projector	Projector
+Publish	Ibahagi
+Publish or join a local group	Gumawa o sumali sa lokal na grupo
+Publisher address	Address ng host
+Publishing	Pag-publish
+Raise key for playlist	Itaas ang tono ng listahan
+Raise my capo	Itaas ang capo ko
+Read-only playlist. Enter a different name to save your own copy.	Basa lang. Ibang pangalan para sa kopya.
+Reconnect Azure before sharing local songs.	Ikonekta muli ang Azure bago mag-sync.
+Reconnect required	Kumonekta muli
+Reconnect your Azure library before syncing local songs.	Ikonekta muli ang Azure bago mag-sync.
+Reconnecting…	Kumokonekta muli…
+Recreate shared	Gawing muli ang ibinahagi
+Redo	Ulitin
+Refresh status	I-refresh ang status
+Release lead	Bumaba bilang lider
+Release projector	Bitawan ang projector
+Remember my choice for this publisher	Tandaan para sa host na ito
+Remember this device for this access	Tandaan ang device at access
+Remembered devices	Mga naalalang device
+Remembered devices join automatically with the same access. For manual connections, use one of these addresses.	Awtomatikong sasali ang naalalang device. Mga address para sa manu-manong koneksyon.
+Remove	Alisin
+Remove chord	Alisin ang chord
+Remove song	Alisin ang awit
+Replace credentials	Palitan ang kredensyal
+Replace local copy	Palitan ang lokal na kopya
+Replace shared	Palitan ang ibinahagi
+Request to join	Humiling sumali
+Reset style	I-reset ang estilo
+Restore as new version	Ibalik bilang bagong bersyon
+Restore sea	Ibalik ang dagat
+Retry	Subukan muli
+Retry import	Ulitin ang import
+Retrying Bonjour…	Sinusubukang muli ang Bonjour…
+Retrying local discovery… You can also enter an address.	Naghahanap muli… Puwede ring ilagay ang address.
+Review changes	Suriin ang mga pagbabago
+Review song changes	Suriin ang pagbabago sa awit
+Right	Kanan
+SHARING	PAGBABAHAGI
+Sample slide	Halimbawa
+Save	I-save
+Save and add to playlist	I-save at idagdag sa listahan
+Save as new	I-save bilang bago
+Save changes to this playlist, or enter a different name to save a copy.	I-save o palitan ang pangalan para kopyahin.
+Save name	I-save ang pangalan
+Save playlist	I-save ang listahan
+Save privately without adding to the shared playlist.	I-save nang pribado nang hindi idinaragdag sa listahan.
+Save sequence	I-save ang ayos
+Save settings	I-save ang mga setting
+Save shared	I-save at ibahagi
+Save to library	I-save sa library
+Saved playlists	Mga listahang na-save
+Saves a private copy on this device. The live group playlist stays shared.	Pribadong kopya rito. Mananatiling nakabahagi ang listahan ng grupo.
+Saves the order, keys and selected section.	Ise-save ang ayos, tono at bahagi.
+Saving this shared playlist also shares the new songs with everyone in the Azure library.	Ibabahagi ang bagong awit sa lahat sa Azure library.
+Screen margins	Margin ng screen
+Search	Hanapin
+Search songs	Maghanap ng awit
+Search titles, lyrics or authors	Hanapin ang pamagat, liriko o may-akda
+Section	Bahagi
+Section name	Pangalan ng bahagi
+Sections	Mga bahagi
+Select a device to join its playlist.	Pumili ng device para sumali.
+Select a section to project	Pumili ng bahaging ipapakita
+Select a song or tap the chart to project	Pumili ng awit o pindutin ang pahina
+Sequence	Ayos
+Settings	Mga setting
+Shadow	Anino
+Shadow depth	Lalim ng anino
+Share	Ibahagi
+Share added songs?	Ibahagi ang mga idinagdag na awit?
+Share and save	Ibahagi at i-save
+Share and sync	Ibahagi at i-sync
+Share matching songs	Ibahagi ang resulta
+Share personal songs	Ibahagi ang sariling awit
+Share playlist	Ibahagi ang listahan
+Share playlist?	Ibahagi ang listahan?
+Share songs	Ibahagi ang mga awit
+Share songs?	Ibahagi ang mga awit?
+Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.	Ibahagi ang {0} lokal na awit at mga listahan sa naka-encrypt na koneksyon? Maaaring mag-edit ng awit, mag-save o magbura ng listahan ang mga kasapi. Hindi kasama ang pribado, Azure at listahang may mga ito.
+Share {0} songs with everyone who has access to {1}? Their ChordPro text and future edits will sync. Your other data stays local.	Ibahagi ang {0} awit sa lahat sa {1}? Isi-sync ang ChordPro at pagbabago. Dito lang ang ibang datos.
+Share “{0}” and all its songs with everyone in your Azure library? Future changes and deletions will sync.	Ibahagi ang “{0}” at mga awit sa lahat sa Azure? Isi-sync ang mga pagbabago at pagbura.
+Shared	Ibinahagi
+Shared library	Ibinahaging library
+Shared song	Ibinahaging awit
+Shared songs	Mga ibinahaging awit
+Shared version	Ibinahaging bersyon
+Sharing	Nagbabahagi
+Show chords on my song sheet	Ipakita ang mga chord sa pahina
+Show credits when a CCLI number is set	Ipakita ang kredito kung may CCLI
+Show logo	Ipakita ang logo
+Show lyrics	Ipakita ang liriko
+Show or hide chords	Ipakita/itago ang mga chord
+Show sequence panel	Ipakita ang ayos ng lahat ng awit
+Show sequence panel for all songs	Ipakita ang ayos ng lahat ng awit
+Sign in	Mag-sign in
+Size & layout	Laki at ayos
+Smaller text	Paliitin ang teksto
+Solid colour	Iisang kulay
+Song background	Background ng awit
+Song library	Library ng mga awit
+Song results	Mga resulta
+Song sequence	Ayos ng awit
+Song sheet	Pahina ng awit
+Song title	Pamagat ng awit
+Standby logo	Logo sa paghihintay
+Steps	Mga hakbang
+Stop following the leader	Huwag sundan
+Stop publishing library access first.	Itigil muna ang pagbabahagi ng access.
+Stop sharing	Itigil ang pagbabahagi
+Stretch	Iunat
+Sync local library	I-sync ang lokal na library
+Sync local library?	I-sync ang lokal na library?
+Sync now	I-sync
+Sync pending edits before switching to read-only.	I-sync bago gawing basa lang.
+Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends.	Sync matapos mag-edit at tuwing limang minuto. Hindi magbabago ang live na awit hanggang matapos.
+Sync songs	I-sync ang mga awit
+Sync the songs to your library before saving this playlist.	I-sync ang mga awit bago i-save.
+Sync, share and review songs	I-sync, ibahagi at suriin ang mga awit
+Syncing library…	Sini-sync ang library…
+Syncing…	Nagsi-sync…
+Tag	Ulit
+Take control	Kunin ang kontrol
+Take lead	Mamuno
+Take projector control to enable verse selection	Kontrolin ang projector para pumili ng saknong
+Take the lead to change the playlist.	Mamuno para baguhin ang listahan.
+Take the lead to open a playlist for the group.	Mamuno para buksan ang listahan ng grupo.
+Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.	Pindutin ang bahagi nang sunod-sunod. Pindutin muli para ulitin. Blangko para sa orihinal.
+Test access	Subukan ang access
+Text colour	Kulay ng teksto
+Text size, chords, sequence panel and backgrounds	Teksto, chord, pagkakasunod at background
+The library changed. Copy your ChordPro draft and reopen this song.	Nagbago ang library. Kopyahin ang draft ng ChordPro at buksan muli ang awit.
+The playlist is empty	Walang laman ang listahan
+The shared copy has changed.	Nagbago ang ibinahaging kopya.
+The shared file is missing. Your local chart is intact.	Wala ang ibinahaging file. Ligtas ang lokal na kopya.
+The song or your permissions changed. Reopen the sequence.	Nagbago ang awit o pahintulot. Buksan muli ang ayos.
+These choices apply the next time you join a publisher offering local library sync.	Sa susunod na pagsali na may lokal na sync.
+These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.	Awtomatikong access. Ang paglimot ay hihingi ng pahintulot sa susunod nang hindi dinidiskonekta.
+This account has no groups.	Walang grupo ang account.
+This clears the playlist for everyone. The leader’s live song stays on screen until they select another song.	Lilinisin ang listahan ng lahat. Mananatili ang awit hanggang palitan ng lider.
+This deletion will also sync with your local library group.	Mabubura rin sa lokal na grupo.
+This playlist changed on another device. Open the latest version or enter a new name.	Nagbago ang listahan. Buksan muli o palitan ang pangalan.
+This playlist will be available to publish and sync with a local group.	Maaaring ibahagi at i-sync sa lokal na grupo.
+This removes it from the Azure library for everyone.	Mawawala sa Azure para sa lahat.
+This removes the saved copy on this device.	Mabubura ang lokal na kopya.
+This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.	Itim hanggang may kumontrol at pumili ng awit o bahagi. Piliin ang Wala para patayin.
+Timed out	Nag-time out
+Top	Itaas
+Turn off Auto to choose a size. Long sections still shrink to fit.	Patayin ang Auto para pumili ng laki. Liliit ang mahabang teksto.
+Type lyrics	Ilagay ang liriko
+Typeface	Font
+Unarchive	Alisin sa archive
+Unavailable	Hindi magagamit
+Undo	Bawiin
+Unfollow	Huwag sundan
+Unsaved changes to the current list will be lost.	Mawawala ang mga hindi na-save na pagbabago.
+Update the publisher to use projector control.	I-update ang host para makontrol ang projector.
+Update the publishing app to enable shared playlist editing.	I-update ang host para ma-edit ang listahan.
+Updated	Na-update
+Use general	Gamitin ang default
+Use shared	Gamitin ang ibinahagi
+Use song sheet background	Background ng pahina
+Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device.	Gamitin ang pindutan ng larawan para magpalit ng liriko at logo.
+Use written order	Nakasulat na ayos
+Username	Username
+Verse	Saknong
+Version history	Kasaysayan ng bersyon
+Vertical	Patayo
+Vertical alignment	Patayo
+View	Tingnan
+Visual editor	Visual na editor
+Wait for sync to finish before changing credentials.	Hintaying matapos ang sync.
+Waiting for LAN…	Hinihintay ang LAN…
+Waiting for a local network…	Hinihintay ang network…
+Waiting for {0} to approve…	Hinihintay ang pahintulot ng {0}…
+Waiting to sync	Hinihintay ang sync
+When I join	Kapag sumasali
+When I publish	Kapag nagbabahagi
+Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.	Maaaring harangin ng firewall ang koneksyon. Suriin ang Mga setting → Windows Firewall.
+Working…	Sandali…
+Written order	Nakasulat na ayos
+You control the projector	Ikaw ang may kontrol
+Your name in song history (optional)	Pangalan sa kasaysayan (opsyonal)
+Your name in version history	Pangalan sa kasaysayan (opsyonal)
+Your version	Bersyon mo
+You’ll follow automatically when someone takes the lead	Awtomatikong susundan ang bagong lider
+You’re leading	Ikaw ang lider
+e.g. David’s iPad	Hal. iPad ni David
+song	awit
+songs	awit
+the publisher	host

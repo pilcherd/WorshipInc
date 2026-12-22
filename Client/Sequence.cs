@@ -25,16 +25,16 @@ public sealed partial class Stage
             if (shortName.Length>3) jump.FontSize=11;
             buttons.Children.Add(jump);
         }
-        var prev=Icon("caret-up","Previous section",()=>ChooseStep(list.Position-1));
-        var next=Icon("caret-down","Next section",()=>ChooseStep(list.Position+1));
-        var edit=Icon("pencil-simple","Edit sequence",()=>EditSequence(song));
+        var prev=Icon("caret-up",Ui.T("Previous section"),()=>ChooseStep(list.Position-1));
+        var next=Icon("caret-down",Ui.T("Next section"),()=>ChooseStep(list.Position+1));
+        var edit=Icon("pencil-simple",Ui.T("Edit sequence"),()=>EditSequence(song));
         edit.IsVisible=CanSetSequence(song);
         edit.Margin=new(0,0,0,5);
         var scroll=Scroll(buttons);
         var panel=Layout("Auto,Auto,5,*,5,Auto","Auto",(edit,0,0),(prev,1,0),(scroll,3,0),(next,5,0));
         panel.VerticalAlignment=VerticalAlignment.Center;
         panel.Margin=new(3,6,9,6);
-        AutomationProperties.SetName(panel,"Song sequence");
+        AutomationProperties.SetName(panel,Ui.T("Song sequence"));
         updateSequence=()=>
         {
             panel.IsVisible=CanSelectVerse;
@@ -59,15 +59,15 @@ public sealed partial class Stage
 
     private void EditSequence(Song song)
     {
-        var form=SequenceForm(song.Source,"Save sequence",source=>
+        var form=SequenceForm(song.Source,Ui.T("Save sequence"),source=>
         {
             if (!CanSetSequence(song))
-                throw new InvalidOperationException("The song or your permissions changed. Reopen the sequence.");
+                throw new InvalidOperationException(Ui.T("The song or your permissions changed. Reopen the sequence."));
             if (source!=song.Source)
                 SaveChart(new Song(song.Id,source) { IsPrivate=song.IsPrivate },fromEditor:true);
             CloseDialog();
         },CloseDialog);
-        Dialog("Song sequence",form,maxWidth:850,scroll:false);
+        Dialog(Ui.T("Song sequence"),form,maxWidth:850,scroll:false);
     }
 
     private static Control SequenceForm(string source,string saveLabel,Action<string> save,Action cancel)
@@ -79,24 +79,24 @@ public sealed partial class Stage
         var count=Text("",14,"#536C84");
         var feedback=Explanation("");
         feedback.Foreground=Brush.Parse("#A0000B");
-        var clear=Btn("Clear",null,"Clear sequence",light:true);
+        var clear=Btn(Ui.T("Clear"),null,Ui.T("Clear sequence"),light:true);
         clear.Click+=(_,_)=>{ order.Clear(); Refresh(); };
-        var reset=Btn("Written order",()=>
+        var reset=Btn(Ui.T("Written order"),()=>
         {
             order.Clear();
             order.AddRange(Enumerable.Range(0,chart.Sections.Length));
             Refresh();
-        },"Use written order",light:true);
+        },Ui.T("Use written order"),light:true);
         void Refresh(int reveal=-1)
         {
             feedback.Text="";
             clear.IsEnabled=order.Count>0;
-            count.Text=order.Count==0 ? "Written order" : $"{order.Count} steps";
+            count.Text=order.Count==0 ? Ui.T("Written order") : Ui.Language=="en" ? $"{order.Count} steps" : Ui.T("Steps")+" "+order.Count;
             steps.Children.Clear();
             if (order.Count==0)
             {
                 steps.Children.Add(new Border { Background=Brush.Parse("#F2F7FA"),Padding=new(15),CornerRadius=new(9),
-                    Child=Explanation("Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.") });
+                    Child=Explanation(Ui.T("Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.")) });
                 return;
             }
             for (int i=0;i<order.Count;i++)
@@ -109,9 +109,9 @@ public sealed partial class Stage
                     (order[position],order[to])=(order[to],order[position]);
                     Refresh(to);
                 }
-                var controls=Row(Icon("arrow-up",$"Move step {i+1} up",()=>Move(-1),i>0),
-                    Icon("arrow-down",$"Move step {i+1} down",()=>Move(1),i+1<order.Count),
-                    Icon("x",$"Remove step {i+1}",()=>{ order.RemoveAt(position); Refresh(Math.Min(position,order.Count-1)); }));
+                var controls=Row(Icon("arrow-up",Ui.T("Move up")+" "+(i+1),()=>Move(-1),i>0),
+                    Icon("arrow-down",Ui.T("Move down")+" "+(i+1),()=>Move(1),i+1<order.Count),
+                    Icon("x",Ui.T("Remove")+" "+(i+1),()=>{ order.RemoveAt(position); Refresh(Math.Min(position,order.Count-1)); }));
                 var item=Layout("Auto","32,*,Auto",(Text($"{i+1}",14,"#08786E",true),0,0),(Text(name,15,bold:true),0,1),(controls,0,2));
                 steps.Children.Add(new Border { Padding=new(9,4),Background=Brush.Parse(i==reveal ? "#DDF6F0" : "#F4F8FB"),
                     CornerRadius=new(9),Child=item });
@@ -128,10 +128,10 @@ public sealed partial class Stage
             var section=chart.Sections[i];
             var add=Btn(section.Label,()=>
             {
-                if (order.Count>=SongSequence.Limit) { feedback.Text=$"Choose up to {SongSequence.Limit} steps."; return; }
+                if (order.Count>=SongSequence.Limit) { feedback.Text=Ui.Language=="en" ? $"Choose up to {SongSequence.Limit} steps." : Ui.T("Steps")+" ≤ "+SongSequence.Limit; return; }
                 order.Add(index);
                 Refresh(order.Count-1);
-            },"Append "+section.Label,light:true);
+            },Ui.T("Append")+" "+section.Label,light:true);
             var preview=section.Lyrics.Split('\n')[0];
             if (preview.Length==0) preview=section.Lines.FirstOrDefault() ?? "";
             add.Content=Layout("Auto","*,26",(new StackPanel { Spacing=2,Children=
@@ -144,15 +144,15 @@ public sealed partial class Stage
         Refresh();
         var title=Text(chart.Title,19,bold:true);
         var header=Layout("Auto,16,Auto","*,20,1.25*",(title,0,0),
-            (Text("Sections",16,bold:true),2,0),
-            (Layout("Auto","*,Auto",(Text("Sequence",16,bold:true),0,0),(count,0,1)),2,2));
+            (Text(Ui.T("Sections"),16,bold:true),2,0),
+            (Layout("Auto","*,Auto",(Text(Ui.T("Sequence"),16,bold:true),0,0),(count,0,1)),2,2));
         Grid.SetColumnSpan(title,3);
         var confirm=Btn(saveLabel,()=>
         {
             try { save(SongSequence.Write(source,chart.Sections.Length,order)); }
             catch (Exception ex) { feedback.Text=ex.Message; }
         },icon:"check");
-        var footer=Layout("Auto","Auto,*,Auto",(Row(reset,clear),0,0),(Row(Btn("Cancel",cancel,light:true),confirm),0,2));
+        var footer=Layout("Auto","Auto,*,Auto",(Row(reset,clear),0,0),(Row(Btn(Ui.T("Cancel"),cancel,light:true),confirm),0,2));
         var content=Layout("Auto,10,*,Auto,16,Auto","*,20,1.25*",(header,0,0),(Scroll(available),2,0),
             (Scroll(steps),2,2),(feedback,3,0),(footer,5,0));
         foreach (var row in new Control[]{header,feedback,footer}) Grid.SetColumnSpan(row,3);

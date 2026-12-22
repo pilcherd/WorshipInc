@@ -1,0 +1,469 @@
+A shared version differs from your saved song.	Gedeelde versie verschilt van jouw versie.
+Access confirmed. No files written.	Toegang bevestigd zonder schrijven.
+Add	Toevoegen
+Add a new song from the clipboard	Lied uit klembord toevoegen
+Add a song	Lied toevoegen
+Add lyric line	Regel toevoegen
+Add section	Deel toevoegen
+Add song	Lied toevoegen
+Add songs to the current playlist or open a saved one below.	Voeg liederen toe of open een lijst.
+Added	Toegevoegd
+Address and port, e.g. 192.168.1.8:51722	Adres en poort, bijv. 192.168.1.8:51722
+All songs will stay in your library.	Alle liederen blijven in de bibliotheek.
+Allow join	Toestaan
+Allow local publishing	Lokaal delen toestaan
+Allow this device to join?	Dit apparaat toelaten?
+Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs.	Iedereen met de URL krijgt de rechten. Gebruik SAS met alleen HTTPS zonder wisrecht. Gegevens worden lokaal bewaard en gedeelde liederen gedownload.
+App default	Standaard
+Appearance	Uiterlijk
+Append	Toevoegen
+Apply sequence	Volgorde toepassen
+Approved members receive the selected Azure credential and can pass it on. Stopping sharing ends new invitations. Revoke access in Azure.	Leden kunnen Azure-gegevens doorgeven. Stoppen trekt toegang niet in. Trek deze in via Azure.
+Archive shared song	Gedeeld lied archiveren
+Archived	Gearchiveerd
+Archived songs	Gearchiveerde liederen
+Archived • Hidden from the main library	Gearchiveerd • Verborgen in bibliotheek
+Ask next time	Volgende keer vragen
+Author	Auteur
+Auto font size	Automatische grootte
+Automatic approvals and local library choices	Goedkeuringen en lokale bibliotheek
+Automatic • first other screen	Auto • Eerste andere scherm
+Azure SAS settings	Azure SAS-instellingen
+Azure library	Azure-bibliotheek
+Back	Terug
+Back to settings	Terug naar instellingen
+Background	Achtergrond
+Background colour	Achtergrondkleur
+Bold lyrics	Vetgedrukte tekst
+Bottom	Onder
+Bridge	Brug
+Browse songs	Liederen bekijken
+Browsing	Bladeren
+CCLI licence number	CCLI-licentienummer
+CURRENT SONG	HUIDIG LIED
+Cancel	Annuleren
+Cancel edit	Bewerken annuleren
+Capo	Capo
+Central website address (https://…)	Central-adres (https://…)
+Centre	Midden
+Change image	Afbeelding wijzigen
+Change logo	Logo wijzigen
+Change section	Deel wijzigen
+Check Windows Firewall	Windows Firewall controleren
+Check access for local publishing	Lokale netwerktoegang controleren
+Check that Wi-Fi or Ethernet is connected.	Controleer wifi of ethernet.
+Check that the editor policy excludes delete and the musician policy is read-only.	Redacteur zonder wisrecht, muzikant alleen lezen.
+Checking access without writing any songs…	Controleren zonder schrijven…
+Choose a background	Afbeelding kiezen
+Choose a connected external display.	Kies een verbonden scherm.
+Choose a projection image	Afbeelding kiezen
+Choose a valid JPEG or PNG image.	Kies een geldige JPEG of PNG.
+Choose image	Afbeelding kiezen
+Choose logo	Logo kiezen
+Choose song key	Toonsoort kiezen
+Choose what Publish shares next time. Private songs and private playlists always stay on this device.	Kies wat je deelt. Privéliederen en -lijsten blijven hier.
+Chord	Akkoord
+Chord name	Akkoordnaam
+ChordPro source	ChordPro-bron
+Chords	Akkoorden
+Chorus	Refrein
+Clear	Wissen
+Clear playlist	Lijst wissen
+Clear sequence	Volgorde wissen
+Clear the playlist?	Lijst wissen?
+Close	Sluiten
+Conflict	Conflict
+Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available.	Verbind via kabel of AirPlay. Auto start bij detectie.
+Connect and sync	Verbinden en synchroniseren
+Connected to {0}. Saved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles.	Verbonden met {0}. URL’s verborgen. Voer beide opnieuw in om ze te behouden.
+Connecting local library…	Bibliotheek verbinden…
+Connecting to {0}…	Verbinden met {0}…
+Control projector	Projector bedienen
+Copyright	Auteursrecht
+Could not open the library.	Bibliotheek openen mislukt.
+Could not reach the publisher at {0} ({1}). Check the Wi-Fi address and port shown on the publisher in Play together.	Kan niet verbinden met {0} ({1}). Controleer wifi-adres en poort van de host.
+Could not save play history. Retrying…	Geschiedenis niet opgeslagen. Nieuwe poging…
+Create draft	Concept maken
+Create private copy	Privékopie maken
+Credit font size	Grootte credits
+Current playlist	Huidige lijst
+Custom image	Eigen afbeelding
+Custom style for this song	Stijl voor dit lied
+DISPLAY	WEERGAVE
+Darken image	Afbeelding dimmen
+Default for songs without an override.	Standaardstijl.
+Delete playlist	Lijst verwijderen
+Delete saved playlist?	Opgeslagen lijst verwijderen?
+Delete “{0}”? {1} Songs and the current playlist will stay in place.	‘{0}’ verwijderen? {1} Liederen en huidige lijst blijven.
+Deny	Weigeren
+Device language	Apparaattaal
+Device name	Apparaatnaam
+Direction	Richting
+Disconnect	Verbinding verbreken
+Disconnect before changing containers.	Verbreek de verbinding voor een andere container.
+Disconnect shared library?	Bibliotheek loskoppelen?
+Displayed once at the bottom left with the title, author and any copyright notice.	Linksonder met titel, auteur en auteursrecht.
+Done	Klaar
+Double-click a song to add it and keep browsing.	Dubbelklik om toe te voegen en verder te zoeken.
+Download only	Alleen downloaden
+Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access.	Kopieën blijven lokaal. Inloggegevens verwijderd zonder andere toegang in te trekken.
+Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one.	Sleep het akkoord boven een lettergreep. Tik om te bewerken of tik op ruimte om toe te voegen.
+Drag to move • Click to edit	Sleep om te verplaatsen • Klik om te bewerken
+Edit	Bewerken
+Edit sequence	Volgorde bewerken
+Edit shared songs	Gedeelde liederen bewerken
+Edit song	Lied bewerken
+Editor	Redacteur
+Editor SAS URL   •   Read, List, Write	SAS-URL redacteur • Lezen, lijst, schrijven
+Editor and musician	Redacteur en muzikant
+Editor • Read and update shared songs	Redacteur • Lezen en bewerken
+Enable verse selection	Coupletkeuze inschakelen
+Enter a different name to save a private copy. The shared playlist will stay available.	Geef de privékopie een andere naam. De gedeelde lijst blijft.
+Enter address	Adres invoeren
+Enter the CCLI number using digits only, or leave it blank.	Alleen cijfers of leeg.
+Enter the address and port shown in Sharing.	Vul het getoonde adres en de poort in.
+Exchange {0} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.	Lokale liederen ({0}) uitwisselen en laten bewerken? Zonder lijsten, privé- en Azure-liederen.
+Exit full screen	Volledig scherm sluiten
+External display	Extern scherm
+Extra line spacing	Extra regelafstand
+Fill and crop	Vullen en bijsnijden
+Finish syncing and stop sharing access before changing credentials.	Beëindig sync en delen voor je de inloggegevens wijzigt.
+Fit inside	Passend
+Follow	Volgen
+Follow the leader’s song and section	Lied en deel van de leider volgen
+Following	Volgt
+Font size, layout, colours, backgrounds, CCLI and control	Lettertype, indeling, kleuren, achtergronden en CCLI
+Forget	Vergeten
+Full screen	Volledig scherm
+Future changes stay on this device. Other devices keep any copies they already have.	Wijzigingen blijven hier. Andere apparaten houden hun kopieën.
+General background	Algemene achtergrond
+Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists.	Kies een andere titel. Afzonderlijke privékopie op dit apparaat.
+Group details	Groepsdetails
+History & options	Geschiedenis en opties
+Horizontal	Horizontaal
+Horizontal alignment	Horizontaal
+I verified the stored policy permissions in Azure.	Ik heb de machtigingen in Azure gecontroleerd.
+If edits conflict, the publisher’s version wins and your draft is kept as a private copy.	Bij conflicten geldt de hostversie. Je concept blijft als privékopie.
+Image fit	Afbeeldingsformaat
+Import	Importeren
+Import ChordPro or Worship Inc XML	ChordPro of Worship Inc XML importeren
+Import from Central	Uit Central importeren
+Import personal copy	Eigen kopie importeren
+Importing your Worship Inc songs and playlist…	Liederen en lijst importeren…
+Intro	Intro
+Join	Meedoen
+Join a playlist	Deelnemen aan speellijst
+Join shared library?	Deelnemen aan gedeelde bibliotheek?
+Joined	Verbonden
+Joined this time. Could not save this device for future joins.	Verbonden. Apparaat niet opgeslagen.
+Keep access on this device and download the shared songs? This replaces your saved URL for this library. Personal songs stay private.	Toegang opslaan en liederen downloaden? De opgeslagen URL wordt vervangen. Eigen liederen blijven privé.
+Keep both	Beide behouden
+Keep both saves your draft as a personal song and uses the shared version in the playlist.	Beide behouden bewaart je concept apart en gebruikt de gedeelde versie in de lijst.
+Keep locally	Lokaal bewaren
+Keep screen awake	Scherm aanhouden
+Keep this playlist on this device. Song sharing stays unchanged.	Alleen op dit apparaat. Delen van liederen blijft gelijk.
+Key	Toon
+Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose.	Geschreven toonsoort. Transponeer met ♭ en ♯.
+Language	Taal
+Larger text	Grotere tekst
+Last played	Laatst gespeeld
+Last sync	Laatst gesynchroniseerd
+Latest first	Nieuwste eerst
+Lead	Leiden
+Leave	Verlaten
+Leave blank to hide credits	Leeg om credits te verbergen
+Leave local library sync before changing Azure credentials.	Stop lokale sync voor wijziging van Azure-toegang.
+Leave local library sync before disconnecting Azure.	Stop lokale sync voor wijziging van Azure-toegang.
+Leave local library sync before sharing songs with Azure.	Stop lokale sync voor wijziging van Azure-toegang.
+Leave the group to change privacy, or make a private copy.	Verlaat de groep om privacy te wijzigen of maak een privékopie.
+Leave the group to open a private playlist.	Verlaat de groep om een privélijst te openen.
+Left	Links
+Library only	Alleen bibliotheek
+Library only syncs local songs while each device keeps its own playlists. Playlist + local library also shares the live playlist and syncs saved playlists. Both allow members to edit songs. Azure-managed songs stay out of local sync.	Alleen bibliotheek laat leden lokale liederen bewerken zonder lijsten. Lijst + bibliotheek deelt ook de actieve lijst en synchroniseert opgeslagen lijsten. Zonder Azure-liederen.
+Line	Regel
+Local	Lokaal
+Local group	Lokale groep
+Local library	Lokale bibliotheek
+Logo fit	Logoformaat
+Logo preview	Logovoorbeeld
+Looking for nearby publishers…	Apparaten in de buurt zoeken…
+Lower key for playlist	Toonsoort in lijst verlagen
+Lower my capo	Mijn capo lager
+Lyric font size	Tekstgrootte
+Lyrics	Liedtekst
+Make private copy	Privékopie maken
+Manage library	Bibliotheek beheren
+Maximum song text size	Maximale tekstgrootte
+Middle	Midden
+Minor keys	Mineur
+Missing song	Lied ontbreekt
+Move chord left	Akkoord naar links
+Move chord right	Akkoord naar rechts
+Move down	Omlaag
+Move up	Omhoog
+Musician	Muzikant
+Musician SAS URL   •   Read and List only	SAS-URL muzikant • Alleen lezen en lijst
+Musician • Download shared songs	Muzikant • Liederen downloaden
+Musician • Read only	Muzikant • Alleen lezen
+Never played	Nooit gespeeld
+New song	Nieuw lied
+Next	Volgende
+Next section	Volgend deel
+Next song	Volgend lied
+No approved devices yet.	Geen goedgekeurde apparaten.
+No approved songs found.	Geen goedgekeurde liederen.
+No extended display detected.	Geen extra scherm gevonden.
+No matching songs.	Geen resultaten.
+No one is leading. Take the lead to guide the playlist.	Geen leider. Neem de leiding.
+No projector controller	Projector vrij
+No saved library choices yet.	Geen keuzes opgeslagen.
+No saved playlists yet.	Geen opgeslagen lijsten.
+No screen on this device. You can still use the projector icon to control other screens in the group.	Geen lokaal scherm. Bedien andere via het projectorpictogram.
+No versions available. Enable blob versioning on the Azure storage account to retain history.	Geen versies. Schakel blobversies in Azure in.
+None	Geen
+Not connected	Niet verbonden
+Not now	Niet nu
+Off list	Buiten lijst
+Only on this device. Never sync or publish this song.	Alleen hier. Nooit synchroniseren of delen.
+Only on this device. This playlist cannot be synced or published. Song sharing stays unchanged.	Alleen lokaal. Geen sync of publicatie. Liederen blijven gedeeld zoals voorheen.
+Only this song uses these changes.	Alleen dit lied.
+Open	Openen
+Open file	Bestand openen
+Open playlist	Openen
+Open playlist?	Lijst openen?
+Open “{0}” and replace the current group playlist?	‘{0}’ openen en groepslijst vervangen?
+Open “{0}” and replace the current playlist?	‘{0}’ openen en huidige lijst vervangen?
+Opening your song library…	Bibliotheek openen…
+Other	Overig
+Outline	Omtrek
+Outline and shadow colour	Rand- en schaduwkleur
+Output & CCLI	Uitvoer en CCLI
+Output settings apply to this device.	Uitvoer van dit apparaat.
+Outro	Slot
+PLAYLIST	SPEELLIJST
+Password	Wachtwoord
+Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them.	Plak de volledige SAS-URL van de Azure-container. Twee aparte URL’s voor beide rollen. Eigen liederen blijven privé totdat je ze deelt.
+Paste lyrics, chords or ChordPro	Tekst, akkoorden of ChordPro plakken
+Paste song	Lied plakken
+Pending	In afwachting
+People on your local network see this name when you publish or request to join.	Zichtbaar op het netwerk bij delen of deelnemen.
+Play together	Samen spelen
+Play {0} shapes	Grepen in {0}
+Playlist + editor access	Lijst + toegang redacteur
+Playlist + local library	Lijst + lokale bibliotheek
+Playlist + musician access	Lijst + toegang muzikant
+Playlist key	Toon
+Playlist name	Naam speellijst
+Playlist only	Alleen lijst
+Playlist unavailable.	Lijst niet beschikbaar.
+Playlists	Speellijsten
+Playlists containing private songs always stay on this device.	Lijsten met privéliederen blijven hier.
+Plays	Uitvoeringen
+Pre-Chorus	Voorrefrein
+Prevent idle sleep while Worship Inc is active.	Voorkom slaapstand tijdens gebruik.
+Preview	Voorbeeld
+Previous	Vorige
+Previous section	Vorig deel
+Previous song	Vorig lied
+Private	Privé
+Private copy	Privékopie
+Private only	Alleen privé
+Private playlist	Privélijst
+Private playlist. Open a public playlist or select Library only in Settings.	Privélijst. Open een openbare lijst of kies Alleen bibliotheek.
+Private song title	Privétitel
+Private songs can only be used in your own playlist.	Privéliederen alleen in eigen lijst.
+Project lyrics on	Tekst projecteren op
+Project whole song	Hele lied projecteren
+Projection background	Achtergrond
+Projection screen	Projectiescherm
+Projector	Projector
+Publish	Delen
+Publish or join a local group	Lokale groep starten of deelnemen
+Publisher address	Hostadres
+Publishing	Publiceren
+Raise key for playlist	Toonsoort in lijst verhogen
+Raise my capo	Mijn capo hoger
+Read-only playlist. Enter a different name to save your own copy.	Alleen lezen. Hernoem voor een kopie.
+Reconnect Azure before sharing local songs.	Verbind Azure opnieuw voor synchronisatie.
+Reconnect required	Opnieuw verbinden
+Reconnect your Azure library before syncing local songs.	Verbind Azure opnieuw voor synchronisatie.
+Reconnecting…	Opnieuw verbinden…
+Recreate shared	Gedeelde herstellen
+Redo	Opnieuw
+Refresh status	Status vernieuwen
+Release lead	Leiding afstaan
+Release projector	Projector vrijgeven
+Remember my choice for this publisher	Onthouden voor deze host
+Remember this device for this access	Apparaat en toegang onthouden
+Remembered devices	Opgeslagen apparaten
+Remembered devices join automatically with the same access. For manual connections, use one of these addresses.	Opgeslagen apparaten nemen automatisch deel. Adressen voor handmatig verbinden.
+Remove	Verwijderen
+Remove chord	Akkoord verwijderen
+Remove song	Lied verwijderen
+Replace credentials	Inloggegevens wijzigen
+Replace local copy	Lokale kopie vervangen
+Replace shared	Gedeelde vervangen
+Request to join	Toegang vragen
+Reset style	Stijl herstellen
+Restore as new version	Herstellen als nieuwe versie
+Restore sea	Zee herstellen
+Retry	Opnieuw
+Retry import	Import opnieuw proberen
+Retrying Bonjour…	Bonjour opnieuw proberen…
+Retrying local discovery… You can also enter an address.	Opnieuw zoeken… Je kunt het adres invoeren.
+Review changes	Wijzigingen bekijken
+Review song changes	Liedwijzigingen bekijken
+Right	Rechts
+SHARING	DELEN
+Sample slide	Voorbeeld
+Save	Opslaan
+Save and add to playlist	Opslaan en toevoegen aan lijst
+Save as new	Als nieuw opslaan
+Save changes to this playlist, or enter a different name to save a copy.	Opslaan of hernoemen voor een kopie.
+Save name	Naam opslaan
+Save playlist	Lijst opslaan
+Save privately without adding to the shared playlist.	Privé opslaan zonder aan de gedeelde lijst toe te voegen.
+Save sequence	Volgorde opslaan
+Save settings	Instellingen opslaan
+Save shared	Gedeeld opslaan
+Save to library	Opslaan in bibliotheek
+Saved playlists	Opgeslagen lijsten
+Saves a private copy on this device. The live group playlist stays shared.	Lokale privékopie. Groepslijst blijft gedeeld.
+Saves the order, keys and selected section.	Bewaart volgorde, toonsoorten en deel.
+Saving this shared playlist also shares the new songs with everyone in the Azure library.	Nieuwe liederen worden gedeeld met iedereen in de Azure-bibliotheek.
+Screen margins	Schermmarges
+Search	Zoeken
+Search songs	Liederen zoeken
+Search titles, lyrics or authors	Zoek titel, tekst of auteur
+Section	Deel
+Section name	Naam van deel
+Sections	Delen
+Select a device to join its playlist.	Kies een apparaat om deel te nemen.
+Select a section to project	Kies een deel om te projecteren
+Select a song or tap the chart to project	Kies een lied of tik op het liedblad
+Sequence	Volgorde
+Settings	Instellingen
+Shadow	Schaduw
+Shadow depth	Schaduwdiepte
+Share	Delen
+Share added songs?	Toegevoegde liederen delen?
+Share and save	Delen en opslaan
+Share and sync	Delen en synchroniseren
+Share matching songs	Resultaten delen
+Share personal songs	Eigen liederen delen
+Share playlist	Lijst delen
+Share playlist?	Lijst delen?
+Share songs	Liederen delen
+Share songs?	Liederen delen?
+Share {0} local songs and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.	Lokale liederen ({0}) en lijsten versleuteld delen? Leden kunnen liederen bewerken en lijsten opslaan of verwijderen. Privé- en Azure-inhoud en lijsten daarmee zijn uitgesloten.
+Share {0} songs with everyone who has access to {1}? Their ChordPro text and future edits will sync. Your other data stays local.	Liederen ({0}) delen met iedereen in {1}? ChordPro en wijzigingen worden gesynchroniseerd. Overige gegevens blijven lokaal.
+Share “{0}” and all its songs with everyone in your Azure library? Future changes and deletions will sync.	‘{0}’ en de liederen met iedereen in Azure delen? Wijzigingen en verwijderingen worden gesynchroniseerd.
+Shared	Gedeeld
+Shared library	Gedeelde bibliotheek
+Shared song	Gedeeld lied
+Shared songs	Gedeelde liederen
+Shared version	Gedeelde versie
+Sharing	Delen actief
+Show chords on my song sheet	Akkoorden op mijn liedblad tonen
+Show credits when a CCLI number is set	Credits bij CCLI-nummer tonen
+Show logo	Logo tonen
+Show lyrics	Tekst tonen
+Show or hide chords	Akkoorden tonen/verbergen
+Show sequence panel	Volgorde voor alle liederen tonen
+Show sequence panel for all songs	Volgorde voor alle liederen tonen
+Sign in	Aanmelden
+Size & layout	Grootte en indeling
+Smaller text	Kleinere tekst
+Solid colour	Effen kleur
+Song background	Liedachtergrond
+Song library	Liedbibliotheek
+Song results	Resultaten
+Song sequence	Liedvolgorde
+Song sheet	Liedblad
+Song title	Liedtitel
+Standby logo	Wachtlogo
+Steps	Stappen
+Stop following the leader	Ontvolgen
+Stop publishing library access first.	Stop eerst het delen van toegang.
+Stop sharing	Delen stoppen
+Stretch	Uitrekken
+Sync local library	Lokale bibliotheek synchroniseren
+Sync local library?	Lokale bibliotheek synchroniseren?
+Sync now	Synchroniseren
+Sync pending edits before switching to read-only.	Synchroniseer voor de wissel naar alleen lezen.
+Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends.	Synchronisatie na wijzigingen en elke vijf minuten. Liveversies blijven tot het einde.
+Sync songs	Liederen synchroniseren
+Sync the songs to your library before saving this playlist.	Synchroniseer liederen voor het opslaan.
+Sync, share and review songs	Liederen synchroniseren, delen en controleren
+Syncing library…	Bibliotheek synchroniseren…
+Syncing…	Synchroniseren…
+Tag	Herhaling
+Take control	Bediening overnemen
+Take lead	Leiding nemen
+Take projector control to enable verse selection	Bedien de projector om een couplet te kiezen
+Take the lead to change the playlist.	Neem de leiding om de lijst te wijzigen.
+Take the lead to open a playlist for the group.	Neem de leiding om de groepslijst te openen.
+Tap sections on the left in the order you play them. Tap again to repeat. An empty sequence uses the written order.	Tik delen in volgorde aan, nogmaals om te herhalen. Leeg voor originele volgorde.
+Test access	Toegang testen
+Text colour	Tekstkleur
+Text size, chords, sequence panel and backgrounds	Tekst, akkoorden, volgorde en achtergronden
+The library changed. Copy your ChordPro draft and reopen this song.	Bibliotheek gewijzigd. Kopieer het ChordPro-concept en heropen het lied.
+The playlist is empty	Lege speellijst
+The shared copy has changed.	Gedeelde kopie gewijzigd.
+The shared file is missing. Your local chart is intact.	Gedeeld bestand ontbreekt. Lokale kopie intact.
+The song or your permissions changed. Reopen the sequence.	Lied of rechten gewijzigd. Open de volgorde opnieuw.
+These choices apply the next time you join a publisher offering local library sync.	Geldt bij volgende deelname met lokale sync.
+These devices join automatically with the access shown. Forgetting a device asks for approval next time and leaves current connections open.	Automatische toegang. Vergeten vraagt volgende keer toestemming en verbreekt geen verbinding.
+This account has no groups.	Account zonder groepen.
+This clears the playlist for everyone. The leader’s live song stays on screen until they select another song.	Leegt de lijst voor iedereen. Het lied blijft tot de leider wisselt.
+This deletion will also sync with your local library group.	Ook verwijderd uit de lokale groep.
+This playlist changed on another device. Open the latest version or enter a new name.	Lijst gewijzigd. Heropen of hernoem.
+This playlist will be available to publish and sync with a local group.	Te delen en synchroniseren met lokale groep.
+This removes it from the Azure library for everyone.	Wordt voor iedereen uit Azure verwijderd.
+This removes the saved copy on this device.	De lokale kopie wordt verwijderd.
+This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.	Zwart tot iemand de bediening overneemt en een lied of deel kiest. Kies Geen om uit te zetten.
+Timed out	Time-out
+Top	Boven
+Turn off Auto to choose a size. Long sections still shrink to fit.	Schakel Auto uit voor handmatige grootte. Lange tekst wordt verkleind.
+Type lyrics	Tekst invoeren
+Typeface	Lettertype
+Unarchive	Dearchiveren
+Unavailable	Niet beschikbaar
+Undo	Herstel
+Unfollow	Ontvolgen
+Unsaved changes to the current list will be lost.	Niet-opgeslagen wijzigingen gaan verloren.
+Update the publisher to use projector control.	Werk de host bij voor projectorbediening.
+Update the publishing app to enable shared playlist editing.	Werk de host bij om de gedeelde lijst te bewerken.
+Updated	Bijgewerkt
+Use general	Standaard gebruiken
+Use shared	Gedeelde gebruiken
+Use song sheet background	Liedachtergrond
+Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device.	Wissel tekst en logo met de afbeeldingsknop.
+Use written order	Geschreven volgorde
+Username	Gebruikersnaam
+Verse	Couplet
+Version history	Versiegeschiedenis
+Vertical	Verticaal
+Vertical alignment	Verticaal
+View	Bekijken
+Visual editor	Visuele editor
+Wait for sync to finish before changing credentials.	Wacht tot synchronisatie klaar is.
+Waiting for LAN…	Wachten op LAN…
+Waiting for a local network…	Wachten op lokaal netwerk…
+Waiting for {0} to approve…	Wachten op toestemming van {0}…
+Waiting to sync	Wacht op synchronisatie
+When I join	Bij deelname
+When I publish	Bij publiceren
+Windows Firewall may block devices from joining. Set up access in Settings → Windows Firewall.	Firewall kan verbindingen blokkeren. Controleer Instellingen → Windows Firewall.
+Working…	Bezig…
+Written order	Geschreven volgorde
+You control the projector	Je bedient de projector
+Your name in song history (optional)	Naam in geschiedenis (optioneel)
+Your name in version history	Naam in geschiedenis (optioneel)
+Your version	Jouw versie
+You’ll follow automatically when someone takes the lead	Je volgt de nieuwe leider automatisch
+You’re leading	Je leidt
+e.g. David’s iPad	Bijv. Davids iPad
+song	lied
+songs	liederen
+the publisher	de host
