@@ -1,0 +1,14 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="Worship Inc" Manufacturer="Worship Inc" Version="$(Version)"
+          UpgradeCode="9D143305-0687-4F77-A696-A4A796EECB77"
+          IconSourceFile="Client\worshipinc_icon.ico" Compressed="yes">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense"
+          LicenseUrl="https://github.com/pilcherd/WorshipInc/blob/main/LICENSE.md" />
+    </BootstrapperApplication>
+    <Chain>
+      <MsiPackage SourceFile="$(Installer)" />
+    </Chain>
+  </Bundle>
+</Wix>

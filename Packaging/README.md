@@ -6,7 +6,7 @@
 
 To prepare a release, open [Windows release](https://github.com/pilcherd/WorshipInc/actions/workflows/windows-release.yml), select **Run workflow** on **main**, and enter a version such as `1.0.0` without a leading `v`. The workflow tests the selected commit and builds both Windows installers with that exact version.
 
-Open **Releases** to review the draft for `v1.0.0`. It includes the unsigned x64 and ARM64 MSI files and their SHA-256 checksums. The workflow stops if the tag or release already exists. Publishing is a separate manual step.
+Open **Releases** to review the draft for the selected version. It includes two unsigned EXE installers, one for x64 and one for ARM64. The release notes include their SHA-256 checksums. The workflow stops if the tag or release already exists. Publishing is a separate manual step.
 
 Use PowerShell 7 on Windows with the .NET 10 SDK and the .NET Framework 4.8 targeting pack for the first-run importer. From the repository root run
 
@@ -15,7 +15,7 @@ Use PowerShell 7 on Windows with the .NET 10 SDK and the .NET Framework 4.8 targ
 ./Packaging/Windows/Build.ps1 -Architecture arm64 -Version 1.0.0
 ```
 
-The script restores the pinned WiX tool and creates self-contained MSI files in `artifacts/`. The CI build uses `1.0.<run number>`. Both installers share an upgrade code and install one copy under Program Files. The app stores each user's data separately. The optional SQL Server Compact importer runs as an x64 helper, including under emulation on Windows 11 Arm.
+The script restores WiX and its bootstrapper extension and embeds each MSI in a self-contained EXE in `artifacts/`. GitHub Actions uploads each EXE directly. The CI build uses `1.0.<run number>`. Both architectures share an upgrade code and install one copy under Program Files. The app stores each user's data separately. The optional SQL Server Compact importer runs as an x64 helper, including under emulation on Windows 11 Arm.
 
 ## iPad App Store Connect
 

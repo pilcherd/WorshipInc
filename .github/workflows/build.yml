@@ -39,15 +39,15 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '10.0.x'
-      - name: Publish and create MSI
+      - name: Publish and create EXE installer
         shell: pwsh
         run: ./Packaging/Windows/Build.ps1 -Architecture ${{ matrix.arch }} -Version 1.0.${{ github.run_number }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: WorshipInc-Windows-${{ matrix.arch }}
-          path: artifacts/*.msi
+          path: artifacts/WorshipInc-1.0.${{ github.run_number }}-${{ matrix.arch }}.exe
           if-no-files-found: error
-          compression-level: 0
+          archive: false
+          overwrite: true
 
   ipad:
     name: iPad simulator

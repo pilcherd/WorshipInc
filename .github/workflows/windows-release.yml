@@ -6,7 +6,7 @@ on:
       version:
         description: Windows version (major.minor.patch)
         required: true
-        default: '1.0.0'
+        default: '1.0.1'
         type: string
 
 permissions:
@@ -48,10 +48,15 @@ jobs:
           }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: Windows-${{ inputs.version }}
-          path: artifacts/WorshipInc-${{ inputs.version }}-*.msi
+          path: artifacts/WorshipInc-${{ inputs.version }}-x64.exe
           if-no-files-found: error
-          compression-level: 0
+          archive: false
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: artifacts/WorshipInc-${{ inputs.version }}-arm64.exe
+          if-no-files-found: error
+          archive: false
           overwrite: true
 
   draft:
@@ -65,6 +70,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: WorshipInc-${{ inputs.version }}-*.exe
+          merge-multiple: true
+          skip-decompress: true
       - name: Attach both installers and checksums to a new draft
         shell: bash
         run: |
@@ -80,18 +90,23 @@ jobs:
             echo "::error::Tag $tag already exists. Choose a new version."
             exit 1
           fi
-          gh run download "$GITHUB_RUN_ID" --name "Windows-$VERSION"
-          x64="WorshipInc-$VERSION-x64.msi"
-          arm="WorshipInc-$VERSION-arm64.msi"
-          test -s "$x64" && test -s "$arm" || exit 1
-          sha256sum "$x64" "$arm" > SHA256SUMS.txt
+          x64="WorshipInc-$VERSION-x64.exe"
+          arm="WorshipInc-$VERSION-arm64.exe"
+          for file in "$x64" "$arm"; do
+            test "$(head -c 2 "$file")" = MZ || exit 1
+          done
           cat > notes.md <<EOF
           Download **$x64** for Intel or AMD PCs, or **$arm** for Windows on Arm.
 
           Both installers include the .NET runtime. They are unsigned, so Windows may show a warning.
 
+          **SHA-256 checksums**
+
+              $(sha256sum "$x64")
+              $(sha256sum "$arm")
+
           Built from commit $GITHUB_SHA.
           EOF
           gh release create "$tag" --draft --target "$GITHUB_SHA" \
             --title "Worship Inc $VERSION for Windows" --notes-file notes.md \
-            "$x64" "$arm" SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+            "$x64" "$arm" >> "$GITHUB_STEP_SUMMARY"

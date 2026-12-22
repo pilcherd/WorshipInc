@@ -444,5 +444,6 @@ artifacts/
 *.wipl
 *.ipa
 *.xcarchive/
+.wix/
 !Desktop/Properties/PublishProfiles/WindowsX64.pubxml
 !Desktop/Properties/PublishProfiles/WindowsArm64.pubxml
