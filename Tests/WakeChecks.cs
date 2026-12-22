@@ -37,6 +37,16 @@ internal static partial class Program
         var nearby=new NearbyPublishers();
         nearby.BeginSweep([new LanAddress("Wi-Fi",IPAddress.Parse("192.0.2.11"),24)]);
         var service=new Room("Worship Inc MUSIC-PC-0123456789ABCDEF","",61945);
+        var answer=new WindowsDiscovery.BrowseAnswer(new LanAddress("Wi-Fi",IPAddress.Parse("192.0.2.11"),24));
+        var instance=service.Name+"."+Discovery.Type+".local";
+        answer.AddressRecord("Other.local",IPAddress.Parse("192.0.2.99"));
+        answer.ServiceRecord(instance,"MUSIC-PC.local",service.Port);
+        Check(answer.Find(instance)==null,"unrelated addresses leave WinDNS resolution enabled");
+        answer.AddressRecord("Music-PC.local.",IPAddress.Parse("192.0.2.118"));
+        answer.AddressRecord("music-pc.local",IPAddress.Parse("198.51.100.2"));
+        Check(answer.Find(instance+".")==service with { Host="192.0.2.118" },
+            "Windows browse matches SRV and A despite case, preserving the LAN address, high port and pin");
+        Check(answer.Find("Other."+Discovery.Type+".local")==null,"never reuse another instance's endpoint");
         var wifi=AppleDiscovery.WithAddress(service,[16,2,0,0,192,0,2,118,0,0,0,0,0,0,0,0]);
         var vpn=AppleDiscovery.WithAddress(service,[16,2,0,0,198,51,100,2,0,0,0,0,0,0,0,0]);
         Check(wifi==service with { Host="192.0.2.118" } && vpn==service with { Host="198.51.100.2" },
