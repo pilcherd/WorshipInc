@@ -3,6 +3,13 @@
 <plist version="1.0">
 <dict>
   <key>UIDeviceFamily</key><array><integer>2</integer></array>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string><string>es</string><string>fr</string><string>pt-BR</string>
+    <string>de</string><string>id</string><string>fil</string><string>sw</string>
+    <string>it</string><string>nl</string><string>pl</string>
+  </array>
   <key>XSAppIconAssets</key><string>Assets.xcassets/AppIcon.appiconset</string>
   <key>UILaunchScreen</key><dict/>
   <key>UIApplicationSceneManifest</key>

@@ -14,6 +14,26 @@ namespace Worship;
 public record Request(string? Device, long Version, bool Take = false, Playlist? Edit = null, LocalRequest? Sync = null,
     bool? ControlProjector = null, ProjectionCue? Cue = null,bool Release=false, bool Live=false, Selection? Select=null,
     PlaylistChange? Modify=null);
+// These identifiers are also stored in approvals or exchanged with older clients.
+internal static class GroupWire
+{
+    internal const string Editor = "Playlist and Azure editor access";
+    internal const string Reader = "Playlist and Azure read access";
+    internal const string Library = "Two-way local song sync only";
+    internal const string Everything = "Playlist and two-way local library sync";
+    internal const string Playlist = "Playlist only";
+    internal const string Device = "Nearby device";
+    internal const string Declined = "The publisher declined your request.";
+    internal const string RetryLead = "The playlist changed. Try taking the lead again.";
+    internal const string Changed = "The leader or playlist changed. Try again.";
+    internal const string Review = "The playlist changed. Review it before clearing.";
+    internal const string LeaderKeyOnly = "Only the leader can change the current song’s key.";
+    internal const string CannotShareSong = "Cannot add this song to the shared playlist.";
+    internal const string SongRemoved = "That song is no longer in the playlist.";
+    internal const string Host = "Publisher";
+    internal const string PlayerPrefix = "Player ";
+}
+
 public record JoinRequest(string Device,string Address,string Access,string? Fingerprint=null,string? Container=null);
 public record Reply(long Version, bool Leading, string Leader, Playlist? List, string? Error = null, LocalPage? Sync = null,
     ProjectorState? Projector = null, bool Live=false, Selection? Selection=null, bool Wake=false,bool SharedEditing=false);
@@ -113,10 +133,10 @@ public sealed class Publisher : IDisposable
     {
         if (socket.Client.RemoteEndPoint is not IPEndPoint remote) return false;
         string name=new((device??"").Where(c=>char.IsLetterOrDigit(c) || c is ' ' or '-' or '_' or '\'' or '’').Take(48).ToArray());
-        string access=grant!=null ? grant.Editor ? "Playlist and Azure editor access" : "Playlist and Azure read access"
-            : songsOnly ? "Two-way local song sync only"
-            : catalog!=null ? "Playlist and two-way local library sync" : "Playlist only";
-        var join=new JoinRequest(string.IsNullOrWhiteSpace(name) ? "Nearby device" : name,
+        string access=grant!=null ? grant.Editor ? GroupWire.Editor : GroupWire.Reader
+            : songsOnly ? GroupWire.Library
+            : catalog!=null ? GroupWire.Everything : GroupWire.Playlist;
+        var join=new JoinRequest(string.IsNullOrWhiteSpace(name) ? GroupWire.Device : name,
             remote.Address.ToString(),access,identity,grant?.Container);
         if (approvals?.Allows(join)==true) return true;
         if (approve==null) return false;
@@ -171,7 +191,7 @@ public sealed class Publisher : IDisposable
                 try
                 {
                     if (change.Kind==PlaylistAction.Clear && request.Version<contentVersion)
-                        throw new InvalidDataException("The playlist changed. Review it before clearing.");
+                        throw new InvalidDataException(GroupWire.Review);
                     var next=change.Apply(list,leader!=null,leader==peer);
                     next.Validate();
                     if (next!=list)
@@ -187,7 +207,7 @@ public sealed class Publisher : IDisposable
                 // Taking the lead publishes the musician's current position, even
                 // if they were browsing a different song from the former leader.
                 if (request.Select!=null && (request.Version<contentVersion || request.Version>version))
-                    error="The playlist changed. Try taking the lead again.";
+                    error=GroupWire.RetryLead;
                 else
                 {
                     if (request.Select!=null) list=request.Select.Apply(list);
@@ -203,7 +223,7 @@ public sealed class Publisher : IDisposable
             else if (request.Edit != null || request.Select!=null)
             {
                 if (peer != leader || request.Version != version)
-                    error = "The leader or playlist changed. Try again.";
+                    error = GroupWire.Changed;
                 else if (request.Select is {} selection)
                 {
                     list=selection.Apply(list);
@@ -231,7 +251,7 @@ public sealed class Publisher : IDisposable
                 cue = request.Cue;
             if (cue?.Resolve(list) == null) cue = null;
 
-            static string Name(int id) => id == 0 ? "Publisher" : $"Player {id}";
+            static string Name(int id) => id == 0 ? GroupWire.Host : GroupWire.PlayerPrefix+id;
             if (previous!=(version,controller,cue)) Notify(peer);
             bool sendList=version!=request.Version || error!=null;
             bool cursor=sendList && request.Live && request.Version>=contentVersion && request.Version<=version;
@@ -301,7 +321,7 @@ public sealed class Publisher : IDisposable
                     linked.CancelAfter(TimeSpan.FromSeconds(60));
                     if (!await Admit(socket,request.Device,identity,linked.Token).ConfigureAwait(false))
                     {
-                        await Frame.Send(stream,new Reply(0,false,"",null,"The publisher declined your request."),WireJson.Default.Reply,linked.Token);
+                        await Frame.Send(stream,new Reply(0,false,"",null,GroupWire.Declined),WireJson.Default.Reply,linked.Token);
                         return;
                     }
                     // The first frame identifies the device. Never apply edits from it.
@@ -378,7 +398,7 @@ public sealed class Peer(string? profile=null, string? deviceName=null) : IDispo
         try { await socket.ConnectAsync(host, port, timeout.Token); }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
         {
-            throw new TimeoutException("The publisher did not respond.");
+            throw new TimeoutException(Messages.PublisherTimeout);
         }
         var tls=new SslStream(socket.GetStream(),false,(_,cert,_,errors)=>
         {
@@ -409,7 +429,7 @@ public sealed class Peer(string? profile=null, string? deviceName=null) : IDispo
         try { result=await Frame.Read(channel,WireJson.Default.Reply,timeout.Token); }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
         {
-            throw new IOException("The publisher did not approve the request in time. Please try again.");
+            throw new IOException(Messages.PublisherTimeout);
         }
         if (result.List != null)
         {
@@ -429,11 +449,11 @@ public sealed class Peer(string? profile=null, string? deviceName=null) : IDispo
         request.Edit?.Validate();
         if (request.Sync!=null)
         {
-            if (!OffersLocalSync) throw new InvalidOperationException("Local sync is not enabled for this session.");
+            if (!OffersLocalSync) throw new InvalidOperationException(Messages.NoLocalSync);
             LocalCatalog.Validate(request.Sync.Changes);
         }
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
-        var stream = channel ?? throw new InvalidOperationException("Join a publisher first.");
+        var stream = channel ?? throw new InvalidOperationException(Messages.JoinFirst);
         await Frame.Send(stream, request with { Live=reading!=null }, WireJson.Default.Request, timeout.Token);
         var reply = reading==null ? await Frame.Read(stream, WireJson.Default.Reply, timeout.Token)
             : await reading.WaitAsync(timeout.Token);
@@ -475,7 +495,7 @@ internal static class Frame
     public static async Task Send<T>(Stream stream, T data, JsonTypeInfo<T> type, CancellationToken token)
     {
         var buffer = JsonSerializer.SerializeToUtf8Bytes(data, type);
-        if (buffer.Length > Limit) throw new InvalidDataException("The shared playlist exceeds 8 MB.");
+        if (buffer.Length > Limit) throw new InvalidDataException(Messages.PlaylistTooLarge);
         // A small selection or cue should travel in one TLS record.
         bool combine=buffer.Length<=4096;
         var packet = new byte[combine ? 4+buffer.Length : 4];

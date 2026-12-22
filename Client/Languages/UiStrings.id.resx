@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SharedSongDiffers" xml:space="preserve"><value>Versi bersama berbeda dari versi Anda.</value></data>
+  <data name="AccessConfirmedNoFilesWritten" xml:space="preserve"><value>Akses dikonfirmasi tanpa menulis berkas.</value></data>
+  <data name="Add" xml:space="preserve"><value>Tambah</value></data>
+  <data name="AddANewSongFromTheClipboard" xml:space="preserve"><value>Tambah lagu dari papan klip</value></data>
+  <data name="AddASong" xml:space="preserve"><value>Tambah lagu</value></data>
+  <data name="AddLyricLine" xml:space="preserve"><value>Tambah baris</value></data>
+  <data name="AddSection" xml:space="preserve"><value>Tambah bagian</value></data>
+  <data name="AddSong" xml:space="preserve"><value>Tambah lagu</value></data>
+  <data name="PlaylistEmptyHint" xml:space="preserve"><value>Tambah lagu atau buka daftar tersimpan.</value></data>
+  <data name="Added" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="AddressAndPortEG1921681851722" xml:space="preserve"><value>Alamat dan port, mis. 192.168.1.8:51722</value></data>
+  <data name="AllSongsWillStayInYourLibrary" xml:space="preserve"><value>Lagu tetap ada di pustaka.</value></data>
+  <data name="AllowJoin" xml:space="preserve"><value>Izinkan</value></data>
+  <data name="AllowLocalPublishing" xml:space="preserve"><value>Izinkan berbagi lokal</value></data>
+  <data name="AllowThisDeviceToJoinPrompt" xml:space="preserve"><value>Izinkan perangkat bergabung?</value></data>
+  <data name="AzurePermissionsNotice" xml:space="preserve"><value>Pemilik URL mendapat izinnya. Pakai SAS khusus HTTPS tanpa izin hapus. Kredensial disimpan di sini dan lagu bersama diunduh.</value></data>
+  <data name="AppDefault" xml:space="preserve"><value>Bawaan</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Tampilan</value></data>
+  <data name="Append" xml:space="preserve"><value>Tambahkan</value></data>
+  <data name="ApplySequence" xml:space="preserve"><value>Terapkan urutan</value></data>
+  <data name="CredentialSharingNotice" xml:space="preserve"><value>Anggota dapat meneruskan kredensial Azure. Berhenti berbagi tidak mencabut akses. Cabut di Azure.</value></data>
+  <data name="ArchiveSharedSong" xml:space="preserve"><value>Arsipkan lagu bersama</value></data>
+  <data name="Archived" xml:space="preserve"><value>Diarsipkan</value></data>
+  <data name="ArchivedSongs" xml:space="preserve"><value>Lagu diarsipkan</value></data>
+  <data name="ArchivedHiddenFromTheMainLibrary" xml:space="preserve"><value>Diarsipkan • Disembunyikan di pustaka</value></data>
+  <data name="AskNextTime" xml:space="preserve"><value>Tanya lain kali</value></data>
+  <data name="Author" xml:space="preserve"><value>Penulis</value></data>
+  <data name="AutoFontSize" xml:space="preserve"><value>Ukuran otomatis</value></data>
+  <data name="AutomaticApprovalsAndLocalLibraryChoices" xml:space="preserve"><value>Persetujuan dan pustaka lokal</value></data>
+  <data name="AutomaticFirstOtherScreen" xml:space="preserve"><value>Otomatis • Layar lain pertama</value></data>
+  <data name="AzureSASSettings" xml:space="preserve"><value>Pengaturan SAS Azure</value></data>
+  <data name="AzureLibrary" xml:space="preserve"><value>Pustaka Azure</value></data>
+  <data name="Back" xml:space="preserve"><value>Kembali</value></data>
+  <data name="BackToSettings" xml:space="preserve"><value>Kembali ke pengaturan</value></data>
+  <data name="Background" xml:space="preserve"><value>Latar</value></data>
+  <data name="BackgroundColour" xml:space="preserve"><value>Warna latar</value></data>
+  <data name="BoldLyrics" xml:space="preserve"><value>Lirik tebal</value></data>
+  <data name="Bottom" xml:space="preserve"><value>Bawah</value></data>
+  <data name="Bridge" xml:space="preserve"><value>Bridge</value></data>
+  <data name="BrowseSongs" xml:space="preserve"><value>Lihat lagu</value></data>
+  <data name="Browsing" xml:space="preserve"><value>Menjelajah</value></data>
+  <data name="CCLILicenceNumber" xml:space="preserve"><value>Nomor lisensi CCLI</value></data>
+  <data name="CurrentSongHeading" xml:space="preserve"><value>LAGU SAAT INI</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="CancelEdit" xml:space="preserve"><value>Batalkan edit</value></data>
+  <data name="Capo" xml:space="preserve"><value>Kapo</value></data>
+  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Alamat Central (https://…)</value></data>
+  <data name="Centre" xml:space="preserve"><value>Tengah</value></data>
+  <data name="ChangeImage" xml:space="preserve"><value>Ganti gambar</value></data>
+  <data name="ChangeLogo" xml:space="preserve"><value>Ganti logo</value></data>
+  <data name="ChangeSection" xml:space="preserve"><value>Ubah bagian</value></data>
+  <data name="CheckWindowsFirewall" xml:space="preserve"><value>Periksa Windows Firewall</value></data>
+  <data name="CheckAccessForLocalPublishing" xml:space="preserve"><value>Periksa akses jaringan lokal</value></data>
+  <data name="CheckThatWiFiOrEthernetIsConnected" xml:space="preserve"><value>Periksa Wi-Fi atau Ethernet.</value></data>
+  <data name="AzurePolicyHint" xml:space="preserve"><value>Editor tidak boleh menghapus, musisi hanya baca.</value></data>
+  <data name="CheckingAccessWithoutWritingAnySongs" xml:space="preserve"><value>Memeriksa tanpa menulis…</value></data>
+  <data name="ChooseABackground" xml:space="preserve"><value>Pilih gambar</value></data>
+  <data name="ChooseAConnectedExternalDisplay" xml:space="preserve"><value>Pilih layar terhubung.</value></data>
+  <data name="ChooseAProjectionImage" xml:space="preserve"><value>Pilih gambar</value></data>
+  <data name="ChooseAValidJPEGOrPNGImage" xml:space="preserve"><value>Pilih JPEG atau PNG yang valid.</value></data>
+  <data name="ChooseImage" xml:space="preserve"><value>Pilih gambar</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Pilih logo</value></data>
+  <data name="ChooseSongKey" xml:space="preserve"><value>Pilih nada</value></data>
+  <data name="PublishSettingsHint" xml:space="preserve"><value>Pilih yang dibagikan. Lagu dan daftar pribadi tetap di sini.</value></data>
+  <data name="Chord" xml:space="preserve"><value>Akor</value></data>
+  <data name="ChordName" xml:space="preserve"><value>Nama akor</value></data>
+  <data name="ChordProSource" xml:space="preserve"><value>Sumber ChordPro</value></data>
+  <data name="Chords" xml:space="preserve"><value>Akor</value></data>
+  <data name="Chorus" xml:space="preserve"><value>Refrain</value></data>
+  <data name="Clear" xml:space="preserve"><value>Kosongkan</value></data>
+  <data name="ClearPlaylist" xml:space="preserve"><value>Kosongkan daftar</value></data>
+  <data name="ClearSequence" xml:space="preserve"><value>Kosongkan urutan</value></data>
+  <data name="ClearThePlaylistPrompt" xml:space="preserve"><value>Kosongkan daftar?</value></data>
+  <data name="Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Konflik</value></data>
+  <data name="ConnectDisplayHint" xml:space="preserve"><value>Hubungkan lewat kabel atau AirPlay. Otomatis aktif saat terdeteksi.</value></data>
+  <data name="ConnectAndSync" xml:space="preserve"><value>Hubungkan dan sinkronkan</value></data>
+  <data name="ConnectedLibraryFormat" xml:space="preserve"><value>Terhubung ke {0}. URL tersembunyi. Masukkan ulang keduanya untuk menyimpan.</value></data>
+  <data name="ConnectingLocalLibrary" xml:space="preserve"><value>Menghubungkan pustaka…</value></data>
+  <data name="ConnectingToFormat" xml:space="preserve"><value>Menghubungkan ke {0}…</value></data>
+  <data name="ControlProjector" xml:space="preserve"><value>Kendalikan proyektor</value></data>
+  <data name="Copyright" xml:space="preserve"><value>Hak cipta</value></data>
+  <data name="CouldNotOpenTheLibrary" xml:space="preserve"><value>Gagal membuka pustaka.</value></data>
+  <data name="PublisherUnreachableFormat" xml:space="preserve"><value>Gagal terhubung ke {0} ({1}). Periksa alamat Wi-Fi dan port host.</value></data>
+  <data name="CouldNotSavePlayHistoryRetrying" xml:space="preserve"><value>Gagal menyimpan riwayat. Mencoba lagi…</value></data>
+  <data name="CreateDraft" xml:space="preserve"><value>Buat draf</value></data>
+  <data name="CreatePrivateCopy" xml:space="preserve"><value>Buat salinan pribadi</value></data>
+  <data name="CreditFontSize" xml:space="preserve"><value>Ukuran kredit</value></data>
+  <data name="CurrentPlaylist" xml:space="preserve"><value>Daftar saat ini</value></data>
+  <data name="CustomImage" xml:space="preserve"><value>Gambar khusus</value></data>
+  <data name="CustomStyleForThisSong" xml:space="preserve"><value>Gaya khusus lagu ini</value></data>
+  <data name="DisplayHeading" xml:space="preserve"><value>TAMPILAN</value></data>
+  <data name="DarkenImage" xml:space="preserve"><value>Gelapkan gambar</value></data>
+  <data name="DefaultForSongsWithoutAnOverride" xml:space="preserve"><value>Gaya bawaan.</value></data>
+  <data name="DeletePlaylist" xml:space="preserve"><value>Hapus daftar</value></data>
+  <data name="DeleteSavedPlaylistPrompt" xml:space="preserve"><value>Hapus daftar tersimpan?</value></data>
+  <data name="DeletePlaylistFormat" xml:space="preserve"><value>Hapus “{0}”? {1} Lagu dan daftar saat ini tetap ada.</value></data>
+  <data name="Deny" xml:space="preserve"><value>Tolak</value></data>
+  <data name="DeviceLanguage" xml:space="preserve"><value>Bahasa perangkat</value></data>
+  <data name="DeviceName" xml:space="preserve"><value>Nama perangkat</value></data>
+  <data name="Direction" xml:space="preserve"><value>Arah</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Putuskan</value></data>
+  <data name="DisconnectBeforeChangingContainers" xml:space="preserve"><value>Putuskan sebelum ganti kontainer.</value></data>
+  <data name="DisconnectSharedLibraryPrompt" xml:space="preserve"><value>Putuskan pustaka?</value></data>
+  <data name="CcliFooterHint" xml:space="preserve"><value>Kiri bawah dengan judul, penulis dan hak cipta.</value></data>
+  <data name="Done" xml:space="preserve"><value>Selesai</value></data>
+  <data name="DoubleClickSongHint" xml:space="preserve"><value>Klik dua kali untuk menambah dan lanjut mencari.</value></data>
+  <data name="DownloadOnly" xml:space="preserve"><value>Hanya unduh</value></data>
+  <data name="DisconnectLibraryNotice" xml:space="preserve"><value>Salinan lokal tetap. Kredensial dihapus tanpa mencabut akses lain.</value></data>
+  <data name="ChordEditingHint" xml:space="preserve"><value>Seret akor ke atas suku kata. Ketuk akor untuk edit atau celah untuk menambah.</value></data>
+  <data name="DragToMoveClickToEdit" xml:space="preserve"><value>Seret untuk memindah • Klik untuk edit</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="EditSequence" xml:space="preserve"><value>Edit urutan</value></data>
+  <data name="EditSharedSongs" xml:space="preserve"><value>Edit lagu bersama</value></data>
+  <data name="EditSong" xml:space="preserve"><value>Edit lagu</value></data>
+  <data name="Editor" xml:space="preserve"><value>Editor</value></data>
+  <data name="EditorSASURLReadListWrite" xml:space="preserve"><value>URL SAS editor • Baca, daftar, tulis</value></data>
+  <data name="EditorAndMusician" xml:space="preserve"><value>Editor dan musisi</value></data>
+  <data name="EditorReadAndUpdateSharedSongs" xml:space="preserve"><value>Editor • Baca dan edit lagu</value></data>
+  <data name="EnableVerseSelection" xml:space="preserve"><value>Aktifkan pilihan bait</value></data>
+  <data name="PrivatePlaylistNameHint" xml:space="preserve"><value>Beri nama lain untuk salinan pribadi. Daftar bersama tetap ada.</value></data>
+  <data name="EnterAddress" xml:space="preserve"><value>Masukkan alamat</value></data>
+  <data name="InvalidCcliNumber" xml:space="preserve"><value>Hanya angka atau kosong.</value></data>
+  <data name="EnterTheAddressAndPortShownInSharing" xml:space="preserve"><value>Masukkan alamat dan port berbagi.</value></data>
+  <data name="ExchangeLocalSongsFormat" xml:space="preserve"><value>Tukar lagu lokal ({0}) yang dapat diedit grup? Tanpa daftar, lagu pribadi dan lagu Azure.</value></data>
+  <data name="ExitFullScreen" xml:space="preserve"><value>Keluar layar penuh</value></data>
+  <data name="ExternalDisplay" xml:space="preserve"><value>Layar eksternal</value></data>
+  <data name="ExtraLineSpacing" xml:space="preserve"><value>Jarak baris ekstra</value></data>
+  <data name="FillAndCrop" xml:space="preserve"><value>Isi dan potong</value></data>
+  <data name="StopSharingBeforeChangingCredentials" xml:space="preserve"><value>Selesaikan sinkronisasi dan hentikan berbagi sebelum ubah kredensial.</value></data>
+  <data name="FitInside" xml:space="preserve"><value>Sesuaikan</value></data>
+  <data name="Follow" xml:space="preserve"><value>Ikuti</value></data>
+  <data name="FollowTheLeadersSongAndSection" xml:space="preserve"><value>Ikuti lagu dan bagian pemimpin</value></data>
+  <data name="Following" xml:space="preserve"><value>Mengikuti</value></data>
+  <data name="ExternalDisplaySummary" xml:space="preserve"><value>Huruf, tata letak, warna, latar dan CCLI</value></data>
+  <data name="Forget" xml:space="preserve"><value>Lupakan</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>Layar penuh</value></data>
+  <data name="StopSharingNotice" xml:space="preserve"><value>Perubahan lokal. Perangkat lain menyimpan salinannya.</value></data>
+  <data name="GeneralBackground" xml:space="preserve"><value>Latar umum</value></data>
+  <data name="PrivateSongCopyHint" xml:space="preserve"><value>Gunakan judul lain. Salinan terpisah hanya di sini.</value></data>
+  <data name="GroupDetails" xml:space="preserve"><value>Detail grup</value></data>
+  <data name="HistoryOptions" xml:space="preserve"><value>Riwayat dan opsi</value></data>
+  <data name="Horizontal" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="HorizontalAlignment" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="AzurePolicyVerified" xml:space="preserve"><value>Saya telah memeriksa izin di Azure.</value></data>
+  <data name="ConflictResolutionNotice" xml:space="preserve"><value>Jika konflik, versi host dipakai. Draf Anda disimpan pribadi.</value></data>
+  <data name="ImageFit" xml:space="preserve"><value>Penyesuaian gambar</value></data>
+  <data name="Import" xml:space="preserve"><value>Impor</value></data>
+  <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Impor ChordPro atau XML Worship Inc</value></data>
+  <data name="ImportFromCentral" xml:space="preserve"><value>Impor dari Central</value></data>
+  <data name="ImportPersonalCopy" xml:space="preserve"><value>Impor salinan pribadi</value></data>
+  <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Mengimpor lagu dan daftar…</value></data>
+  <data name="Intro" xml:space="preserve"><value>Intro</value></data>
+  <data name="Join" xml:space="preserve"><value>Gabung</value></data>
+  <data name="JoinAPlaylist" xml:space="preserve"><value>Gabung daftar</value></data>
+  <data name="JoinSharedLibraryPrompt" xml:space="preserve"><value>Gabung pustaka bersama?</value></data>
+  <data name="Joined" xml:space="preserve"><value>Terhubung</value></data>
+  <data name="CouldNotRememberDevice" xml:space="preserve"><value>Terhubung. Perangkat gagal disimpan.</value></data>
+  <data name="KeepLibraryAccessPrompt" xml:space="preserve"><value>Simpan akses dan unduh lagu? URL pustaka tersimpan diganti. Lagu pribadi tetap pribadi.</value></data>
+  <data name="KeepBoth" xml:space="preserve"><value>Simpan keduanya</value></data>
+  <data name="KeepBothHint" xml:space="preserve"><value>Simpan keduanya menyimpan draf terpisah dan memakai versi bersama di daftar.</value></data>
+  <data name="KeepLocally" xml:space="preserve"><value>Simpan lokal</value></data>
+  <data name="KeepScreenAwake" xml:space="preserve"><value>Layar tetap menyala</value></data>
+  <data name="PrivatePlaylistHint" xml:space="preserve"><value>Hanya di perangkat ini. Berbagi lagu tetap sama.</value></data>
+  <data name="Key" xml:space="preserve"><value>Nada</value></data>
+  <data name="WrittenKeyHint" xml:space="preserve"><value>Nada tertulis. Transposisi dengan ♭ dan ♯.</value></data>
+  <data name="Language" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="LargerText" xml:space="preserve"><value>Perbesar teks</value></data>
+  <data name="LastPlayed" xml:space="preserve"><value>Terakhir dimainkan</value></data>
+  <data name="LastSync" xml:space="preserve"><value>Sinkronisasi terakhir</value></data>
+  <data name="LatestFirst" xml:space="preserve"><value>Terbaru dulu</value></data>
+  <data name="Lead" xml:space="preserve"><value>Pimpin</value></data>
+  <data name="Leave" xml:space="preserve"><value>Keluar</value></data>
+  <data name="LeaveBlankToHideCredits" xml:space="preserve"><value>Kosongkan untuk sembunyikan kredit</value></data>
+  <data name="LeaveSyncBeforeChangingCredentials" xml:space="preserve"><value>Hentikan sinkronisasi lokal sebelum ubah akses Azure.</value></data>
+  <data name="LeaveSyncBeforeDisconnecting" xml:space="preserve"><value>Hentikan sinkronisasi lokal sebelum ubah akses Azure.</value></data>
+  <data name="LeaveSyncBeforeSharing" xml:space="preserve"><value>Hentikan sinkronisasi lokal sebelum ubah akses Azure.</value></data>
+  <data name="LeaveGroupBeforeChangingPrivacy" xml:space="preserve"><value>Keluar untuk ubah privasi atau buat salinan pribadi.</value></data>
+  <data name="LeaveTheGroupToOpenAPrivatePlaylist" xml:space="preserve"><value>Keluar dari grup untuk membuka daftar pribadi.</value></data>
+  <data name="Left" xml:space="preserve"><value>Kiri</value></data>
+  <data name="LibraryOnly" xml:space="preserve"><value>Pustaka saja</value></data>
+  <data name="LibrarySharingModesHint" xml:space="preserve"><value>Pustaka saja memungkinkan edit lagu lokal tanpa daftar. Daftar + pustaka juga membagikan daftar aktif dan menyinkronkan daftar tersimpan. Lagu Azure dikecualikan.</value></data>
+  <data name="Line" xml:space="preserve"><value>Baris</value></data>
+  <data name="Local" xml:space="preserve"><value>Lokal</value></data>
+  <data name="LocalGroup" xml:space="preserve"><value>Grup lokal</value></data>
+  <data name="LocalLibrary" xml:space="preserve"><value>Pustaka lokal</value></data>
+  <data name="LogoFit" xml:space="preserve"><value>Penyesuaian logo</value></data>
+  <data name="LogoPreview" xml:space="preserve"><value>Pratinjau logo</value></data>
+  <data name="LookingForNearbyPublishers" xml:space="preserve"><value>Mencari perangkat terdekat…</value></data>
+  <data name="LowerKeyForPlaylist" xml:space="preserve"><value>Turunkan nada daftar</value></data>
+  <data name="LowerMyCapo" xml:space="preserve"><value>Turunkan kapo saya</value></data>
+  <data name="LyricFontSize" xml:space="preserve"><value>Ukuran lirik</value></data>
+  <data name="Lyrics" xml:space="preserve"><value>Lirik</value></data>
+  <data name="MakePrivateCopy" xml:space="preserve"><value>Buat salinan pribadi</value></data>
+  <data name="ManageLibrary" xml:space="preserve"><value>Kelola pustaka</value></data>
+  <data name="MaximumSongTextSize" xml:space="preserve"><value>Ukuran teks maksimum</value></data>
+  <data name="Middle" xml:space="preserve"><value>Tengah</value></data>
+  <data name="MinorKeys" xml:space="preserve"><value>Nada minor</value></data>
+  <data name="MissingSong" xml:space="preserve"><value>Lagu hilang</value></data>
+  <data name="MoveChordLeft" xml:space="preserve"><value>Geser akor ke kiri</value></data>
+  <data name="MoveChordRight" xml:space="preserve"><value>Geser akor ke kanan</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Turun</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Naik</value></data>
+  <data name="Musician" xml:space="preserve"><value>Musisi</value></data>
+  <data name="MusicianSASURLReadAndListOnly" xml:space="preserve"><value>URL SAS musisi • Hanya baca dan daftar</value></data>
+  <data name="MusicianDownloadSharedSongs" xml:space="preserve"><value>Musisi • Unduh lagu</value></data>
+  <data name="MusicianReadOnly" xml:space="preserve"><value>Musisi • Hanya baca</value></data>
+  <data name="NeverPlayed" xml:space="preserve"><value>Belum dimainkan</value></data>
+  <data name="NewSong" xml:space="preserve"><value>Lagu baru</value></data>
+  <data name="Next" xml:space="preserve"><value>Berikut</value></data>
+  <data name="NextSection" xml:space="preserve"><value>Bagian berikutnya</value></data>
+  <data name="NextSong" xml:space="preserve"><value>Lagu berikutnya</value></data>
+  <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Belum ada perangkat disetujui.</value></data>
+  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Tidak ada lagu yang disetujui.</value></data>
+  <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Layar tambahan tidak ditemukan.</value></data>
+  <data name="NoMatchingSongs" xml:space="preserve"><value>Tidak ada hasil.</value></data>
+  <data name="TakeLeadHint" xml:space="preserve"><value>Belum ada pemimpin. Ambil alih daftar.</value></data>
+  <data name="NoProjectorController" xml:space="preserve"><value>Proyektor bebas</value></data>
+  <data name="NoSavedLibraryChoicesYet" xml:space="preserve"><value>Belum ada pilihan.</value></data>
+  <data name="NoSavedPlaylistsYet" xml:space="preserve"><value>Belum ada daftar.</value></data>
+  <data name="NoDisplayHint" xml:space="preserve"><value>Tanpa layar lokal. Kontrol layar lain lewat ikon proyektor.</value></data>
+  <data name="NoVersionsHint" xml:space="preserve"><value>Tanpa versi. Aktifkan versi blob di Azure.</value></data>
+  <data name="None" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Terputus</value></data>
+  <data name="NotNow" xml:space="preserve"><value>Nanti</value></data>
+  <data name="OffList" xml:space="preserve"><value>Di luar daftar</value></data>
+  <data name="PrivateSongHint" xml:space="preserve"><value>Hanya di sini. Jangan sinkronkan atau bagikan.</value></data>
+  <data name="PrivatePlaylistNotice" xml:space="preserve"><value>Lokal saja. Tanpa sinkronisasi atau publikasi. Berbagi lagu tetap.</value></data>
+  <data name="OnlyThisSongUsesTheseChanges" xml:space="preserve"><value>Hanya lagu ini.</value></data>
+  <data name="Open" xml:space="preserve"><value>Buka</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Buka berkas</value></data>
+  <data name="OpenPlaylist" xml:space="preserve"><value>Buka</value></data>
+  <data name="OpenPlaylistPrompt" xml:space="preserve"><value>Buka daftar?</value></data>
+  <data name="ReplaceGroupPlaylistFormat" xml:space="preserve"><value>Buka “{0}” dan ganti daftar grup?</value></data>
+  <data name="ReplacePlaylistFormat" xml:space="preserve"><value>Buka “{0}” dan ganti daftar ini?</value></data>
+  <data name="OpeningYourSongLibrary" xml:space="preserve"><value>Membuka pustaka…</value></data>
+  <data name="Other" xml:space="preserve"><value>Lainnya</value></data>
+  <data name="Outline" xml:space="preserve"><value>Garis tepi</value></data>
+  <data name="OutlineAndShadowColour" xml:space="preserve"><value>Warna tepi dan bayangan</value></data>
+  <data name="OutputCCLI" xml:space="preserve"><value>Keluaran dan CCLI</value></data>
+  <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Keluaran perangkat ini.</value></data>
+  <data name="Outro" xml:space="preserve"><value>Penutup</value></data>
+  <data name="PlaylistHeading" xml:space="preserve"><value>DAFTAR</value></data>
+  <data name="Password" xml:space="preserve"><value>Kata sandi</value></data>
+  <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Tempel URL SAS kontainer Azure lengkap. Gunakan dua URL berbeda untuk kedua peran. Lagu pribadi tetap privat hingga dibagikan.</value></data>
+  <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Tempel lirik, akor atau ChordPro</value></data>
+  <data name="PasteSong" xml:space="preserve"><value>Tempel lagu</value></data>
+  <data name="Pending" xml:space="preserve"><value>Tertunda</value></data>
+  <data name="DeviceNameHint" xml:space="preserve"><value>Terlihat di jaringan saat berbagi atau bergabung.</value></data>
+  <data name="PlayTogether" xml:space="preserve"><value>Main bersama</value></data>
+  <data name="PlayShapesFormat" xml:space="preserve"><value>Bentuk {0}</value></data>
+  <data name="PlaylistEditorAccess" xml:space="preserve"><value>Daftar + akses editor</value></data>
+  <data name="PlaylistLocalLibrary" xml:space="preserve"><value>Daftar + pustaka lokal</value></data>
+  <data name="PlaylistMusicianAccess" xml:space="preserve"><value>Daftar + akses musisi</value></data>
+  <data name="PlaylistKey" xml:space="preserve"><value>Nada</value></data>
+  <data name="PlaylistName" xml:space="preserve"><value>Nama daftar</value></data>
+  <data name="PlaylistOnly" xml:space="preserve"><value>Daftar saja</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Daftar tidak tersedia.</value></data>
+  <data name="Playlists" xml:space="preserve"><value>Daftar putar</value></data>
+  <data name="PlaylistContainsPrivateSongs" xml:space="preserve"><value>Daftar berisi lagu pribadi tetap di sini.</value></data>
+  <data name="Plays" xml:space="preserve"><value>Pemutaran</value></data>
+  <data name="PreChorus" xml:space="preserve"><value>Pra-refrain</value></data>
+  <data name="KeepAwakeHint" xml:space="preserve"><value>Cegah tidur saat aplikasi aktif.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Pratinjau</value></data>
+  <data name="Previous" xml:space="preserve"><value>Sebelum</value></data>
+  <data name="PreviousSection" xml:space="preserve"><value>Bagian sebelumnya</value></data>
+  <data name="PreviousSong" xml:space="preserve"><value>Lagu sebelumnya</value></data>
+  <data name="Private" xml:space="preserve"><value>Pribadi</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Salinan pribadi</value></data>
+  <data name="PrivateOnly" xml:space="preserve"><value>Hanya pribadi</value></data>
+  <data name="PrivatePlaylist" xml:space="preserve"><value>Daftar pribadi</value></data>
+  <data name="CannotPublishPrivatePlaylist" xml:space="preserve"><value>Daftar pribadi. Buka daftar publik atau pilih Pustaka saja.</value></data>
+  <data name="PrivateSongTitle" xml:space="preserve"><value>Judul pribadi</value></data>
+  <data name="PrivateSongRestriction" xml:space="preserve"><value>Lagu pribadi hanya untuk daftar Anda.</value></data>
+  <data name="ProjectLyricsOn" xml:space="preserve"><value>Proyeksikan lirik ke</value></data>
+  <data name="ProjectWholeSong" xml:space="preserve"><value>Proyeksikan seluruh lagu</value></data>
+  <data name="ProjectionBackground" xml:space="preserve"><value>Latar</value></data>
+  <data name="ProjectionScreen" xml:space="preserve"><value>Layar proyeksi</value></data>
+  <data name="Projector" xml:space="preserve"><value>Proyektor</value></data>
+  <data name="Publish" xml:space="preserve"><value>Bagikan</value></data>
+  <data name="PublishOrJoinALocalGroup" xml:space="preserve"><value>Buat atau ikuti grup lokal</value></data>
+  <data name="PublisherAddress" xml:space="preserve"><value>Alamat host</value></data>
+  <data name="Publishing" xml:space="preserve"><value>Publikasi</value></data>
+  <data name="RaiseKeyForPlaylist" xml:space="preserve"><value>Naikkan nada daftar</value></data>
+  <data name="RaiseMyCapo" xml:space="preserve"><value>Naikkan kapo saya</value></data>
+  <data name="ReadOnlyPlaylistHint" xml:space="preserve"><value>Hanya baca. Ganti nama untuk menyalin.</value></data>
+  <data name="ReconnectAzureBeforeSharingLocalSongs" xml:space="preserve"><value>Hubungkan kembali Azure sebelum sinkronisasi.</value></data>
+  <data name="ReconnectRequired" xml:space="preserve"><value>Hubungkan ulang</value></data>
+  <data name="ReconnectBeforeSync" xml:space="preserve"><value>Hubungkan kembali Azure sebelum sinkronisasi.</value></data>
+  <data name="Reconnecting" xml:space="preserve"><value>Menghubungkan ulang…</value></data>
+  <data name="RecreateShared" xml:space="preserve"><value>Buat ulang salinan bersama</value></data>
+  <data name="Redo" xml:space="preserve"><value>Ulangi</value></data>
+  <data name="RefreshStatus" xml:space="preserve"><value>Perbarui status</value></data>
+  <data name="ReleaseLead" xml:space="preserve"><value>Lepas pimpinan</value></data>
+  <data name="ReleaseProjector" xml:space="preserve"><value>Lepas proyektor</value></data>
+  <data name="RememberMyChoiceForThisPublisher" xml:space="preserve"><value>Ingat untuk host ini</value></data>
+  <data name="RememberThisDeviceForThisAccess" xml:space="preserve"><value>Ingat perangkat dan akses ini</value></data>
+  <data name="RememberedDevices" xml:space="preserve"><value>Perangkat tersimpan</value></data>
+  <data name="RememberedDevicesHint" xml:space="preserve"><value>Perangkat tersimpan otomatis bergabung. Alamat untuk koneksi manual.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Hapus</value></data>
+  <data name="RemoveChord" xml:space="preserve"><value>Hapus akor</value></data>
+  <data name="RemoveSong" xml:space="preserve"><value>Hapus lagu</value></data>
+  <data name="ReplaceCredentials" xml:space="preserve"><value>Ganti kredensial</value></data>
+  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Ganti salinan lokal</value></data>
+  <data name="ReplaceShared" xml:space="preserve"><value>Ganti salinan bersama</value></data>
+  <data name="RequestToJoin" xml:space="preserve"><value>Minta bergabung</value></data>
+  <data name="ResetStyle" xml:space="preserve"><value>Atur ulang gaya</value></data>
+  <data name="RestoreAsNewVersion" xml:space="preserve"><value>Pulihkan sebagai versi baru</value></data>
+  <data name="RestoreSea" xml:space="preserve"><value>Pulihkan laut</value></data>
+  <data name="Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="RetryImport" xml:space="preserve"><value>Ulangi impor</value></data>
+  <data name="RetryingBonjour" xml:space="preserve"><value>Mencoba lagi Bonjour…</value></data>
+  <data name="RetryingDiscovery" xml:space="preserve"><value>Mencari lagi… Bisa masukkan alamat.</value></data>
+  <data name="ReviewChanges" xml:space="preserve"><value>Tinjau perubahan</value></data>
+  <data name="ReviewSongChanges" xml:space="preserve"><value>Tinjau perubahan lagu</value></data>
+  <data name="Right" xml:space="preserve"><value>Kanan</value></data>
+  <data name="SharingHeading" xml:space="preserve"><value>BERBAGI</value></data>
+  <data name="SampleSlide" xml:space="preserve"><value>Contoh</value></data>
+  <data name="Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="SaveAndAddToPlaylist" xml:space="preserve"><value>Simpan dan tambahkan ke daftar</value></data>
+  <data name="SaveAsNew" xml:space="preserve"><value>Simpan sebagai baru</value></data>
+  <data name="SavePlaylistHint" xml:space="preserve"><value>Simpan atau ganti nama untuk menyalin.</value></data>
+  <data name="SaveName" xml:space="preserve"><value>Simpan nama</value></data>
+  <data name="SavePlaylist" xml:space="preserve"><value>Simpan daftar</value></data>
+  <data name="SavePrivatelyHint" xml:space="preserve"><value>Simpan pribadi tanpa menambah ke daftar bersama.</value></data>
+  <data name="SaveSequence" xml:space="preserve"><value>Simpan urutan</value></data>
+  <data name="SaveSettings" xml:space="preserve"><value>Simpan pengaturan</value></data>
+  <data name="SaveShared" xml:space="preserve"><value>Simpan bersama</value></data>
+  <data name="SaveToLibrary" xml:space="preserve"><value>Simpan di pustaka</value></data>
+  <data name="SavedPlaylists" xml:space="preserve"><value>Daftar tersimpan</value></data>
+  <data name="PrivatePlaylistCopyHint" xml:space="preserve"><value>Salinan pribadi lokal. Daftar grup tetap dibagikan.</value></data>
+  <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Simpan urutan, nada dan bagian.</value></data>
+  <data name="SharedPlaylistNotice" xml:space="preserve"><value>Lagu baru dibagikan ke semua pengguna pustaka Azure.</value></data>
+  <data name="ScreenMargins" xml:space="preserve"><value>Margin layar</value></data>
+  <data name="Search" xml:space="preserve"><value>Cari</value></data>
+  <data name="SearchSongs" xml:space="preserve"><value>Cari lagu</value></data>
+  <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Cari judul, lirik atau penulis</value></data>
+  <data name="Section" xml:space="preserve"><value>Bagian</value></data>
+  <data name="SectionName" xml:space="preserve"><value>Nama bagian</value></data>
+  <data name="Sections" xml:space="preserve"><value>Bagian</value></data>
+  <data name="SelectADeviceToJoinItsPlaylist" xml:space="preserve"><value>Pilih perangkat untuk bergabung.</value></data>
+  <data name="SelectASectionToProject" xml:space="preserve"><value>Pilih bagian untuk ditampilkan</value></data>
+  <data name="SelectASongOrTapTheChartToProject" xml:space="preserve"><value>Pilih lagu atau ketuk lembar lagu</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Urutan</value></data>
+  <data name="Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Shadow" xml:space="preserve"><value>Bayangan</value></data>
+  <data name="ShadowDepth" xml:space="preserve"><value>Kedalaman bayangan</value></data>
+  <data name="Share" xml:space="preserve"><value>Bagikan</value></data>
+  <data name="ShareAddedSongsPrompt" xml:space="preserve"><value>Bagikan lagu tambahan?</value></data>
+  <data name="ShareAndSave" xml:space="preserve"><value>Bagikan dan simpan</value></data>
+  <data name="ShareAndSync" xml:space="preserve"><value>Bagikan dan sinkronkan</value></data>
+  <data name="ShareMatchingSongs" xml:space="preserve"><value>Bagikan hasil</value></data>
+  <data name="SharePersonalSongs" xml:space="preserve"><value>Bagikan lagu pribadi</value></data>
+  <data name="SharePlaylist" xml:space="preserve"><value>Bagikan daftar</value></data>
+  <data name="SharePlaylistPrompt" xml:space="preserve"><value>Bagikan daftar?</value></data>
+  <data name="ShareSongs" xml:space="preserve"><value>Bagikan lagu</value></data>
+  <data name="ShareSongsPrompt" xml:space="preserve"><value>Bagikan lagu?</value></data>
+  <data name="ShareLocalLibraryFormat" xml:space="preserve"><value>Bagikan lagu lokal ({0}) dan daftar lewat koneksi terenkripsi? Anggota bisa mengedit lagu, menyimpan dan menghapus daftar. Konten pribadi, Azure dan daftar yang memuatnya dikecualikan.</value></data>
+  <data name="ShareAzureSongsFormat" xml:space="preserve"><value>Bagikan lagu ({0}) ke semua di {1}? ChordPro dan perubahan disinkronkan. Data lain tetap lokal.</value></data>
+  <data name="ShareAzurePlaylistFormat" xml:space="preserve"><value>Bagikan “{0}” dan lagunya ke semua di Azure? Perubahan dan penghapusan ikut disinkronkan.</value></data>
+  <data name="Shared" xml:space="preserve"><value>Bersama</value></data>
+  <data name="SharedLibrary" xml:space="preserve"><value>Pustaka bersama</value></data>
+  <data name="SharedSong" xml:space="preserve"><value>Lagu bersama</value></data>
+  <data name="SharedSongs" xml:space="preserve"><value>Lagu bersama</value></data>
+  <data name="SharedVersion" xml:space="preserve"><value>Versi bersama</value></data>
+  <data name="Sharing" xml:space="preserve"><value>Berbagi</value></data>
+  <data name="ShowChordsOnMySongSheet" xml:space="preserve"><value>Tampilkan akor di lembar lagu</value></data>
+  <data name="ShowCreditsWhenACCLINumberIsSet" xml:space="preserve"><value>Tampilkan kredit jika ada nomor CCLI</value></data>
+  <data name="ShowLogo" xml:space="preserve"><value>Tampilkan logo</value></data>
+  <data name="ShowLyrics" xml:space="preserve"><value>Tampilkan lirik</value></data>
+  <data name="ShowOrHideChords" xml:space="preserve"><value>Tampilkan/sembunyikan akor</value></data>
+  <data name="ShowSequencePanel" xml:space="preserve"><value>Tampilkan urutan untuk semua lagu</value></data>
+  <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Tampilkan urutan untuk semua lagu</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Masuk</value></data>
+  <data name="SizeLayout" xml:space="preserve"><value>Ukuran dan tata letak</value></data>
+  <data name="SmallerText" xml:space="preserve"><value>Perkecil teks</value></data>
+  <data name="SolidColour" xml:space="preserve"><value>Warna polos</value></data>
+  <data name="SongBackground" xml:space="preserve"><value>Latar lagu</value></data>
+  <data name="SongLibrary" xml:space="preserve"><value>Pustaka lagu</value></data>
+  <data name="SongResults" xml:space="preserve"><value>Hasil</value></data>
+  <data name="SongSequence" xml:space="preserve"><value>Urutan lagu</value></data>
+  <data name="SongSheet" xml:space="preserve"><value>Lembar lagu</value></data>
+  <data name="SongTitle" xml:space="preserve"><value>Judul lagu</value></data>
+  <data name="StandbyLogo" xml:space="preserve"><value>Logo siaga</value></data>
+  <data name="Steps" xml:space="preserve"><value>Langkah</value></data>
+  <data name="StopFollowingTheLeader" xml:space="preserve"><value>Berhenti mengikuti</value></data>
+  <data name="StopPublishingLibraryAccessFirst" xml:space="preserve"><value>Hentikan berbagi akses dahulu.</value></data>
+  <data name="StopSharing" xml:space="preserve"><value>Berhenti berbagi</value></data>
+  <data name="Stretch" xml:space="preserve"><value>Regangkan</value></data>
+  <data name="SyncLocalLibrary" xml:space="preserve"><value>Sinkronkan pustaka lokal</value></data>
+  <data name="SyncLocalLibraryPrompt" xml:space="preserve"><value>Sinkronkan pustaka lokal?</value></data>
+  <data name="SyncNow" xml:space="preserve"><value>Sinkronkan</value></data>
+  <data name="SyncBeforeReadOnly" xml:space="preserve"><value>Sinkronkan sebelum beralih ke hanya baca.</value></data>
+  <data name="SyncScheduleHint" xml:space="preserve"><value>Sinkronisasi setelah edit dan tiap lima menit. Lagu aktif tetap sampai sesi berakhir.</value></data>
+  <data name="SyncSongs" xml:space="preserve"><value>Sinkronkan lagu</value></data>
+  <data name="SyncBeforeSavingPlaylist" xml:space="preserve"><value>Sinkronkan lagu sebelum menyimpan.</value></data>
+  <data name="SyncShareAndReviewSongs" xml:space="preserve"><value>Sinkronkan, bagikan dan tinjau lagu</value></data>
+  <data name="SyncingLibrary" xml:space="preserve"><value>Sinkronisasi pustaka…</value></data>
+  <data name="Syncing" xml:space="preserve"><value>Menyinkronkan…</value></data>
+  <data name="Tag" xml:space="preserve"><value>Ulangan</value></data>
+  <data name="TakeControl" xml:space="preserve"><value>Ambil kendali</value></data>
+  <data name="TakeLead" xml:space="preserve"><value>Ambil alih</value></data>
+  <data name="VerseSelectionRequiresControl" xml:space="preserve"><value>Kendalikan proyektor untuk memilih bait</value></data>
+  <data name="TakeTheLeadToChangeThePlaylist" xml:space="preserve"><value>Pimpin untuk mengganti daftar.</value></data>
+  <data name="OpenPlaylistRequiresLead" xml:space="preserve"><value>Pimpin untuk membuka daftar grup.</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Ketuk bagian sesuai urutan. Ketuk lagi untuk mengulang. Kosong untuk urutan asli.</value></data>
+  <data name="TestAccess" xml:space="preserve"><value>Uji akses</value></data>
+  <data name="TextColour" xml:space="preserve"><value>Warna teks</value></data>
+  <data name="SongDisplaySummary" xml:space="preserve"><value>Teks, akor, urutan dan latar</value></data>
+  <data name="LibraryChangedNotice" xml:space="preserve"><value>Pustaka berubah. Salin draf ChordPro dan buka ulang lagu.</value></data>
+  <data name="ThePlaylistIsEmpty" xml:space="preserve"><value>Daftar kosong</value></data>
+  <data name="TheSharedCopyHasChanged" xml:space="preserve"><value>Salinan bersama berubah.</value></data>
+  <data name="SharedFileMissing" xml:space="preserve"><value>Berkas bersama hilang. Salinan lokal aman.</value></data>
+  <data name="ReopenSequenceNotice" xml:space="preserve"><value>Lagu atau izin berubah. Buka ulang urutan.</value></data>
+  <data name="JoinSettingsHint" xml:space="preserve"><value>Berlaku saat bergabung lagi dengan sinkronisasi lokal.</value></data>
+  <data name="ForgetDeviceHint" xml:space="preserve"><value>Akses otomatis. Lupakan meminta izin berikutnya tanpa memutus koneksi.</value></data>
+  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Akun tanpa grup.</value></data>
+  <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Daftar dikosongkan untuk semua. Lagu tetap sampai pemimpin menggantinya.</value></data>
+  <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Juga dihapus dari grup lokal.</value></data>
+  <data name="PlaylistChangedNotice" xml:space="preserve"><value>Daftar berubah. Buka ulang atau ganti nama.</value></data>
+  <data name="PublicPlaylistHint" xml:space="preserve"><value>Bisa dibagikan dan disinkronkan dengan grup lokal.</value></data>
+  <data name="DeleteAzurePlaylistNotice" xml:space="preserve"><value>Dihapus dari Azure untuk semua.</value></data>
+  <data name="ThisRemovesTheSavedCopyOnThisDevice" xml:space="preserve"><value>Salinan lokal akan dihapus.</value></data>
+  <data name="BlankDisplayHint" xml:space="preserve"><value>Layar hitam sampai kendali diambil dan lagu atau bagian dipilih. Pilih Tidak ada untuk mematikan.</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Waktu habis</value></data>
+  <data name="Top" xml:space="preserve"><value>Atas</value></data>
+  <data name="AutomaticFontSizeHint" xml:space="preserve"><value>Nonaktifkan Auto untuk mengatur ukuran. Teks panjang diperkecil.</value></data>
+  <data name="TypeLyrics" xml:space="preserve"><value>Ketik lirik</value></data>
+  <data name="Typeface" xml:space="preserve"><value>Jenis huruf</value></data>
+  <data name="Unarchive" xml:space="preserve"><value>Keluarkan dari arsip</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Tidak tersedia</value></data>
+  <data name="Undo" xml:space="preserve"><value>Urungkan</value></data>
+  <data name="Unfollow" xml:space="preserve"><value>Berhenti mengikuti</value></data>
+  <data name="UnsavedPlaylistWarning" xml:space="preserve"><value>Perubahan yang belum disimpan akan hilang.</value></data>
+  <data name="UpdatePublisherForProjection" xml:space="preserve"><value>Perbarui host untuk mengendalikan proyektor.</value></data>
+  <data name="UpdatePublisherForEditing" xml:space="preserve"><value>Perbarui host untuk mengedit daftar bersama.</value></data>
+  <data name="Updated" xml:space="preserve"><value>Diperbarui</value></data>
+  <data name="UseGeneral" xml:space="preserve"><value>Pakai bawaan</value></data>
+  <data name="UseShared" xml:space="preserve"><value>Pakai bersama</value></data>
+  <data name="UseSongSheetBackground" xml:space="preserve"><value>Latar lembar lagu</value></data>
+  <data name="ProjectionPictureHint" xml:space="preserve"><value>Gunakan tombol gambar untuk beralih lirik dan logo.</value></data>
+  <data name="UseWrittenOrder" xml:space="preserve"><value>Urutan tertulis</value></data>
+  <data name="Username" xml:space="preserve"><value>Nama pengguna</value></data>
+  <data name="Verse" xml:space="preserve"><value>Bait</value></data>
+  <data name="VersionHistory" xml:space="preserve"><value>Riwayat versi</value></data>
+  <data name="Vertical" xml:space="preserve"><value>Vertikal</value></data>
+  <data name="VerticalAlignment" xml:space="preserve"><value>Vertikal</value></data>
+  <data name="View" xml:space="preserve"><value>Lihat</value></data>
+  <data name="VisualEditor" xml:space="preserve"><value>Editor visual</value></data>
+  <data name="WaitBeforeChangingCredentials" xml:space="preserve"><value>Tunggu sinkronisasi selesai.</value></data>
+  <data name="WaitingForLAN" xml:space="preserve"><value>Menunggu LAN…</value></data>
+  <data name="WaitingForALocalNetwork" xml:space="preserve"><value>Menunggu jaringan lokal…</value></data>
+  <data name="WaitingForApprovalFormat" xml:space="preserve"><value>Menunggu izin {0}…</value></data>
+  <data name="WaitingToSync" xml:space="preserve"><value>Menunggu sinkronisasi</value></data>
+  <data name="WhenIJoin" xml:space="preserve"><value>Saat bergabung</value></data>
+  <data name="WhenIPublish" xml:space="preserve"><value>Saat berbagi</value></data>
+  <data name="FirewallWarning" xml:space="preserve"><value>Firewall dapat memblokir koneksi. Periksa Pengaturan → Windows Firewall.</value></data>
+  <data name="Working" xml:space="preserve"><value>Memproses…</value></data>
+  <data name="WrittenOrder" xml:space="preserve"><value>Urutan tertulis</value></data>
+  <data name="YouControlTheProjector" xml:space="preserve"><value>Anda mengendalikan proyektor</value></data>
+  <data name="YourNameInSongHistoryOptional" xml:space="preserve"><value>Nama di riwayat (opsional)</value></data>
+  <data name="YourNameInVersionHistory" xml:space="preserve"><value>Nama di riwayat (opsional)</value></data>
+  <data name="YourVersion" xml:space="preserve"><value>Versi Anda</value></data>
+  <data name="AutomaticFollowHint" xml:space="preserve"><value>Otomatis mengikuti pemimpin baru</value></data>
+  <data name="YoureLeading" xml:space="preserve"><value>Anda memimpin</value></data>
+  <data name="EGDavidsIPad" xml:space="preserve"><value>Mis. iPad David</value></data>
+  <data name="Song" xml:space="preserve"><value>lagu</value></data>
+  <data name="Songs" xml:space="preserve"><value>lagu</value></data>
+  <data name="ThePublisher" xml:space="preserve"><value>host</value></data>
+  <data name="Guest" xml:space="preserve"><value>Tamu</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Tutup aplikasi lama dan coba lagi.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Screen" xml:space="preserve"><value>Layar</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Bergabunglah atau buat grup, lalu ketuk ikon proyektor di lembar lagu. Atur layar di komputer yang terhubung.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Cahaya pagi</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Cahaya pagi di atas air</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Jalanan sunyi mulai bernyanyi</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} langkah</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Pilih maksimal {0} langkah.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} kali diputar</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 kali diputar</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows tidak dapat menjaga layar tetap aktif.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} di luar jaringan lokal. Periksa alamat Wi-Fi host dan rute VPN. Anda masih dapat mencoba koneksi langsung.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Firewall Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>pribadi</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>publik</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domain</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Firewall tidak dapat diperiksa. Periksa aplikasi yang diizinkan di Keamanan Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Jalankan WorshipInc.exe untuk mengatur publikasi lokal.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Hubungkan Wi-Fi atau Ethernet sebelum mengatur publikasi.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Tidak perlu aturan firewall tambahan.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows membatasi koneksi masuk. Minta administrator mengizinkan publikasi. Anda tetap dapat bergabung ke grup.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Firewall memblokir salinan Worship Inc ini. Periksa aturan di Keamanan Windows sebelum menerbitkan.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Izinkan permintaan TCP masuk ke Worship Inc? Hanya di jaringan tepercaya. Aturan ini juga berlaku di jaringan lain dengan profil dan subnet yang sama. Windows akan meminta persetujuan administrator. Anda dapat bergabung tanpa aturan ini.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Gagal memulai pengaturan firewall.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows tidak menambahkan aturan. Periksa izin administrator.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Persetujuan dibatalkan. Aturan tidak ditambahkan.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Gagal membuka kredensial atau indeks. Hubungkan lagi ke kontainer yang sama.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Gagal menyimpan pustaka. Periksa penyimpanan dan kredensial.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>File tidak tersedia atau berubah yang dilewati – {0}. Sinkronkan lagi.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Daftar putar konflik yang disimpan lokal – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Konflik disimpan sebagai salinan pribadi – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Berhasil bergabung. Putuskan pustaka saat ini sebelum bergabung ke pustaka lain.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Pemain {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Perangkat terdekat</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>Host menolak permintaan Anda.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Pemimpin atau daftar putar berubah. Coba lagi.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Sinkronisasi lagu lokal dua arah</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Hanya pemimpin yang dapat mengubah nada dasar.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Lagu tidak dapat ditambahkan ke daftar putar bersama.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Lagu sudah tidak ada di daftar putar.</value></data>
+</root>

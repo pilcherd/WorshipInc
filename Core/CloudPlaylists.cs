@@ -13,7 +13,7 @@ public sealed partial class CloudLibrary
         RequireWrite();
         var entry=library.Playlists.Check(reference);
         if (entry.Container!=null || entry.LocalOnly)
-            throw new InvalidOperationException("Choose a shareable local playlist.");
+            throw new InvalidOperationException(Messages.ShareablePlaylist);
         QueuePlaylist(entry with { Container=Container,BlobId=Guid.NewGuid() });
     }
 
@@ -21,7 +21,7 @@ public sealed partial class CloudLibrary
     {
         RequireWrite();
         var entry=library.Playlists.Check(reference);
-        if (entry.Container!=Container) throw new InvalidOperationException("Connect to this playlist’s library first.");
+        if (entry.Container!=Container) throw new InvalidOperationException(Messages.ConnectPlaylistLibrary);
         return entry;
     }
 
@@ -43,7 +43,7 @@ public sealed partial class CloudLibrary
     {
         var ids=entry.List.Items.Select(i=>i.Song).Distinct().ToArray();
         if (ids.Any(id=>!library.Songs.TryGetValue(id,out var song) || song.IsPrivate || Find(id)?.Archived==true))
-            throw new InvalidOperationException("Remove private, missing or archived songs before sharing.");
+            throw new InvalidOperationException(Messages.RemoveUnsharedSongs);
         if (ids.Any(id=>Find(id)==null)) Share(ids);
         library.Playlists.Put(entry with { Pending=true });
         Changed?.Invoke();

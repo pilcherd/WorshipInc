@@ -21,7 +21,7 @@ internal sealed class LyricRow : ScrollViewer
         FontSize = 17, MinHeight = 32, Height = 34, Padding = new(6,2),
         VerticalContentAlignment = VerticalAlignment.Center,
         BorderBrush = Brush.Parse("#BDC9D6"), BorderThickness = new(1),
-        CornerRadius = new(3), Watermark = "Type lyrics"
+        CornerRadius = new(3), Watermark = UiStrings.TypeLyrics
     };
     private readonly ChordLine line;
     private readonly Action<string,bool> changed;
@@ -42,7 +42,7 @@ internal sealed class LyricRow : ScrollViewer
         line = new(source);
         this.changed = changed;
         this.select = select;
-        AutomationProperties.SetName(lyric, "Lyrics");
+        AutomationProperties.SetName(lyric, UiStrings.Lyrics);
         lyric.Text = line.Lyrics;
         lyric.TextChanging += (_,_) =>
         {
@@ -127,10 +127,10 @@ internal sealed class LyricRow : ScrollViewer
             CornerRadius = new(6), BorderThickness = new(1),
             Cursor = new Cursor(StandardCursorType.SizeWestEast), Focusable = true
         };
-        AutomationProperties.SetName(chip, "Chord "+mark.Name);
+        AutomationProperties.SetName(chip, UiStrings.Chord+" "+mark.Name);
         // Renaming a chord can change its measured width on the next layout pass.
         chip.SizeChanged += (_,_) => Position();
-        HoverHint.SetTip(chip,"Drag to move • Click to edit");
+        HoverHint.SetTip(chip,UiStrings.DragToMoveClickToEdit);
         chip.PointerPressed += (_,e) =>
         {
             if (pointer != null || !PrimaryPress(e)) return;
@@ -200,7 +200,7 @@ internal sealed class LyricRow : ScrollViewer
         active.Name = value;
         var chip = labels[active];
         ((TextBlock)chip.Child!).Text = value;
-        AutomationProperties.SetName(chip,"Chord "+value);
+        AutomationProperties.SetName(chip,UiStrings.Chord+" "+value);
         Position();
         changed(line.Serialize(),true);
     }

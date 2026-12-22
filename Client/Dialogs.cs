@@ -28,8 +28,8 @@ public sealed partial class Stage
         error = Text("", 14, "#A0000B");
         error.TextWrapping = TextWrapping.Wrap;
         Control heading = Text(title,23,bold:true);
-        if (back!=null) heading=Row(Icon("arrow-left","Back to settings",back),heading);
-        var head = Layout("*","*,Auto",(heading,0,0),(Icon("x","Close", CloseDialog),0,1));
+        if (back!=null) heading=Row(Icon("arrow-left",UiStrings.BackToSettings,back),heading);
+        var head = Layout("*","*,Auto",(heading,0,0),(Icon("x",UiStrings.Close, CloseDialog),0,1));
         head.Margin = new(0,0,0,14);
         var content = Layout("Auto,*,Auto,Auto","*",(head,0,0),(scroll ? Scroll(body) : body,1,0),(error,2,0));
         if (footer!=null) { Grid.SetRow(footer,3); content.Children.Add(footer); }
@@ -65,7 +65,7 @@ public sealed partial class Stage
             var target = error;
             if (target != null) target.Text = "";
             button.IsEnabled = false;
-            button.Content = "Working…";
+            button.Content = UiStrings.Working;
             try { await operation(); }
             catch (Exception ex) { if (target == error) Fail(ex); }
             finally { button.IsEnabled = true; button.Content = caption; }
@@ -75,15 +75,15 @@ public sealed partial class Stage
 
     private void ConfirmClear()
     {
-        var clear = Btn("Clear playlist",()=>{ CloseDialog(); ModifyPlaylist(PlaylistAction.Clear); },icon:"trash");
+        var clear = Btn(UiStrings.ClearPlaylist,()=>{ CloseDialog(); ModifyPlaylist(PlaylistAction.Clear); },icon:"trash");
         clear.Classes.Add("danger");
-        Dialog("Clear the playlist?", new StackPanel
+        Dialog(UiStrings.ClearThePlaylistPrompt, new StackPanel
         {
             Spacing = 16, Children =
             {
-                Explanation(Online ? "This clears the playlist for everyone. The leader’s live song stays on screen until they select another song." :
-                    "All songs will stay in your library."),
-                Row(Btn("Cancel",CloseDialog,light:true),clear)
+                Explanation(Online ? UiStrings.ClearGroupPlaylistNotice :
+                    UiStrings.AllSongsWillStayInYourLibrary),
+                Row(Btn(UiStrings.Cancel,CloseDialog,light:true),clear)
             }
         });
     }
@@ -91,25 +91,25 @@ public sealed partial class Stage
     private void LibraryDialog() => LibraryDialog(false,false);
     private void LibraryDialog(bool sharedOnly,bool personalOnly=false,bool archived=false)
     {
-        var filter = new TextBox { Watermark = "Search titles, lyrics or authors" };
-        Avalonia.Automation.AutomationProperties.SetName(filter,"Search songs");
+        var filter = new TextBox { Watermark = UiStrings.SearchTitlesLyricsOrAuthors };
+        Avalonia.Automation.AutomationProperties.SetName(filter,UiStrings.SearchSongs);
         var scroller=new ListBox { Background=Brushes.Transparent, BorderThickness=new(0), Padding=new(0) };
         scroller.Classes.Add("songs");
-        Avalonia.Automation.AutomationProperties.SetName(scroller,"Song results");
-        var empty=Text("No matching songs.");
+        Avalonia.Automation.AutomationProperties.SetName(scroller,UiStrings.SongResults);
+        var empty=Text(UiStrings.NoMatchingSongs);
         empty.VerticalAlignment=VerticalAlignment.Top;
         var count = Text("",14,"#5E6F85");
         int added=0;
-        var feedback=Text("Double-click a song to add it and keep browsing.",13,"#08786E");
+        var feedback=Text(UiStrings.DoubleClickSongHint,13,"#08786E");
         feedback.IsVisible=!archived && !personalOnly && !sharedOnly;
-        var privateOnly = new CheckBox { Content="Private only", IsVisible=!sharedOnly && !personalOnly };
+        var privateOnly = new CheckBox { Content=UiStrings.PrivateOnly, IsVisible=!sharedOnly && !personalOnly };
         IEnumerable<Song> VisibleSongs() => library.Songs.Values.Where(s=>
         {
             var link = cloud?.Find(s.Id);
             return (privateOnly.IsChecked!=true || s.IsPrivate) && (!personalOnly || (link==null && !s.IsPrivate))
                 && (!sharedOnly || link!=null) && (link?.Archived??false)==archived;
         });
-        var shareMatches = Btn("Share matching songs",null);
+        var shareMatches = Btn(UiStrings.ShareMatchingSongs,null);
         Guid[] filtered = [];
         shareMatches.Click += (_,_)=>ShareSongs(filtered);
         void Add(Song song)
@@ -124,7 +124,7 @@ public sealed partial class Stage
             ModifyPlaylist(PlaylistAction.Add,song,()=>
             {
                 if (!filter.IsEffectivelyVisible) return;
-                feedback.Text=$"Added {++added}   •   {song.Chart.Title}";
+                feedback.Text=$"{UiStrings.Added} {++added}   •   {song.Chart.Title}";
                 // A delayed network reply must not erase the next search.
                 if (filter.Text==query) filter.Text="";
                 filter.Focus();
@@ -149,10 +149,10 @@ public sealed partial class Stage
                 var chart = song.Chart;
                 var title = Text(chart.Title,16,bold:true);
                 var link = cloud?.Find(song.Id);
-                string status = song.IsPrivate ? "Private" : link switch
+                string status = song.IsPrivate ? UiStrings.Private : link switch
                 {
-                    null=>localSync==null ? "" : "Local group", { NeedsReview:true }=>"Conflict", { Pending:true }=>"Pending",
-                    { Archived:true }=>"Archived", _=>"Shared"
+                    null=>localSync==null ? "" : UiStrings.LocalGroup, { NeedsReview:true }=>UiStrings.Conflict, { Pending:true }=>UiStrings.Pending,
+                    { Archived:true }=>UiStrings.Archived, _=>UiStrings.Shared
                 };
                 var desc = Text(string.Join("   •   ",new[]{status,chart.Key,chart.Author}.Where(s=>s.Length>0)),13,"#5E6F85");
                 var details = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing=2,
@@ -160,21 +160,22 @@ public sealed partial class Stage
                 if (excerpt!=null) details.Children.Add(Text("“"+excerpt+"”",13,"#08786E"));
                 if (desc.Text?.Length>0) details.Children.Add(desc);
                 details.Children.Add(Text(PlaySummary(song.Id),12,"#536C84"));
-                var actions = Row();
-                if (link != null) actions.Children.Add(Btn("History & options",()=>SongOptions(song),light:true,icon:"clock-counter-clockwise"));
+                var actions = Actions();
+                actions.MaxWidth=Math.Max(220,Math.Min(500,width*.52));
+                if (link != null) actions.Children.Add(Btn(UiStrings.HistoryOptions,()=>SongOptions(song),light:true,icon:"clock-counter-clockwise"));
                 else
                 {
-                    actions.Children.Add(Btn("Private copy",()=>CopyDialog(song),"Make private copy",light:true));
+                    actions.Children.Add(Btn(UiStrings.PrivateCopy,()=>CopyDialog(song),UiStrings.MakePrivateCopy,light:true));
                     if (!song.IsPrivate && cloud?.CanWrite==true && localSync==null)
-                        actions.Children.Add(Btn("Share",()=>ShareSongs([song.Id]),light:true));
+                        actions.Children.Add(Btn(UiStrings.Share,()=>ShareSongs([song.Id]),light:true));
                 }
                 if (!archived && (link==null || cloud?.CanWrite==true))
-                    actions.Children.Add(Btn("Edit",()=>Editor(song),light:true,icon:"pencil-simple"));
+                    actions.Children.Add(Btn(UiStrings.Edit,()=>Editor(song),light:true,icon:"pencil-simple"));
                 var row=new Border { Background=Brushes.Transparent,BorderBrush=Brush.Parse("#E3EAF0"),BorderThickness=new(0,0,0,1),
                     Child=Layout("Auto","*,Auto",(details,0,0),(actions,0,1)) };
                 if (!archived && !(Online && song.IsPrivate))
                 {
-                    actions.Children.Add(Btn("Add",()=>Add(song),icon:"plus"));
+                    actions.Children.Add(Btn(UiStrings.Add,()=>Add(song),icon:"plus"));
                     if (feedback.IsVisible) row.DoubleTapped+=(_,e)=>
                     {
                         if (e.Source is Visual source && source.GetSelfAndVisualAncestors().Contains(actions)) return;
@@ -187,11 +188,11 @@ public sealed partial class Stage
         List();
         filter.TextChanged += (_,_)=>List(true);
         privateOnly.IsCheckedChanged += (_,_)=>List(true);
-        var tools = personalOnly ? Row(shareMatches,Btn("Back",CloudDialog,light:true)) :
-            sharedOnly ? Row(Btn("Back",CloudDialog,light:true)) :
-            Row(Btn("New song",()=>Editor(null),icon:"file-plus"),TaskButton("Paste song",PasteSong,"clipboard-plus"),
-                TaskButton("Open file",ImportFile,"folder-open"),Btn("Central",CentralDialog,"Import from Central",light:true,icon:"cloud-arrow-down"),
-                Btn("Shared library",CloudDialog,light:true,icon:"cloud"));
+        var tools = personalOnly ? Actions(shareMatches,Btn(UiStrings.Back,CloudDialog,light:true)) :
+            sharedOnly ? Actions(Btn(UiStrings.Back,CloudDialog,light:true)) :
+            Actions(Btn(UiStrings.NewSong,()=>Editor(null),icon:"file-plus"),TaskButton(UiStrings.PasteSong,PasteSong,"clipboard-plus"),
+                TaskButton(UiStrings.OpenFile,ImportFile,"folder-open"),Btn("Central",CentralDialog,UiStrings.ImportFromCentral,light:true,icon:"cloud-arrow-down"),
+                Btn(UiStrings.SharedLibrary,CloudDialog,light:true,icon:"cloud"));
         foreach (var b in tools.Children.OfType<Button>()) b.Padding=new(8,6);
         var localInfo = Explanation("");
         localInfo.IsVisible=localSync!=null && !sharedOnly && !personalOnly;
@@ -208,7 +209,7 @@ public sealed partial class Stage
                 filter, Layout("Auto","*,Auto,14,Auto",(feedback,0,0),(count,0,1),(privateOnly,0,3))
             }
         };
-        Dialog(archived?"Archived songs":personalOnly?"Share personal songs":sharedOnly?"Shared songs":"Song library",
+        Dialog(archived?UiStrings.ArchivedSongs:personalOnly?UiStrings.SharePersonalSongs:sharedOnly?UiStrings.SharedSongs:UiStrings.SongLibrary,
             Layout("Auto,*","*",(header,0,0),(scroller,1,0),(empty,1,0)),()=>refreshBrowser=null,maxWidth:840,scroll:false);
         refreshBrowser=Refresh;
         if (localInfo.IsVisible) Refresh();
@@ -217,11 +218,11 @@ public sealed partial class Stage
 
     private void CopyDialog(Song original)
     {
-        var name = new TextBox { Text=library.PrivateTitle(original), Watermark="Private song title" };
-        Dialog("Make private copy",new StackPanel { Spacing=12, Children=
+        var name = new TextBox { Text=library.PrivateTitle(original), Watermark=UiStrings.PrivateSongTitle };
+        Dialog(UiStrings.CreatePrivateCopy,new StackPanel { Spacing=12, Children=
         {
-            Explanation("Give your copy a different title. It stays on this device, independent of the original, and is excluded from sync and shared playlists."),
-            name, Row(Btn("Cancel",LibraryDialog,light:true),Btn("Create private copy",()=>
+            Explanation(UiStrings.PrivateSongCopyHint),
+            name, Row(Btn(UiStrings.Cancel,LibraryDialog,light:true),Btn(UiStrings.CreatePrivateCopy,()=>
             {
                 try { Editor(library.PrivateCopy(original,name.Text ?? "")); }
                 catch (Exception ex) { Fail(ex); }
@@ -237,7 +238,7 @@ public sealed partial class Stage
         if (top == null) return;
         var files = await top.StorageProvider.OpenFilePickerAsync(new()
         {
-            Title = "Import ChordPro or Worship Inc XML", AllowMultiple = true
+            Title = UiStrings.ImportChordProOrWorshipIncXML, AllowMultiple = true
         });
         foreach (var selected in files)
         {
@@ -270,12 +271,12 @@ public sealed partial class Stage
     private void CentralDialog()
     {
         Central? api = null;
-        var url = new TextBox { Text = "https://central.worshipinc.com/", Watermark = "Central website address (https://…)" };
-        var user = new TextBox { Watermark = "Username" };
-        var password = new TextBox { Watermark = "Password", PasswordChar = '●' };
+        var url = new TextBox { Text = "https://central.worshipinc.com/", Watermark = UiStrings.CentralWebsiteAddressHttps };
+        var user = new TextBox { Watermark = UiStrings.Username };
+        var password = new TextBox { Watermark = UiStrings.Password, PasswordChar = '●' };
         var panel = new StackPanel { Spacing = 12 };
         var group = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
-        var query = new TextBox { Watermark = "Song title" };
+        var query = new TextBox { Watermark = UiStrings.SongTitle };
         var results = new StackPanel { Spacing = 6 };
         bool closed = false;
 
@@ -285,12 +286,12 @@ public sealed partial class Stage
             var hits = await api.Search(selected.GroupID, query.Text ?? "");
             if (closed) return;
             results.Children.Clear();
-            if (hits.Length == 0) results.Children.Add(Text("No approved songs found."));
+            if (hits.Length == 0) results.Children.Add(Text(UiStrings.NoApprovedSongsFound));
             foreach (var hit in hits)
             {
                 var row = Text(hit.SongName+"   "+hit.OriginalKey,16);
-                var import = TaskButton(cloud?.Find(hit.SongID)!=null ? "Import personal copy" :
-                    library.Songs.ContainsKey(hit.SongID) ? "Replace local copy" : "Import", async () =>
+                var import = TaskButton(cloud?.Find(hit.SongID)!=null ? UiStrings.ImportPersonalCopy :
+                    library.Songs.ContainsKey(hit.SongID) ? UiStrings.ReplaceLocalCopy : UiStrings.Import, async () =>
                 {
                     var song = await api.Import(hit.SongID);
                     if (closed) return;
@@ -307,22 +308,23 @@ public sealed partial class Stage
             var groups = await api.Login(user.Text ?? "",password.Text ?? "");
             password.Text = "";
             if (closed) return;
-            if (groups.Length == 0) throw new InvalidDataException("This account has no groups.");
+            if (groups.Length == 0) throw new InvalidDataException(UiStrings.ThisAccountHasNoGroups);
             group.ItemsSource = groups;
             group.SelectedIndex = 0;
             panel.Children.Clear();
             panel.Children.Add(group);
-            panel.Children.Add(Layout("Auto","*,Auto",(query,0,0),(TaskButton("Search", Search),0,1)));
+            panel.Children.Add(Layout("Auto","*,Auto",(query,0,0),(TaskButton(UiStrings.Search, Search),0,1)));
             panel.Children.Add(results);
             await Search();
         }
-        panel.Children.AddRange([url,user,password,TaskButton("Sign in",Login)]);
-        Dialog("Import from Central",panel,()=>{ closed = true; api?.Dispose(); });
+        panel.Children.AddRange([url,user,password,TaskButton(UiStrings.SignIn,Login)]);
+        Dialog(UiStrings.ImportFromCentral,panel,()=>{ closed = true; api?.Dispose(); });
     }
 
     private void Settings()
     {
-        var panel = new StackPanel { Spacing = 5 };
+        // Leave room for the overlay scrollbar even when its thumb expands on hover.
+        var panel = new StackPanel { Spacing = 5, Margin = new(0,0,16,0) };
         void Section(string name)
         {
             var label=Text(name,12,"#536C84",true);
@@ -337,19 +339,34 @@ public sealed partial class Stage
             button.Padding=new(12,9);
             var badge=new Border { Width=36,Height=36,CornerRadius=new(9),Background=Brush.Parse("#DDF4EE"),
                 Child=Glyph(icon,21,"#08786E") };
-            var label=new StackPanel { Spacing=2, Children={ Text(title,16,bold:true),Text(summary,13,"#47627A") } };
+            var description=Text(summary,13,"#47627A");
+            description.TextWrapping=TextWrapping.Wrap;
+            var label=new StackPanel { Spacing=2, Children={ Text(title,16,bold:true),description } };
             button.Content=Layout("Auto","36,12,*,24",(badge,0,0),(label,0,2),(Glyph("caret-right",18,"#47627A"),0,3));
             panel.Children.Add(button);
         }
-        Section("DISPLAY");
+        var language = UiStrings.Language;
+        panel.Children.Add(Pair(Text(language,16,bold:true),
+            Choice(language,Ui.Names,Array.IndexOf(Ui.Codes,Ui.Preference),index=>
+            {
+                if (Ui.Codes[index]==Ui.Preference) return;
+                try
+                {
+                    Ui.Save(profile,Ui.Codes[index]);
+                    Draw();
+                    Settings();
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Fail(ex); }
+            })));
+        Section(UiStrings.DisplayHeading);
         if (!SingleView || TabletDisplay!=null)
-            Link("projector-screen","External display","Font size, layout, colours, backgrounds, CCLI and control",ExternalDisplay);
+            Link("projector-screen",UiStrings.ExternalDisplay,UiStrings.ExternalDisplaySummary,ExternalDisplay);
         else
-            panel.Children.Add(Explanation("To control a projector, join or publish a group and tap the projector on the song sheet. Set up the display on the connected computer."));
-        Link("music-notes","Song sheet","Text size, chords, sequence panel and backgrounds",SheetSettings);
+            panel.Children.Add(Explanation(UiStrings.ProjectorSetup));
+        Link("music-notes",UiStrings.SongSheet,UiStrings.SongDisplaySummary,SheetSettings);
         if (WindowsAwake!=null || TabletAwake!=null)
         {
-            const string title="Keep screen awake";
+            var title=UiStrings.KeepScreenAwake;
             var toggle=new ToggleSwitch { IsChecked=library.KeepScreenAwake,OnContent=null,OffContent=null };
             Avalonia.Automation.AutomationProperties.SetName(toggle,title);
             toggle.IsCheckedChanged+=(_,_)=>
@@ -362,7 +379,7 @@ public sealed partial class Stage
                 Persist();
             };
             var label=new StackPanel { Spacing=2,Children={
-                Text(title,16,bold:true),Text("Prevent idle sleep while Worship Inc is active.",13,"#47627A")
+                Text(title,16,bold:true),Text(UiStrings.KeepAwakeHint,13,"#47627A")
             }};
             var badge=new Border { Width=36,Height=36,CornerRadius=new(9),Background=Brush.Parse("#DDF4EE"),
                 Child=Glyph("clock",21,"#08786E") };
@@ -373,34 +390,29 @@ public sealed partial class Stage
                 Child=Layout("Auto","36,12,*,Auto",(badge,0,0),(label,0,2),(toggle,0,3))
             });
         }
-        Section("SHARING");
-        Link("users-three","Play together",Connected ? GroupStatus : "Publish or join a local group",
+        Section(UiStrings.SharingHeading);
+        Link("users-three",UiStrings.PlayTogether,Connected ? GroupStatus : UiStrings.PublishOrJoinALocalGroup,
             ()=>ShowGroup(Settings));
-        Link("broadcast","Publishing",PublishLabel(PublishingMode),PublishingSettings);
-        Link("check","Remembered devices","Automatic approvals and local library choices",RememberedDevices);
+        Link("broadcast",UiStrings.Publishing,PublishLabel(PublishingMode),PublishingSettings);
+        Link("check",UiStrings.RememberedDevices,UiStrings.AutomaticApprovalsAndLocalLibraryChoices,RememberedDevices);
         if (OperatingSystem.IsWindows() && !SingleView)
-            Link("broadcast","Windows Firewall","Check access for local publishing",async ()=>await CheckFirewall());
-        var access = credentialProblem ? "Reconnect required" : keys switch
+            Link("broadcast",UiStrings.Firewall,UiStrings.CheckAccessForLocalPublishing,async ()=>await CheckFirewall());
+        var access = credentialProblem ? UiStrings.ReconnectRequired : keys switch
         {
-            { Editor: not null, Reader: not null } => "Editor and musician",
-            { Editor: not null } => "Editor",
-            { Reader: not null } => "Musician",
-            _ => "Not connected"
+            { Editor: not null, Reader: not null } => UiStrings.EditorAndMusician,
+            { Editor: not null } => UiStrings.Editor,
+            { Reader: not null } => UiStrings.Musician,
+            _ => UiStrings.NotConnected
         };
-        Link("key","Azure SAS settings","Shared library   /   "+access,ConnectDialog);
-        if (cloud!=null) Link("cloud","Manage library",cloud switch
+        Link("key",UiStrings.AzureSASSettings,UiStrings.SharedLibrary+"   /   "+access,ConnectDialog);
+        if (cloud!=null) Link("cloud",UiStrings.ManageLibrary,cloud switch
         {
-            { Conflicts: >0 } => $"Review changes  •  {cloud.Conflicts}",
-            { Running:true } => "Syncing…",
-            { Pending: >0 } => $"{cloud.Pending} pending",
-            _ => "Sync, share and review songs"
+            { Conflicts: >0 } => UiStrings.ReviewChanges+"  •  "+cloud.Conflicts,
+            { Running:true } => UiStrings.Syncing,
+            { Pending: >0 } => UiStrings.Pending+" • "+cloud.Pending,
+            _ => UiStrings.SyncShareAndReviewSongs
         },CloudDialog);
-        if (list.Current is {} entry && (peer==null || songsOnly) && CanEdit)
-        {
-            Section("CURRENT SONG");
-            Link("pencil-simple","Edit song",entry.Song.Chart.Title,()=>Editor(entry.Song));
-        }
-        Dialog("Settings",panel,maxWidth:590);
+        Dialog(UiStrings.Settings,panel,maxWidth:606);
     }
 
     private void SheetSettings()
@@ -414,13 +426,13 @@ public sealed partial class Stage
             size.Text=$"{font:0} pt";
             Persist(); Draw();
         }
-        panel.Children.Add(Layout("Auto","*,Auto",(Text("Maximum song text size",16,bold:true),0,0),
-            (Row(Icon("minus","Smaller text",()=>Zoom(-1)),size,Icon("plus","Larger text",()=>Zoom(1))),0,1)));
-        var show=new CheckBox { Content="Show chords on my song sheet",IsChecked=chords };
+        panel.Children.Add(Layout("Auto","*,Auto",(Text(UiStrings.MaximumSongTextSize,16,bold:true),0,0),
+            (Row(Icon("minus",UiStrings.SmallerText,()=>Zoom(-1)),size,Icon("plus",UiStrings.LargerText,()=>Zoom(1))),0,1)));
+        var show=new CheckBox { Content=UiStrings.ShowChordsOnMySongSheet,IsChecked=chords };
         show.IsCheckedChanged+=(_,_)=>{ chords=show.IsChecked==true; Persist(); Draw(); };
         panel.Children.Add(show);
-        var sequence=new CheckBox { Content="Show sequence panel for all songs",IsChecked=library.ShowSequence };
-        Avalonia.Automation.AutomationProperties.SetName(sequence,"Show sequence panel");
+        var sequence=new CheckBox { Content=UiStrings.ShowSequencePanelForAllSongs,IsChecked=library.ShowSequence };
+        Avalonia.Automation.AutomationProperties.SetName(sequence,UiStrings.ShowSequencePanel);
         sequence.IsCheckedChanged+=(_,_)=>
         {
             library.ShowSequence=sequence.IsChecked==true;
@@ -430,13 +442,13 @@ public sealed partial class Stage
         panel.Children.Add(sequence);
         void BackgroundRow(Guid? id, string name)
         {
-            var choose = TaskButton("Choose image",async ()=>
+            var choose = TaskButton(UiStrings.ChooseImage,async ()=>
             {
                 if (TopLevel.GetTopLevel(this) is not {} top) return;
                 await backgrounds.Choose(top.StorageProvider,id);
                 Draw(); SheetSettings();
             },"image-square");
-            var reset = Btn(id == null ? "Restore sea" : "Use general",()=>
+            var reset = Btn(id == null ? UiStrings.RestoreSea : UiStrings.UseGeneral,()=>
             {
                 try { backgrounds.Reset(id); Draw(); SheetSettings(); }
                 catch (Exception ex) { Fail(ex); }
@@ -444,11 +456,11 @@ public sealed partial class Stage
             panel.Children.Add(Text(name,16,bold:true));
             panel.Children.Add(Row(choose,reset));
         }
-        BackgroundRow(null,"General background");
+        BackgroundRow(null,UiStrings.GeneralBackground);
         if (list.Current is {} entry)
         {
-            BackgroundRow(entry.Song.Id,"Song background   /   "+entry.Song.Chart.Title);
+            BackgroundRow(entry.Song.Id,UiStrings.SongBackground+"   /   "+entry.Song.Chart.Title);
         }
-        Dialog("Song sheet",panel,back:Settings,maxWidth:570);
+        Dialog(UiStrings.SongSheet,panel,back:Settings,maxWidth:570);
     }
 }

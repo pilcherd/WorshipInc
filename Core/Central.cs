@@ -27,7 +27,7 @@ public record LegacySong(Guid SongID, string SongName, string? SongArtist, strin
         Tag("key", OriginalKey);
         Tag("copyright", Copyright);
         if (CCLI.ValueKind is JsonValueKind.String or JsonValueKind.Number) Tag("ccli", CCLI.ToString());
-        if (Sections is null) throw new InvalidDataException("No music data returned by Central.");
+        if (Sections is null) throw new InvalidDataException(Messages.SongUnavailable);
         if (!Sections.Any(s => s.Lines is { Length: > 0 }))
             Tag("comment","Empty song");
         Dictionary<string,int> counts = [];
@@ -92,7 +92,7 @@ public sealed class Central : IDisposable
     {
         if (!Uri.TryCreate(address.Trim().TrimEnd('/') + "/", UriKind.Absolute, out var uri)
             || !(uri.Scheme == "https" || (uri.Scheme == "http" && uri.IsLoopback)) || uri.UserInfo != "")
-            throw new ArgumentException("Enter an HTTPS Central address or localhost development address.");
+            throw new ArgumentException(Messages.CentralAddress);
         http = new(handler ?? new HttpClientHandler { AllowAutoRedirect = false })
         {
             BaseAddress = uri, Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = 8_000_000
@@ -107,7 +107,7 @@ public sealed class Central : IDisposable
         });
         using var response = await http.PostAsync("Account/Login", form);
         if ((int)response.StatusCode is not (302 or 303))
-            throw new InvalidDataException("Sign-in failed. Check the site and credentials.");
+            throw new InvalidDataException(Messages.SignInFailed);
         return JsonSerializer.Deserialize(await http.GetStringAsync("api/Search/GetMyGroups"), WireJson.Default.GroupArray) ?? [];
     }
     public async Task<Hit[]> Search(Guid group, string query) =>
@@ -116,6 +116,6 @@ public sealed class Central : IDisposable
 
     public async Task<Song> Import(Guid id) =>
         JsonSerializer.Deserialize(await http.GetStringAsync($"api/Song/SongByID?songID={id}"), WireJson.Default.LegacySong)?.Convert()
-            ?? throw new InvalidDataException("Song unavailable.");
+            ?? throw new InvalidDataException(Messages.SongUnavailable);
     public void Dispose() => http.Dispose();
 }

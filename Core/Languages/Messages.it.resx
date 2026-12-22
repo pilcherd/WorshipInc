@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AzureDenied" xml:space="preserve"><value>Accesso Azure negato. Verifica permessi e scadenza della SAS.</value></data>
+  <data name="AzureUnavailable" xml:space="preserve"><value>Contenitore o brano non disponibile. Verifica l’indirizzo e sincronizza di nuovo.</value></data>
+  <data name="AzureChanged" xml:space="preserve"><value>Brano condiviso modificato. Sincronizza di nuovo per verificarlo.</value></data>
+  <data name="SyncPaused" xml:space="preserve"><value>Sincronizzazione sospesa.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Sincronizzazione non riuscita. Verifica connessione e SAS. Modifiche locali salvate.</value></data>
+  <data name="SongLength" xml:space="preserve"><value>Inserisci un brano di massimo 250.000 caratteri.</value></data>
+  <data name="MissingSongContent" xml:space="preserve"><value>Aggiungi un titolo e almeno una riga di testo o accordi.</value></data>
+  <data name="SongTitleTaken" xml:space="preserve"><value>Scegli un titolo non ancora usato.</value></data>
+  <data name="InvalidSequence" xml:space="preserve"><value>Scegli sezioni valide per la sequenza.</value></data>
+  <data name="PlaylistMissingSongs" xml:space="preserve"><value>Mancano brani. Sincronizza la libreria prima di aprire la playlist.</value></data>
+  <data name="PlaylistDeleted" xml:space="preserve"><value>Questa playlist è stata eliminata.</value></data>
+  <data name="PrivatePlaylistGroup" xml:space="preserve"><value>Esci dal gruppo per aprire una playlist privata.</value></data>
+  <data name="PlaylistNameLimit" xml:space="preserve"><value>Inserisci un nome di massimo 100 caratteri.</value></data>
+  <data name="PlaylistLength" xml:space="preserve"><value>Scegli da 1 a 1.000 brani da salvare.</value></data>
+  <data name="PlaylistNameTaken" xml:space="preserve"><value>Nome già in uso. Apri la playlist per aggiornarla o scegli un altro nome.</value></data>
+  <data name="ManageSharedPlaylist" xml:space="preserve"><value>Gestisci la playlist nella libreria condivisa.</value></data>
+  <data name="InvalidDeviceName" xml:space="preserve"><value>Usa lettere, numeri, spazi, trattini, trattini bassi o apostrofi.</value></data>
+  <data name="ShorterDeviceName" xml:space="preserve"><value>Scegli un nome più corto per il dispositivo.</value></data>
+  <data name="InvalidSas" xml:space="preserve"><value>Incolla l’URL SAS HTTPS completo del contenitore Azure Blob Storage.</value></data>
+  <data name="DistinctUrls" xml:space="preserve"><value>Usa URL diversi per lo stesso contenitore.</value></data>
+  <data name="FinishSync" xml:space="preserve"><value>Completa la sincronizzazione o risolvi le modifiche in sospeso prima di disconnetterti.</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Libreria di sola lettura. Salva una copia personale per modificarla.</value></data>
+  <data name="CentralAddress" xml:space="preserve"><value>Inserisci un indirizzo HTTPS di Central o localhost per lo sviluppo.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Accesso non riuscito. Controlla il sito e le credenziali.</value></data>
+  <data name="SongUnavailable" xml:space="preserve"><value>Brano non disponibile.</value></data>
+  <data name="PublisherTimeout" xml:space="preserve"><value>L’host non ha risposto. Riprova.</value></data>
+  <data name="ApprovalWarning" xml:space="preserve"><value>Impossibile caricare le autorizzazioni. Autorizza di nuovo i dispositivi.</value></data>
+  <data name="PlaylistWarning" xml:space="preserve"><value>Impossibile leggere playlists.json. Playlist salvate disattivate per proteggere il file.</value></data>
+  <data name="HistoryWarning" xml:space="preserve"><value>Impossibile leggere play-history.json. Registrazione sospesa per proteggere la cronologia.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Impossibile ripristinare la playlist. La libreria è ancora disponibile.</value></data>
+  <data name="SkippedChartFormat" xml:space="preserve"><value>Brano illeggibile ignorato – {0}</value></data>
+  <data name="ImportSummaryFormat" xml:space="preserve"><value>Importati {0} brani. Record ignorati – {1}. Vedi import-skipped.txt.</value></data>
+  <data name="PlaylistChanged" xml:space="preserve"><value>Lista cambiata. Riapri o cambia nome.</value></data>
+  <data name="SyncBeforeSaving" xml:space="preserve"><value>Sincronizza i canti prima di salvare.</value></data>
+  <data name="EditorPermissions" xml:space="preserve"><value>URL SAS redattore • Lettura, elenco, scrittura</value></data>
+  <data name="ReaderPermissions" xml:space="preserve"><value>URL SAS musicista • Solo lettura ed elenco</value></data>
+  <data name="DisconnectFirst" xml:space="preserve"><value>Disconnetti prima di cambiare contenitore.</value></data>
+  <data name="PrivateSong" xml:space="preserve"><value>Solo qui. Non sincronizzare o pubblicare.</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Scegli un altro titolo. Copia privata locale indipendente.</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Scaletta non disponibile.</value></data>
+  <data name="SyncThenRetry" xml:space="preserve"><value>Sincronizza e riapri la schermata per usare l’ultima versione.</value></data>
+  <data name="ShareablePlaylist" xml:space="preserve"><value>Scegli una playlist locale condivisibile.</value></data>
+  <data name="ConnectPlaylistLibrary" xml:space="preserve"><value>Collega prima la libreria di questa playlist.</value></data>
+  <data name="RemoveUnsharedSongs" xml:space="preserve"><value>Rimuovi i brani privati, mancanti o archiviati prima di condividere.</value></data>
+  <data name="ReaderUnavailable" xml:space="preserve"><value>Per leggere il vecchio database servono l’app Windows e i file di importazione.</value></data>
+  <data name="NoReadableSongs" xml:space="preserve"><value>Nessun brano leggibile trovato.</value></data>
+  <data name="PlaylistTooLarge" xml:space="preserve"><value>La playlist condivisa supera 8 MB.</value></data>
+  <data name="JoinFirst" xml:space="preserve"><value>Collegati prima a un host.</value></data>
+  <data name="NoLocalSync" xml:space="preserve"><value>Sincronizzazione locale disattivata per questa sessione.</value></data>
+  <data name="KeychainErrorFormat" xml:space="preserve"><value>Accesso al portachiavi non riuscito ({0}).</value></data>
+</root>

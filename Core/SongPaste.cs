@@ -19,7 +19,7 @@ public static class SongPaste
     public static Song Parse(string text)
     {
         if (string.IsNullOrWhiteSpace(text) || text.Length>250_000)
-            throw new InvalidDataException("Paste a song of up to 250,000 characters.");
+            throw new InvalidDataException(Messages.SongLength);
         var draft=Song.FromFile(Guid.NewGuid(),text.TrimStart('\uFEFF','\r','\n'));
         if (!Title.IsMatch(draft.Source))
             draft=new(draft.Id,ConvertSheet(draft.Source)) { IsPrivate=draft.IsPrivate };

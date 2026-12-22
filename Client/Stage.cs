@@ -29,7 +29,7 @@ public sealed partial class Stage : UserControl, IDisposable
     private double width = 1250;
     private int sidebar => full ? 0 : width >= 1250 ? 300 : width >= 990 ? 264 : 224;
     private double pageWidth => width - sidebar - 22;
-    private bool compact => pageWidth < 760;
+    private bool compact => pageWidth < (Ui.Language == "en" ? 760 : 950);
     internal bool SingleView { get; init; }
     private Window? Main => SingleView ? null : TopLevel.GetTopLevel(this) as Window;
     internal ScreenAwake? WindowsAwake { get; private set; }
@@ -162,6 +162,17 @@ public sealed partial class Stage : UserControl, IDisposable
         panel.Children.AddRange(controls);
         return panel;
     }
+    private static WrapPanel Actions(params Control[] controls)
+    {
+        var panel = new WrapPanel();
+        foreach (var control in controls)
+        {
+            control.Margin = new(0,2,6,2);
+            panel.Children.Add(control);
+        }
+        return panel;
+    }
+
     private static Grid Layout(string rows, string cols, params (Control view, int row, int col)[] cells)
     {
         Grid grid = new() { RowDefinitions = new(rows), ColumnDefinitions = new(cols) };
@@ -271,8 +282,8 @@ public sealed partial class Stage : UserControl, IDisposable
         var prev = Text("", 15, "#DDEAF8", true);
         prev.TextAlignment = TextAlignment.Right;
         var next = Text("", 15, "#DDEAF8", true);
-        var back=Icon("caret-left","Previous song",()=>Step(-1),night:true);
-        var forward=Icon("caret-right","Next song",()=>Step(1),night:true);
+        var back=Icon("caret-left",UiStrings.PreviousSong,()=>Step(-1),night:true);
+        var forward=Icon("caret-right",UiStrings.NextSong,()=>Step(1),night:true);
         updateNavigation=()=>
         {
             prev.Text=list.Items.ElementAtOrDefault(list.Index-1)?.Song.Chart.Title ?? "";
@@ -293,7 +304,7 @@ public sealed partial class Stage : UserControl, IDisposable
     private void UpdatePlaylistLabel(TextBlock label)
     {
         var active=library.Playlists.Active(named);
-        label.Text=active==null ? "PLAYLIST" : (active.LocalOnly ? "Private  •  " : "")+active.List.Name;
+        label.Text=active==null ? UiStrings.PlaylistHeading : (active.LocalOnly ? UiStrings.Private+"  •  " : "")+active.List.Name;
         label.FontSize=active==null ? 12 : 14;
         label.Foreground=Brush.Parse(active==null ? "#B3C7DB" : "#81E9D7");
         label.LetterSpacing=active==null ? 1.5 : 0;
@@ -303,21 +314,21 @@ public sealed partial class Stage : UserControl, IDisposable
     private Control Sidebar()
     {
         var brand=Text(sidebar<240 ? "Worship\nInc" : "Worship Inc",sidebar<240 ? 15 : sidebar<290 ? 17 : 21,"#FFFFFF",true);
-        var settings = Icon("gear-six","Settings",Settings,night:true);
-        var playlists=Icon("playlists","Playlists",PlaylistDialog,night:true);
-        var paste=Icon("clipboard-plus","Paste song",async ()=>await PasteSong(),night:true);
-        HoverHint.SetTip(paste,"Add a new song from the clipboard");
+        var settings = Icon("gear-six",UiStrings.Settings,Settings,night:true);
+        var playlists=Icon("playlists",UiStrings.Playlists,PlaylistDialog,night:true);
+        var paste=Icon("clipboard-plus",UiStrings.PasteSong,async ()=>await PasteSong(),night:true);
+        HoverHint.SetTip(paste,UiStrings.AddANewSongFromTheClipboard);
         var shortcuts=Row(playlists,paste,settings);
         shortcuts.Spacing=5;
         if (sidebar<290)
             foreach (var button in shortcuts.Children.OfType<Button>()) button.Width=button.MinWidth=38;
         var logo = Layout("*","*,Auto",(brand,0,0),(shortcuts,0,1));
-        var up=Icon("arrow-up","Move up",()=>ModifyPlaylist(PlaylistAction.Up),night:true);
-        var down=Icon("arrow-down","Move down",()=>ModifyPlaylist(PlaylistAction.Down),night:true);
-        var tools = Row(Icon("minus","Remove song",()=>ModifyPlaylist(PlaylistAction.Remove), list.Held==null && list.Current != null,night:true),
-            Icon("plus","Add song",LibraryDialog,night:true),
+        var up=Icon("arrow-up",UiStrings.MoveUp,()=>ModifyPlaylist(PlaylistAction.Up),night:true);
+        var down=Icon("arrow-down",UiStrings.MoveDown,()=>ModifyPlaylist(PlaylistAction.Down),night:true);
+        var tools = Row(Icon("minus",UiStrings.RemoveSong,()=>ModifyPlaylist(PlaylistAction.Remove), list.Held==null && list.Current != null,night:true),
+            Icon("plus",UiStrings.AddSong,LibraryDialog,night:true),
             up,down,
-            Icon("trash","Clear playlist",ConfirmClear,list.Items.Length>0,night:true));
+            Icon("trash",UiStrings.ClearPlaylist,ConfirmClear,list.Items.Length>0,night:true));
         tools.Spacing = 5;
         foreach (var b in tools.Children.OfType<Button>()) b.Width = b.MinWidth = (sidebar - 44)/5;
         var songs = new StackPanel { Spacing = 4 };
@@ -336,7 +347,7 @@ public sealed partial class Stage : UserControl, IDisposable
             keyText.HorizontalAlignment = HorizontalAlignment.Center;
             var badge = new Border { Child=keyText, MinWidth=40, Padding=new(4,2), CornerRadius=new(6),
                 Background=Brush.Parse("#344E68"), VerticalAlignment=VerticalAlignment.Center };
-            AutomationProperties.SetName(badge,"Playlist key " + key);
+            AutomationProperties.SetName(badge,UiStrings.PlaylistKey+" " + key);
             var note = Glyph(entry.Song.IsPrivate ? "key" : "music-note",19,"#A8BDCF");
             note.HorizontalAlignment = HorizontalAlignment.Left;
             var title=Text(entry.Song.Chart.Title,15,"#F5FAFF");
@@ -368,10 +379,12 @@ public sealed partial class Stage : UserControl, IDisposable
         updateTracks();
         var label=playlistLabel=Text("",12,bold:true);
         UpdatePlaylistLabel(label);
-        var count = Text(list.Items.Length == 1 ? "1 song" : $"{list.Items.Length} songs",13,"#B3C7DB");
-        var keyLabel = Text("KEY",12,"#B3C7DB",true);
+        var count = Text(Ui.Songs(list.Items.Length),13,"#B3C7DB");
+        var keyLabel = Text(UiStrings.Key.ToUpperInvariant(),12,"#B3C7DB",true);
         keyLabel.HorizontalAlignment = HorizontalAlignment.Center;
-        var playlistHeading = Layout("*","*,8,Auto,52",(label,0,0),(count,0,2),(keyLabel,0,3));
+        var playlistHeading = Layout("*","*,8,Auto,Auto",(label,0,0),(count,0,2),(keyLabel,0,3));
+        keyLabel.MinWidth=52;
+        keyLabel.Margin=new(5,0,0,0);
         playlistHeading.Margin = new(4,0);
         var group = Scroll(Connected ? GroupBar() : GroupPanel());
         var box = Layout("58,50,42,*,Auto","*",(logo,0,0),(tools,1,0),(playlistHeading,2,0),

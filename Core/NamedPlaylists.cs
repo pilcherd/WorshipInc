@@ -25,9 +25,9 @@ public record NamedPlaylist(Guid Id,string Name,SavedItem[] Items,int Index,int 
 
     public Playlist Open(Library library)
     {
-        if (Deleted) throw new InvalidOperationException("This playlist was deleted.");
+        if (Deleted) throw new InvalidOperationException(Messages.PlaylistDeleted);
         if (Items.Any(i=>!library.Songs.ContainsKey(i.Song)))
-            throw new InvalidOperationException("Some songs are missing. Sync the library before opening this playlist.");
+            throw new InvalidOperationException(Messages.PlaylistMissingSongs);
         return new Playlist(Items.Select(i=>new Entry(library.Songs[i.Song],i.Shift)).ToArray(),Index,Part,SequenceStep).Clamp();
     }
 
@@ -76,7 +76,7 @@ public sealed class PlaylistStore
         catch (Exception ex) when (ex is JsonException or InvalidDataException or IOException or UnauthorizedAccessException)
         {
             records.Clear();
-            Warning="Could not read playlists.json. Saved playlists are disabled to protect the original file.";
+            Warning=Messages.PlaylistWarning;
         }
     }
 
@@ -98,14 +98,14 @@ public sealed class PlaylistStore
         var entry=Check(reference);
         var list=entry.List.Open(library);
         if (forGroup && (entry.LocalOnly || list.Items.Any(i=>i.Song.IsPrivate)))
-            throw new InvalidOperationException("Leave the group to open a private playlist.");
+            throw new InvalidOperationException(Messages.PrivatePlaylistGroup);
         return list;
     }
 
     internal StoredPlaylist Check(PlaylistRef reference)
     {
         if (Active(reference) is not {} current || current.List.Change!=reference.Change)
-            throw new InvalidOperationException("This playlist changed. Reopen it or save under a new name.");
+            throw new InvalidOperationException(Messages.PlaylistChanged);
         return current;
     }
 
@@ -113,13 +113,13 @@ public sealed class PlaylistStore
     {
         name=name.Trim();
         if (name.Length is 0 or >100 || name.Any(char.IsControl))
-            throw new InvalidOperationException("Enter a playlist name of up to 100 characters.");
+            throw new InvalidOperationException(Messages.PlaylistNameLimit);
         if (list.Items.Length is 0 or >1000)
-            throw new InvalidOperationException("Choose between 1 and 1,000 songs to save.");
+            throw new InvalidOperationException(Messages.PlaylistLength);
         var previous=update==null ? null : Check(update);
-        if (previous?.Container!=null) throw new InvalidOperationException("Use the shared library to update this playlist.");
+        if (previous?.Container!=null) throw new InvalidOperationException(Messages.ManageSharedPlaylist);
         if (Recent.Any(r=>r.List.Id!=update?.Id && r.List.Name.Equals(name,StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException("That name is in use. Open that playlist to update it or choose another name.");
+            throw new InvalidOperationException(Messages.PlaylistNameTaken);
         var doc=Snapshot(name,list,previous?.List);
         // Keep privacy when updating without an explicit choice. Private songs always win.
         bool local=(isPrivate ?? previous?.LocalOnly ?? false) ||
@@ -132,7 +132,7 @@ public sealed class PlaylistStore
     {
         list=list.ForStorage();
         if (list.Items.Any(e=>!library.Songs.ContainsKey(e.Song.Id)))
-            throw new InvalidOperationException("Sync the songs to your library before saving this playlist.");
+            throw new InvalidOperationException(Messages.SyncBeforeSaving);
         var doc=new NamedPlaylist(previous?.Id ?? Guid.NewGuid(),name,
             list.Items.Select(e=>new SavedItem(e.Song.Id,e.Shift)).ToArray(),list.Index,list.Part,
             DateTimeOffset.UtcNow,(previous?.Revision ?? 0)+1,Guid.NewGuid(),SequenceStep:list.SequenceStep);
@@ -146,7 +146,7 @@ public sealed class PlaylistStore
     public void Delete(PlaylistRef reference)
     {
         var current=Check(reference);
-        if (current.Container!=null) throw new InvalidOperationException("Use the shared library to delete this playlist.");
+        if (current.Container!=null) throw new InvalidOperationException(Messages.ManageSharedPlaylist);
         Put(current with { List=Removed(current.List) });
     }
 

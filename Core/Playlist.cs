@@ -139,7 +139,7 @@ public sealed class Library
             if (migration.Skipped.Length > 0)
             {
                 Write(Path.Combine(path,"import-skipped.txt"),string.Join(Environment.NewLine,migration.Skipped));
-                Warning = $"Imported {Songs.Count} songs. Check import-skipped.txt for {migration.Skipped.Length} skipped records.";
+                Warning = string.Format(Messages.ImportSummaryFormat,Songs.Count,migration.Skipped.Length);
             }
             Save(migration.List,true);
             return;
@@ -155,7 +155,7 @@ public sealed class Library
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException)
             {
-                Warning = $"Skipped unreadable chart {Path.GetFileName(file)}";
+                Warning = string.Format(Messages.SkippedChartFormat,Path.GetFileName(file));
             }
         }
         if (!File.Exists(state))
@@ -179,7 +179,7 @@ public sealed class Library
         }
         catch (Exception ex) when (ex is JsonException or IOException or InvalidDataException)
         {
-            Warning = "Could not restore the playlist. Your library is still available.";
+            Warning = Messages.RestoreFailed;
         }
     }
     public void Store(Song song)
@@ -205,7 +205,7 @@ public sealed class Library
         if (name.Length==0 || name.IndexOfAny(['\r','\n','{','}'])>=0 ||
             name.Equals(original.Chart.Title,StringComparison.OrdinalIgnoreCase) ||
             Songs.Values.Any(s=>s.Chart.Title.Equals(name,StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidDataException("Choose a different, unused song title.");
+            throw new InvalidDataException(Messages.SongTitleTaken);
         string newline = original.Source.Contains("\r\n") ? "\r\n" : "\n";
         var lines = original.Source.ReplaceLineEndings("\n").Split('\n');
         for (int i=0; i<lines.Length; i++)

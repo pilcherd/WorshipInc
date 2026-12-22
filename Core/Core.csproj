@@ -5,6 +5,14 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Tests" />
+    <InternalsVisibleTo Include="Client" />
+    <EmbeddedResource Update="Languages/Messages.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Worship</StronglyTypedNamespace>
+      <StronglyTypedManifestPrefix>$(RootNamespace).Languages</StronglyTypedManifestPrefix>
+      <StronglyTypedClassName>Messages</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Messages.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
     <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
   </ItemGroup>

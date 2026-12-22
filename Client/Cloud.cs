@@ -27,7 +27,7 @@ public sealed partial class Stage
         catch (Exception)
         {
             credentialProblem = true;
-            cloudStatus = "Could not open the saved credential or library index. Reconnect to the same container.";
+            cloudStatus = UiStrings.CloudOpenFailed;
         }
     }
     private void Attach(LibraryKeys saved,CloudLibrary librarySync)
@@ -48,13 +48,13 @@ public sealed partial class Stage
     private async Task SyncNow()
     {
         if (cloud is not {} sync || sync.Running || disposed) return;
-        cloudStatus = "Syncing…";
+        cloudStatus = UiStrings.Syncing;
         try
         {
             int changed = await sync.Sync(closing.Token);
-            cloudStatus = $"Last sync {DateTime.Now:HH:mm}    •    {changed} updated    •    {sync.Pending} pending";
-            if (sync.Skipped>0) cloudStatus += $"\nSkipped {sync.Skipped} unavailable or changing file(s). Sync again or check the library.";
-            if (sync.RecoveredPlaylists>0) cloudStatus += $"\nKept {sync.RecoveredPlaylists} conflicting playlist(s) as local copies.";
+            cloudStatus = $"{UiStrings.LastSync} {DateTime.Now:HH:mm} • {UiStrings.Updated} {changed} • {UiStrings.Pending} {sync.Pending}";
+            if (sync.Skipped>0) cloudStatus += "\n"+string.Format(UiStrings.SkippedFilesFormat,sync.Skipped);
+            if (sync.RecoveredPlaylists>0) cloudStatus += "\n"+string.Format(UiStrings.RecoveredPlaylistsFormat,sync.RecoveredPlaylists);
             if (changed>0) { refreshBrowser?.Invoke(); refreshing=true; }
             nextSync = sync.Pending>sync.Conflicts ? DateTime.UtcNow.AddSeconds(30) : DateTime.UtcNow.AddMinutes(5);
         }
@@ -92,13 +92,13 @@ public sealed partial class Stage
     };
     private void ConnectDialog()
     {
-        if (localSync!=null) { Message("Leave local library sync before changing Azure credentials."); return; }
-        if (cloud?.Running == true) { Message("Wait for sync to finish before changing credentials."); return; }
-        var editor = TokenEntry("Editor SAS URL   •   Read, List, Write");
-        var reader = TokenEntry("Musician SAS URL   •   Read and List only");
-        var name = new TextBox { Watermark="Your name in song history (optional)",Text=cloud?.EditorName ?? "",MaxLength=60 };
+        if (localSync!=null) { Message(UiStrings.LeaveSyncBeforeChangingCredentials); return; }
+        if (cloud?.Running == true) { Message(UiStrings.WaitBeforeChangingCredentials); return; }
+        var editor = TokenEntry(UiStrings.EditorSASURLReadListWrite);
+        var reader = TokenEntry(UiStrings.MusicianSASURLReadAndListOnly);
+        var name = new TextBox { Watermark=UiStrings.YourNameInVersionHistory,Text=cloud?.EditorName ?? "",MaxLength=60 };
         var result = Explanation(credentialProblem ? cloudStatus : "");
-        var policy = new CheckBox { Content="I verified the stored policy permissions in Azure.", IsVisible=false };
+        var policy = new CheckBox { Content=UiStrings.AzurePolicyVerified, IsVisible=false };
         bool closed = false;
         async Task Check(bool connect)
         {
@@ -107,24 +107,24 @@ public sealed partial class Stage
             {
                 values = new LibraryKeys(editor.Text ?? "",reader.Text ?? "");
                 if (cloud!=null && values.Primary.Container!=cloud.Container)
-                    throw new InvalidOperationException("Disconnect before changing containers.");
+                    throw new InvalidOperationException(UiStrings.DisconnectBeforeChangingContainers);
                 policy.IsVisible = values.Primary.Policy || values.Reader?.Policy==true;
                 if (connect && policy.IsVisible && policy.IsChecked!=true)
-                    throw new InvalidOperationException("Check that the editor policy excludes delete and the musician policy is read-only.");
+                    throw new InvalidOperationException(UiStrings.AzurePolicyHint);
             }
             catch (Exception ex) when (ex is InvalidDataException or InvalidOperationException)
             {
                 result.Text = ex.Message;
                 return;
             }
-            result.Text = "Checking access without writing any songs…";
+            result.Text = UiStrings.CheckingAccessWithoutWritingAnySongs;
             try
             {
                 var files = await storageFor(values.Primary).List(null,closing.Token);
                 if (values.Editor!=null && values.Reader!=null)
                     await storageFor(values.Reader).List(null,closing.Token);
                 if (closed) return;
-                result.Text = $"List access confirmed for {files.Count} songs. No test files were written.";
+                result.Text = UiStrings.AccessConfirmedNoFilesWritten+" "+Ui.Songs(files.Count);
                 if (!connect) return;
             }
             catch (Exception ex) { result.Text = AzureSongs.Explain(ex); return; }
@@ -136,14 +136,14 @@ public sealed partial class Stage
         var form = new StackPanel { Spacing=10, Children =
         {
             Explanation(cloud==null
-                ? "Paste a full Azure container SAS URL in either field. Use two distinct URLs to offer both roles. Existing personal songs stay private until you share them."
-                : $"Connected to {cloud.Container}\nSaved URLs are hidden. Enter every URL you want to keep. Connecting replaces both roles."),
-            Text("Edit shared songs",15,bold:true), editor, name,
-            Text("Download only",15,bold:true),reader,
-            Explanation("Anyone with the URL has its permissions. Use an HTTPS-only container SAS without delete access. Connecting saves the supplied credentials on this device and downloads shared songs."),
-            policy,result,Row(TaskButton("Test access",()=>Check(false)),TaskButton("Connect and sync",()=>Check(true)))
+                ? UiStrings.PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem
+                : string.Format(UiStrings.ConnectedLibraryFormat,cloud.Container)),
+            Text(UiStrings.EditSharedSongs,15,bold:true), editor, name,
+            Text(UiStrings.DownloadOnly,15,bold:true),reader,
+            Explanation(UiStrings.AzurePermissionsNotice),
+            policy,result,Row(TaskButton(UiStrings.TestAccess,()=>Check(false)),TaskButton(UiStrings.ConnectAndSync,()=>Check(true)))
         }};
-        Dialog("Azure SAS settings",form,
+        Dialog(UiStrings.AzureSASSettings,form,
             ()=>{ closed=true; editor.Text=reader.Text=""; });
     }
 
@@ -152,9 +152,9 @@ public sealed partial class Stage
         try
         {
             if (cloud?.Running==true || publisher?.SharesLibrary==true)
-                throw new InvalidOperationException("Finish syncing and stop sharing access before changing credentials.");
+                throw new InvalidOperationException(UiStrings.StopSharingBeforeChangingCredentials);
             if (cloud is { Pending: >0 } && values.Editor==null)
-                throw new InvalidOperationException("Sync pending edits before switching to read-only.");
+                throw new InvalidOperationException(UiStrings.SyncBeforeReadOnly);
             var sync = new CloudLibrary(profile,library,values.Primary,storageFor(values.Primary));
             sync.SetName(name);
             vault.Save(values);
@@ -163,7 +163,7 @@ public sealed partial class Stage
         }
         catch (Exception ex)
         {
-            Fail(ex is InvalidOperationException ? ex : new InvalidOperationException("Unable to save the library. Check local storage and credential access."));
+            Fail(ex is InvalidOperationException ? ex : new InvalidOperationException(UiStrings.CloudSaveFailed));
             return false;
         }
     }
@@ -173,51 +173,51 @@ public sealed partial class Stage
         if (cloud is not {} sync) { ConnectDialog(); return; }
         var panel = new StackPanel { Spacing=12 };
         panel.Children.Add(Text(sync.Container,15,bold:true));
-        panel.Children.Add(Explanation((sync.CanWrite ? "Editor" : "Musician • Read only") +
-            $"    /    {sync.Links.Count()} shared    /    {sync.Conflicts} to review\n"+cloudStatus));
-        var manually = TaskButton("Sync now",async ()=>
+        panel.Children.Add(Explanation((sync.CanWrite ? UiStrings.Editor : UiStrings.MusicianReadOnly) +
+            $"    /    {UiStrings.Shared} {sync.Links.Count()}    /    {UiStrings.ReviewChanges} {sync.Conflicts}\n"+cloudStatus));
+        var manually = TaskButton(UiStrings.SyncNow,async ()=>
         {
             var current = error;
             await SyncNow();
             if (!disposed && error == current) CloudDialog();
         },"arrows-clockwise");
         manually.IsEnabled = !sync.Running;
-        var actions = Row(manually,Btn("Browse songs",()=>LibraryDialog(true),light:true));
-        if (sync.CanWrite && localSync==null) actions.Children.Add(Btn("Share songs",()=>LibraryDialog(false,true),light:true));
+        var actions = Actions(manually,Btn(UiStrings.BrowseSongs,()=>LibraryDialog(true),light:true));
+        if (sync.CanWrite && localSync==null) actions.Children.Add(Btn(UiStrings.ShareSongs,()=>LibraryDialog(false,true),light:true));
         panel.Children.Add(actions);
         if (sync.Running)
-            panel.Children.Add(Btn("Refresh status",CloudDialog,light:true));
+            panel.Children.Add(Btn(UiStrings.RefreshStatus,CloudDialog,light:true));
         else
         {
             foreach (var item in sync.Links.Where(s=>s.NeedsReview))
             {
                 if (!library.Songs.TryGetValue(item.LocalId,out var song)) continue;
                 panel.Children.Add(Layout("Auto","*,Auto",(Text(song.Chart.Title,16,bold:true),0,0),
-                    (TaskButton("Review changes",()=>Review(sync,item)),0,1)));
+                    (TaskButton(UiStrings.ReviewChanges,()=>Review(sync,item)),0,1)));
             }
             if (sync.Links.Any(s=>s.Archived))
-                panel.Children.Add(Btn("Archived songs",()=>LibraryDialog(true,false,true),light:true));
+                panel.Children.Add(Btn(UiStrings.ArchivedSongs,()=>LibraryDialog(true,false,true),light:true));
             if (sync.CanWrite)
             {
-                var author = new TextBox { Text=sync.EditorName,Watermark="Your name in version history",MaxLength=60 };
+                var author = new TextBox { Text=sync.EditorName,Watermark=UiStrings.YourNameInSongHistoryOptional,MaxLength=60 };
                 panel.Children.Add(Layout("Auto","*,Auto",(author,0,0),
-                    (Btn("Save name",()=>{ try { sync.SetName(author.Text ?? ""); CloudDialog(); } catch(Exception ex){ Fail(ex); } },light:true),0,1)));
+                    (Btn(UiStrings.SaveName,()=>{ try { sync.SetName(author.Text ?? ""); CloudDialog(); } catch(Exception ex){ Fail(ex); } },light:true),0,1)));
             }
-            panel.Children.Add(Explanation("Sync runs after edits and every five minutes while this app is open. Live playlists stay on their current charts until the session ends."));
-            panel.Children.Add(Row(Btn("Replace credentials",ConnectDialog,light:true),
-                Btn("Disconnect",()=>DisconnectDialog(sync),light:true)));
+            panel.Children.Add(Explanation(UiStrings.SyncScheduleHint));
+            panel.Children.Add(Actions(Btn(UiStrings.ReplaceCredentials,ConnectDialog,light:true),
+                Btn(UiStrings.Disconnect,()=>DisconnectDialog(sync),light:true)));
         }
-        Dialog("Shared library",panel);
+        Dialog(UiStrings.SharedLibrary,panel);
     }
 
     private void DisconnectDialog(CloudLibrary sync)
     {
-        if (localSync!=null) { Message("Leave local library sync before disconnecting Azure."); return; }
-        if (publisher?.SharesLibrary==true) { Message("Stop publishing library access first."); return; }
-        Dialog("Disconnect shared library?",new StackPanel { Spacing=14, Children =
+        if (localSync!=null) { Message(UiStrings.LeaveSyncBeforeDisconnecting); return; }
+        if (publisher?.SharesLibrary==true) { Message(UiStrings.StopPublishingLibraryAccessFirst); return; }
+        Dialog(UiStrings.DisconnectSharedLibraryPrompt,new StackPanel { Spacing=14, Children =
         {
-            Explanation("Downloaded charts and playlists stay as personal copies. This removes the credentials from this profile. It does not revoke anyone else's access."),
-            Row(Btn("Cancel",CloudDialog,light:true),Btn("Disconnect",()=>
+            Explanation(UiStrings.DisconnectLibraryNotice),
+            Row(Btn(UiStrings.Cancel,CloudDialog,light:true),Btn(UiStrings.Disconnect,()=>
             {
                 try
                 {
@@ -238,11 +238,11 @@ public sealed partial class Stage
     private void ShareSongs(Guid[] ids)
     {
         if (cloud is not {} sync) return;
-        if (localSync!=null) { Message("Leave local library sync before sharing songs with Azure."); return; }
-        Dialog("Share songs?",new StackPanel { Spacing=14, Children =
+        if (localSync!=null) { Message(UiStrings.LeaveSyncBeforeSharing); return; }
+        Dialog(UiStrings.ShareSongsPrompt,new StackPanel { Spacing=14, Children =
         {
-            Explanation($"Share {ids.Length} song(s) with everyone who has access to {sync.Container}? Their ChordPro text and future edits will sync. Your other data stays local."),
-            Row(Btn("Cancel",()=>LibraryDialog(false,true),light:true),TaskButton("Share and sync",async ()=>
+            Explanation(string.Format(UiStrings.ShareAzureSongsFormat,ids.Length,sync.Container)),
+            Row(Btn(UiStrings.Cancel,()=>LibraryDialog(false,true),light:true),TaskButton(UiStrings.ShareAndSync,async ()=>
             {
                 sync.Share(ids);
                 var current=error;
@@ -256,10 +256,10 @@ public sealed partial class Stage
     {
         if (cloud is not {} sync || sync.Find(song.Id) is not {} link) return;
         var panel = new StackPanel { Spacing=12 };
-        panel.Children.Add(Explanation(link.Archived ? "Archived • Hidden from the main library" :
-            link.NeedsReview ? "The shared copy has changed." : link.Pending ? "Waiting to sync" : "Shared song"));
-        if (link.NeedsReview) panel.Children.Add(TaskButton("Review changes",()=>Review(sync,link)));
-        panel.Children.Add(TaskButton("Version history",async ()=>
+        panel.Children.Add(Explanation(link.Archived ? UiStrings.ArchivedHiddenFromTheMainLibrary :
+            link.NeedsReview ? UiStrings.TheSharedCopyHasChanged : link.Pending ? UiStrings.WaitingToSync : UiStrings.SharedSong));
+        if (link.NeedsReview) panel.Children.Add(TaskButton(UiStrings.ReviewChanges,()=>Review(sync,link)));
+        panel.Children.Add(TaskButton(UiStrings.VersionHistory,async ()=>
         {
             var current = error;
             var versions = await RemoteCall(()=>sync.History(song.Id,closing.Token));
@@ -268,8 +268,8 @@ public sealed partial class Stage
             foreach (var version in versions.Where(v=>v.Version!=null).OrderByDescending(v=>v.Modified))
             {
                 var when = version.Modified?.ToLocalTime().ToString("g");
-                var desc = Text($"{when}   {version.Editor}"+(version.Archived?"   • Archived":""),15);
-                items.Children.Add(Layout("Auto","*,Auto",(desc,0,0),(TaskButton("View",async ()=>
+                var desc = Text($"{when}   {version.Editor}"+(version.Archived?"   • "+UiStrings.Archived:""),15);
+                items.Children.Add(Layout("Auto","*,Auto",(desc,0,0),(TaskButton(UiStrings.View,async ()=>
                 {
                     var target = error;
                     var prior = await RemoteCall(()=>sync.Preview(version,closing.Token));
@@ -277,21 +277,21 @@ public sealed partial class Stage
                     var preview = new StackPanel { Spacing=10 };
                     preview.Children.Add(Explanation(prior.Source));
                     if (sync.CanWrite && !link.NeedsReview && !link.Pending && version.Tag!=link.Tag)
-                        preview.Children.Insert(0,TaskButton("Restore as new version",async ()=>
+                        preview.Children.Insert(0,TaskButton(UiStrings.RestoreAsNewVersion,async ()=>
                         {
                             sync.Restore(link,version,prior);
                             CloseDialog();
                             await SyncNow();
                         }));
-                    Dialog("Song version • "+when,preview);
+                    Dialog(UiStrings.VersionHistory+" • "+when,preview);
                 }),0,1)));
             }
-            if (items.Children.Count==0) items.Children.Add(Explanation("No versions available. Enable blob versioning on the Azure storage account to retain history."));
-            Dialog("Version history",items);
+            if (items.Children.Count==0) items.Children.Add(Explanation(UiStrings.NoVersionsHint));
+            Dialog(UiStrings.VersionHistory,items);
         }));
-        panel.Children.Add(Btn("Make private copy",()=>CopyDialog(song),light:true));
+        panel.Children.Add(Btn(UiStrings.MakePrivateCopy,()=>CopyDialog(song),light:true));
         if (sync.CanWrite && !link.NeedsReview)
-            panel.Children.Add(TaskButton(link.Archived?"Unarchive":"Archive shared song",async ()=>
+            panel.Children.Add(TaskButton(link.Archived?UiStrings.Unarchive:UiStrings.ArchiveSharedSong,async ()=>
             {
                 sync.Archive(song.Id,!link.Archived);
                 CloseDialog();
@@ -326,19 +326,19 @@ public sealed partial class Stage
             }
             catch(Exception ex){Fail(ex);}
         }
-        var choices = Row(Btn(link.Missing ? "Keep locally" : "Keep both",()=>Resolve(Resolution.KeepBoth)));
-        if (!link.Missing) choices.Children.Add(Btn("Use shared",()=>Resolve(Resolution.UseShared),light:true));
-        if (sync.CanWrite) choices.Children.Add(Btn(link.Missing?"Recreate shared":"Replace shared",()=>Resolve(Resolution.ReplaceShared),light:true));
+        var choices = Actions(Btn(link.Missing ? UiStrings.KeepLocally : UiStrings.KeepBoth,()=>Resolve(Resolution.KeepBoth)));
+        if (!link.Missing) choices.Children.Add(Btn(UiStrings.UseShared,()=>Resolve(Resolution.UseShared),light:true));
+        if (sync.CanWrite) choices.Children.Add(Btn(link.Missing?UiStrings.RecreateShared:UiStrings.ReplaceShared,()=>Resolve(Resolution.ReplaceShared),light:true));
         var panel = new StackPanel { Spacing=12, Children={choices} };
-        if (remote==null) panel.Children.Add(Explanation("The shared file is missing. Your local chart is intact."));
+        if (remote==null) panel.Children.Add(Explanation(UiStrings.SharedFileMissing));
         else
         {
-            panel.Children.Add(Explanation("Keep both saves your draft as a personal song and uses the shared version in the playlist."));
-            panel.Children.Add(Text("Your version"+(link.Archived?" • Archived":""),16,bold:true));
+            panel.Children.Add(Explanation(UiStrings.KeepBothHint));
+            panel.Children.Add(Text(UiStrings.YourVersion+(link.Archived?" • Archived":""),16,bold:true));
             panel.Children.Add(Explanation(library.Songs[link.LocalId].Source));
-            panel.Children.Add(Text("Shared version"+(link.Conflict?.Archived==true?" • Archived":""),16,bold:true));
+            panel.Children.Add(Text(UiStrings.SharedVersion+(link.Conflict?.Archived==true?" • Archived":""),16,bold:true));
             panel.Children.Add(Explanation(remote.Source));
         }
-        Dialog("Review song changes",panel);
+        Dialog(UiStrings.ReviewSongChanges,panel);
     }
 }

@@ -35,8 +35,8 @@ public sealed class Backgrounds(string folder) : IDisposable
     {
         var files = await storage.OpenFilePickerAsync(new()
         {
-            Title = "Choose a background",
-            FileTypeFilter = [new("Photo") { Patterns = ["*.png","*.jpg","*.jpeg"], AppleUniformTypeIdentifiers = ["public.png","public.jpeg"] }]
+            Title = UiStrings.ChooseABackground,
+            FileTypeFilter = [new(UiStrings.Picture) { Patterns = ["*.png","*.jpg","*.jpeg"], AppleUniformTypeIdentifiers = ["public.png","public.jpeg"] }]
         });
         if (files.Count == 0) return;
         using var file = files[0];
@@ -49,7 +49,7 @@ public sealed class Backgrounds(string folder) : IDisposable
         await stream.CopyToAsync(copy);
         copy.Position = 0;
         using var resized = Bitmap.DecodeToWidth(copy, 1920);
-        if (resized == null) throw new InvalidDataException("Choose a valid JPEG or PNG image.");
+        if (resized == null) throw new InvalidDataException(UiStrings.ChooseAValidJPEGOrPNGImage);
         var fileName = PathFor(song);
         resized.Save(fileName + ".png");
         File.Move(fileName + ".png", fileName, true);

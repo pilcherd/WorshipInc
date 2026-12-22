@@ -43,7 +43,7 @@ public partial class App : Application
     {
         var window = new Window
         {
-            Title = guest ? "Worship Inc • Guest" : "Worship Inc", Width = 1320, Height = 860, MinWidth = 800, MinHeight = 560,
+            Title = guest ? "Worship Inc • "+UiStrings.Guest : "Worship Inc", Width = 1320, Height = 860, MinWidth = 800, MinHeight = 560,
             WindowStartupLocation = WindowStartupLocation.CenterScreen
         };
         // Set the restore bounds before maximizing so Restore stays in the work area.
@@ -77,10 +77,11 @@ public partial class App : Application
                     });
             }
             var path = guest ? Path.Combine(Stage.DataPath,"Guest") : Stage.DataPath;
+            Ui.Load(path);
             var old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WorshipInc","Database");
             string? import = OperatingSystem.IsWindows() && !guest && Directory.Exists(old) ? old : null;
             var message = new TextBlock { FontSize = 20, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-            var retry = new Button { Content = "Retry import" };
+            var retry = new Button { Content = UiStrings.RetryImport };
             window.Content = new StackPanel
             {
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
@@ -92,7 +93,7 @@ public partial class App : Application
             {
                 retry.IsVisible = false;
                 message.Text = import != null && !File.Exists(Path.Combine(path,"playlist.json"))
-                    ? "Importing your Worship Inc songs and playlist…" : "Opening your song library…";
+                    ? UiStrings.ImportingSongsAndPlaylist : UiStrings.OpeningYourSongLibrary;
                 try
                 {
                     // Black out the configured screen before waiting for library import.
@@ -111,7 +112,7 @@ public partial class App : Application
                 }
                 catch (Exception ex)
                 {
-                    message.Text = $"Could not open the library. {ex.Message}\nClose the old app and try again.";
+                    message.Text = UiStrings.CouldNotOpenTheLibrary+" "+ex.Message+"\n"+UiStrings.CloseOldApp;
                     retry.IsVisible = true;
                 }
             }
@@ -130,12 +131,13 @@ public partial class App : Application
 
     internal static Control MobileView(string path, ITabletDisplay? display=null, TabletAwake? awake=null)
     {
+        Ui.Load(path);
         var message = new TextBlock
         {
             FontSize = 18, TextWrapping = Avalonia.Media.TextWrapping.Wrap,
             Foreground = Avalonia.Media.Brushes.White
         };
-        var retry = new Button { Content = "Retry", IsVisible = false };
+        var retry = new Button { Content = UiStrings.Retry, IsVisible = false };
         var view = new Border
         {
             Background = Avalonia.Media.Brush.Parse("#10243C"),
@@ -151,7 +153,7 @@ public partial class App : Application
         async Task Load()
         {
             retry.IsVisible = false;
-            message.Text = "Opening your song library…";
+            message.Text = UiStrings.OpeningYourSongLibrary;
             try
             {
                 var library = await Task.Run(() => new Library(path));
@@ -160,7 +162,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                message.Text = $"Could not open the library. {ex.Message}";
+                message.Text = UiStrings.CouldNotOpenTheLibrary+" "+ex.Message;
                 retry.IsVisible = true;
             }
         }

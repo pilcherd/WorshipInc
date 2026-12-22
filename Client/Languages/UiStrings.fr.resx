@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SharedSongDiffers" xml:space="preserve"><value>La version partagée diffère de la vôtre.</value></data>
+  <data name="AccessConfirmedNoFilesWritten" xml:space="preserve"><value>Accès confirmé sans écriture.</value></data>
+  <data name="Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="AddANewSongFromTheClipboard" xml:space="preserve"><value>Ajouter depuis le presse-papiers</value></data>
+  <data name="AddASong" xml:space="preserve"><value>Ajouter un chant</value></data>
+  <data name="AddLyricLine" xml:space="preserve"><value>Ajouter une ligne</value></data>
+  <data name="AddSection" xml:space="preserve"><value>Ajouter une partie</value></data>
+  <data name="AddSong" xml:space="preserve"><value>Ajouter un chant</value></data>
+  <data name="PlaylistEmptyHint" xml:space="preserve"><value>Ajoutez des chants ou ouvrez une liste.</value></data>
+  <data name="Added" xml:space="preserve"><value>Ajouts</value></data>
+  <data name="AddressAndPortEG1921681851722" xml:space="preserve"><value>Adresse et port, ex. 192.168.1.8:51722</value></data>
+  <data name="AllSongsWillStayInYourLibrary" xml:space="preserve"><value>Les chants resteront dans la bibliothèque.</value></data>
+  <data name="AllowJoin" xml:space="preserve"><value>Autoriser</value></data>
+  <data name="AllowLocalPublishing" xml:space="preserve"><value>Autoriser la diffusion locale</value></data>
+  <data name="AllowThisDeviceToJoinPrompt" xml:space="preserve"><value>Autoriser cet appareil à rejoindre le groupe ?</value></data>
+  <data name="AzurePermissionsNotice" xml:space="preserve"><value>Toute personne ayant l’URL a ses droits. SAS HTTPS uniquement sans suppression. Identifiants enregistrés ici et chants partagés téléchargés.</value></data>
+  <data name="AppDefault" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Append" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="ApplySequence" xml:space="preserve"><value>Appliquer la séquence</value></data>
+  <data name="CredentialSharingNotice" xml:space="preserve"><value>Les membres peuvent transmettre l’identifiant Azure reçu. Arrêter la diffusion ne révoque pas l’accès. Révoquez-le dans Azure.</value></data>
+  <data name="ArchiveSharedSong" xml:space="preserve"><value>Archiver le chant partagé</value></data>
+  <data name="Archived" xml:space="preserve"><value>Archivé</value></data>
+  <data name="ArchivedSongs" xml:space="preserve"><value>Chants archivés</value></data>
+  <data name="ArchivedHiddenFromTheMainLibrary" xml:space="preserve"><value>Archivé • Masqué dans la bibliothèque</value></data>
+  <data name="AskNextTime" xml:space="preserve"><value>Demander la prochaine fois</value></data>
+  <data name="Author" xml:space="preserve"><value>Auteur</value></data>
+  <data name="AutoFontSize" xml:space="preserve"><value>Taille automatique</value></data>
+  <data name="AutomaticApprovalsAndLocalLibraryChoices" xml:space="preserve"><value>Autorisations et bibliothèque locale</value></data>
+  <data name="AutomaticFirstOtherScreen" xml:space="preserve"><value>Auto • Premier autre écran</value></data>
+  <data name="AzureSASSettings" xml:space="preserve"><value>Réglages SAS Azure</value></data>
+  <data name="AzureLibrary" xml:space="preserve"><value>Bibliothèque Azure</value></data>
+  <data name="Back" xml:space="preserve"><value>Retour</value></data>
+  <data name="BackToSettings" xml:space="preserve"><value>Retour aux réglages</value></data>
+  <data name="Background" xml:space="preserve"><value>Fond</value></data>
+  <data name="BackgroundColour" xml:space="preserve"><value>Couleur de fond</value></data>
+  <data name="BoldLyrics" xml:space="preserve"><value>Paroles en gras</value></data>
+  <data name="Bottom" xml:space="preserve"><value>Bas</value></data>
+  <data name="Bridge" xml:space="preserve"><value>Pont</value></data>
+  <data name="BrowseSongs" xml:space="preserve"><value>Voir les chants</value></data>
+  <data name="Browsing" xml:space="preserve"><value>Parcours</value></data>
+  <data name="CCLILicenceNumber" xml:space="preserve"><value>Numéro de licence CCLI</value></data>
+  <data name="CurrentSongHeading" xml:space="preserve"><value>CHANT ACTUEL</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="CancelEdit" xml:space="preserve"><value>Annuler les modifications</value></data>
+  <data name="Capo" xml:space="preserve"><value>Capo</value></data>
+  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Adresse de Central (https://…)</value></data>
+  <data name="Centre" xml:space="preserve"><value>Centre</value></data>
+  <data name="ChangeImage" xml:space="preserve"><value>Changer d’image</value></data>
+  <data name="ChangeLogo" xml:space="preserve"><value>Changer de logo</value></data>
+  <data name="ChangeSection" xml:space="preserve"><value>Changer de partie</value></data>
+  <data name="CheckWindowsFirewall" xml:space="preserve"><value>Vérifier le pare-feu Windows</value></data>
+  <data name="CheckAccessForLocalPublishing" xml:space="preserve"><value>Vérifier l’accès au réseau local</value></data>
+  <data name="CheckThatWiFiOrEthernetIsConnected" xml:space="preserve"><value>Vérifiez le Wi-Fi ou Ethernet.</value></data>
+  <data name="AzurePolicyHint" xml:space="preserve"><value>Aucune suppression pour l’éditeur, lecture seule pour le musicien.</value></data>
+  <data name="CheckingAccessWithoutWritingAnySongs" xml:space="preserve"><value>Vérification sans écriture…</value></data>
+  <data name="ChooseABackground" xml:space="preserve"><value>Choisir une image</value></data>
+  <data name="ChooseAConnectedExternalDisplay" xml:space="preserve"><value>Choisissez un écran connecté.</value></data>
+  <data name="ChooseAProjectionImage" xml:space="preserve"><value>Choisir une image</value></data>
+  <data name="ChooseAValidJPEGOrPNGImage" xml:space="preserve"><value>Choisissez un JPEG ou PNG valide.</value></data>
+  <data name="ChooseImage" xml:space="preserve"><value>Choisir une image</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Choisir le logo</value></data>
+  <data name="ChooseSongKey" xml:space="preserve"><value>Choisir la tonalité</value></data>
+  <data name="PublishSettingsHint" xml:space="preserve"><value>Choisissez quoi diffuser. Listes et chants privés restent ici.</value></data>
+  <data name="Chord" xml:space="preserve"><value>Accord</value></data>
+  <data name="ChordName" xml:space="preserve"><value>Nom de l’accord</value></data>
+  <data name="ChordProSource" xml:space="preserve"><value>Source ChordPro</value></data>
+  <data name="Chords" xml:space="preserve"><value>Accords</value></data>
+  <data name="Chorus" xml:space="preserve"><value>Refrain</value></data>
+  <data name="Clear" xml:space="preserve"><value>Vider</value></data>
+  <data name="ClearPlaylist" xml:space="preserve"><value>Vider la liste</value></data>
+  <data name="ClearSequence" xml:space="preserve"><value>Vider la séquence</value></data>
+  <data name="ClearThePlaylistPrompt" xml:space="preserve"><value>Vider la liste ?</value></data>
+  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Conflit</value></data>
+  <data name="ConnectDisplayHint" xml:space="preserve"><value>Connexion par câble ou AirPlay. Auto démarre à la détection.</value></data>
+  <data name="ConnectAndSync" xml:space="preserve"><value>Connecter et synchroniser</value></data>
+  <data name="ConnectedLibraryFormat" xml:space="preserve"><value>Connecté à {0}. URL masquées. Ressaisissez les deux pour les garder.</value></data>
+  <data name="ConnectingLocalLibrary" xml:space="preserve"><value>Connexion à la bibliothèque…</value></data>
+  <data name="ConnectingToFormat" xml:space="preserve"><value>Connexion à {0}…</value></data>
+  <data name="ControlProjector" xml:space="preserve"><value>Contrôler le projecteur</value></data>
+  <data name="Copyright" xml:space="preserve"><value>Droits d’auteur</value></data>
+  <data name="CouldNotOpenTheLibrary" xml:space="preserve"><value>Impossible d’ouvrir la bibliothèque.</value></data>
+  <data name="PublisherUnreachableFormat" xml:space="preserve"><value>Connexion impossible à {0} ({1}). Vérifiez l’adresse Wi-Fi et le port de l’hôte.</value></data>
+  <data name="CouldNotSavePlayHistoryRetrying" xml:space="preserve"><value>Échec d’enregistrement de l’historique. Nouvel essai…</value></data>
+  <data name="CreateDraft" xml:space="preserve"><value>Créer un brouillon</value></data>
+  <data name="CreatePrivateCopy" xml:space="preserve"><value>Créer une copie privée</value></data>
+  <data name="CreditFontSize" xml:space="preserve"><value>Taille des crédits</value></data>
+  <data name="CurrentPlaylist" xml:space="preserve"><value>Liste actuelle</value></data>
+  <data name="CustomImage" xml:space="preserve"><value>Image personnalisée</value></data>
+  <data name="CustomStyleForThisSong" xml:space="preserve"><value>Style propre à ce chant</value></data>
+  <data name="DisplayHeading" xml:space="preserve"><value>AFFICHAGE</value></data>
+  <data name="DarkenImage" xml:space="preserve"><value>Assombrir l’image</value></data>
+  <data name="DefaultForSongsWithoutAnOverride" xml:space="preserve"><value>Style par défaut.</value></data>
+  <data name="DeletePlaylist" xml:space="preserve"><value>Supprimer la liste</value></data>
+  <data name="DeleteSavedPlaylistPrompt" xml:space="preserve"><value>Supprimer la liste enregistrée ?</value></data>
+  <data name="DeletePlaylistFormat" xml:space="preserve"><value>Supprimer « {0} » ? {1} Les chants et la liste actuelle restent.</value></data>
+  <data name="Deny" xml:space="preserve"><value>Refuser</value></data>
+  <data name="DeviceLanguage" xml:space="preserve"><value>Langue de l’appareil</value></data>
+  <data name="DeviceName" xml:space="preserve"><value>Nom de l’appareil</value></data>
+  <data name="Direction" xml:space="preserve"><value>Direction</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Déconnecter</value></data>
+  <data name="DisconnectBeforeChangingContainers" xml:space="preserve"><value>Déconnectez avant de changer de conteneur.</value></data>
+  <data name="DisconnectSharedLibraryPrompt" xml:space="preserve"><value>Déconnecter la bibliothèque ?</value></data>
+  <data name="CcliFooterHint" xml:space="preserve"><value>En bas à gauche avec titre, auteur et droits.</value></data>
+  <data name="Done" xml:space="preserve"><value>Terminé</value></data>
+  <data name="DoubleClickSongHint" xml:space="preserve"><value>Double-cliquez pour ajouter et continuer.</value></data>
+  <data name="DownloadOnly" xml:space="preserve"><value>Téléchargement seul</value></data>
+  <data name="DisconnectLibraryNotice" xml:space="preserve"><value>Copies conservées ici. Identifiants retirés sans révoquer les autres accès.</value></data>
+  <data name="ChordEditingHint" xml:space="preserve"><value>Glissez l’accord sur une syllabe. Touchez pour modifier ou touchez un espace pour ajouter.</value></data>
+  <data name="DragToMoveClickToEdit" xml:space="preserve"><value>Glisser pour déplacer • Cliquer pour modifier</value></data>
+  <data name="Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="EditSequence" xml:space="preserve"><value>Modifier la séquence</value></data>
+  <data name="EditSharedSongs" xml:space="preserve"><value>Modifier les chants partagés</value></data>
+  <data name="EditSong" xml:space="preserve"><value>Modifier le chant</value></data>
+  <data name="Editor" xml:space="preserve"><value>Éditeur</value></data>
+  <data name="EditorSASURLReadListWrite" xml:space="preserve"><value>URL SAS éditeur • Lire, lister, écrire</value></data>
+  <data name="EditorAndMusician" xml:space="preserve"><value>Éditeur et musicien</value></data>
+  <data name="EditorReadAndUpdateSharedSongs" xml:space="preserve"><value>Éditeur • Lire et modifier les chants</value></data>
+  <data name="EnableVerseSelection" xml:space="preserve"><value>Activer la sélection de couplets</value></data>
+  <data name="PrivatePlaylistNameHint" xml:space="preserve"><value>Renommez la copie privée. La liste partagée reste disponible.</value></data>
+  <data name="EnterAddress" xml:space="preserve"><value>Saisir l’adresse</value></data>
+  <data name="InvalidCcliNumber" xml:space="preserve"><value>Chiffres uniquement ou vide.</value></data>
+  <data name="EnterTheAddressAndPortShownInSharing" xml:space="preserve"><value>Saisissez l’adresse et le port du partage.</value></data>
+  <data name="ExchangeLocalSongsFormat" xml:space="preserve"><value>Échanger les chants locaux ({0}) modifiables par le groupe ? Listes, chants privés et Azure exclus.</value></data>
+  <data name="ExitFullScreen" xml:space="preserve"><value>Quitter le plein écran</value></data>
+  <data name="ExternalDisplay" xml:space="preserve"><value>Écran externe</value></data>
+  <data name="ExtraLineSpacing" xml:space="preserve"><value>Interligne supplémentaire</value></data>
+  <data name="FillAndCrop" xml:space="preserve"><value>Remplir et rogner</value></data>
+  <data name="StopSharingBeforeChangingCredentials" xml:space="preserve"><value>Terminez la synchronisation et le partage avant de changer les identifiants.</value></data>
+  <data name="FitInside" xml:space="preserve"><value>Ajuster</value></data>
+  <data name="Follow" xml:space="preserve"><value>Suivre</value></data>
+  <data name="FollowTheLeadersSongAndSection" xml:space="preserve"><value>Suivre le chant et la partie du responsable</value></data>
+  <data name="Following" xml:space="preserve"><value>Suivi de</value></data>
+  <data name="ExternalDisplaySummary" xml:space="preserve"><value>Police, disposition, couleurs, fonds et CCLI</value></data>
+  <data name="Forget" xml:space="preserve"><value>Oublier</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>Plein écran</value></data>
+  <data name="StopSharingNotice" xml:space="preserve"><value>Changements locaux. Les autres appareils gardent leurs copies.</value></data>
+  <data name="GeneralBackground" xml:space="preserve"><value>Fond global</value></data>
+  <data name="PrivateSongCopyHint" xml:space="preserve"><value>Choisissez un autre titre. Copie locale indépendante et privée.</value></data>
+  <data name="GroupDetails" xml:space="preserve"><value>Détails du groupe</value></data>
+  <data name="HistoryOptions" xml:space="preserve"><value>Historique et options</value></data>
+  <data name="Horizontal" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="HorizontalAlignment" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="AzurePolicyVerified" xml:space="preserve"><value>J’ai vérifié les droits dans Azure.</value></data>
+  <data name="ConflictResolutionNotice" xml:space="preserve"><value>En cas de conflit la version de l’hôte prévaut. Votre brouillon reste privé.</value></data>
+  <data name="ImageFit" xml:space="preserve"><value>Ajustement de l’image</value></data>
+  <data name="Import" xml:space="preserve"><value>Importer</value></data>
+  <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Importer ChordPro ou XML Worship Inc</value></data>
+  <data name="ImportFromCentral" xml:space="preserve"><value>Importer de Central</value></data>
+  <data name="ImportPersonalCopy" xml:space="preserve"><value>Importer une copie personnelle</value></data>
+  <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Import des chants et de la liste…</value></data>
+  <data name="Intro" xml:space="preserve"><value>Intro</value></data>
+  <data name="Join" xml:space="preserve"><value>Rejoindre</value></data>
+  <data name="JoinAPlaylist" xml:space="preserve"><value>Rejoindre une liste</value></data>
+  <data name="JoinSharedLibraryPrompt" xml:space="preserve"><value>Rejoindre la bibliothèque partagée ?</value></data>
+  <data name="Joined" xml:space="preserve"><value>Connecté</value></data>
+  <data name="CouldNotRememberDevice" xml:space="preserve"><value>Connecté. Appareil non mémorisé.</value></data>
+  <data name="KeepLibraryAccessPrompt" xml:space="preserve"><value>Enregistrer l’accès et télécharger les chants ? L’URL enregistrée sera remplacée. Les chants personnels restent privés.</value></data>
+  <data name="KeepBoth" xml:space="preserve"><value>Garder les deux</value></data>
+  <data name="KeepBothHint" xml:space="preserve"><value>Garder les deux enregistre le brouillon séparément et utilise la version partagée dans la liste.</value></data>
+  <data name="KeepLocally" xml:space="preserve"><value>Garder en local</value></data>
+  <data name="KeepScreenAwake" xml:space="preserve"><value>Garder l’écran allumé</value></data>
+  <data name="PrivatePlaylistHint" xml:space="preserve"><value>Sur cet appareil uniquement. Partage des chants inchangé.</value></data>
+  <data name="Key" xml:space="preserve"><value>Tonalité</value></data>
+  <data name="WrittenKeyHint" xml:space="preserve"><value>Tonalité écrite. Transposez avec ♭ et ♯.</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="LargerText" xml:space="preserve"><value>Agrandir le texte</value></data>
+  <data name="LastPlayed" xml:space="preserve"><value>Dernière lecture</value></data>
+  <data name="LastSync" xml:space="preserve"><value>Dernière synchronisation</value></data>
+  <data name="LatestFirst" xml:space="preserve"><value>Plus récentes en premier</value></data>
+  <data name="Lead" xml:space="preserve"><value>Diriger</value></data>
+  <data name="Leave" xml:space="preserve"><value>Quitter</value></data>
+  <data name="LeaveBlankToHideCredits" xml:space="preserve"><value>Vide pour masquer les crédits</value></data>
+  <data name="LeaveSyncBeforeChangingCredentials" xml:space="preserve"><value>Arrêtez la synchronisation locale avant de modifier l’accès Azure.</value></data>
+  <data name="LeaveSyncBeforeDisconnecting" xml:space="preserve"><value>Arrêtez la synchronisation locale avant de modifier l’accès Azure.</value></data>
+  <data name="LeaveSyncBeforeSharing" xml:space="preserve"><value>Arrêtez la synchronisation locale avant de modifier l’accès Azure.</value></data>
+  <data name="LeaveGroupBeforeChangingPrivacy" xml:space="preserve"><value>Quittez le groupe pour modifier la confidentialité ou faites une copie privée.</value></data>
+  <data name="LeaveTheGroupToOpenAPrivatePlaylist" xml:space="preserve"><value>Quittez le groupe pour ouvrir une liste privée.</value></data>
+  <data name="Left" xml:space="preserve"><value>Gauche</value></data>
+  <data name="LibraryOnly" xml:space="preserve"><value>Bibliothèque seule</value></data>
+  <data name="LibrarySharingModesHint" xml:space="preserve"><value>Bibliothèque seule permet de modifier les chants locaux sans les listes. Liste + bibliothèque ajoute la liste en direct et synchronise les listes enregistrées. Chants Azure exclus.</value></data>
+  <data name="Line" xml:space="preserve"><value>Ligne</value></data>
+  <data name="Local" xml:space="preserve"><value>Local</value></data>
+  <data name="LocalGroup" xml:space="preserve"><value>Groupe local</value></data>
+  <data name="LocalLibrary" xml:space="preserve"><value>Bibliothèque locale</value></data>
+  <data name="LogoFit" xml:space="preserve"><value>Ajustement du logo</value></data>
+  <data name="LogoPreview" xml:space="preserve"><value>Aperçu du logo</value></data>
+  <data name="LookingForNearbyPublishers" xml:space="preserve"><value>Recherche d’appareils proches…</value></data>
+  <data name="LowerKeyForPlaylist" xml:space="preserve"><value>Baisser la tonalité de la liste</value></data>
+  <data name="LowerMyCapo" xml:space="preserve"><value>Baisser mon capo</value></data>
+  <data name="LyricFontSize" xml:space="preserve"><value>Taille des paroles</value></data>
+  <data name="Lyrics" xml:space="preserve"><value>Paroles</value></data>
+  <data name="MakePrivateCopy" xml:space="preserve"><value>Créer une copie privée</value></data>
+  <data name="ManageLibrary" xml:space="preserve"><value>Gérer la bibliothèque</value></data>
+  <data name="MaximumSongTextSize" xml:space="preserve"><value>Taille maximale du texte</value></data>
+  <data name="Middle" xml:space="preserve"><value>Centre</value></data>
+  <data name="MinorKeys" xml:space="preserve"><value>Tonalités mineures</value></data>
+  <data name="MissingSong" xml:space="preserve"><value>Chant manquant</value></data>
+  <data name="MoveChordLeft" xml:space="preserve"><value>Déplacer l’accord à gauche</value></data>
+  <data name="MoveChordRight" xml:space="preserve"><value>Déplacer l’accord à droite</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Descendre</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="Musician" xml:space="preserve"><value>Musicien</value></data>
+  <data name="MusicianSASURLReadAndListOnly" xml:space="preserve"><value>URL SAS musicien • Lecture et liste seules</value></data>
+  <data name="MusicianDownloadSharedSongs" xml:space="preserve"><value>Musicien • Télécharger les chants</value></data>
+  <data name="MusicianReadOnly" xml:space="preserve"><value>Musicien • Lecture seule</value></data>
+  <data name="NeverPlayed" xml:space="preserve"><value>Jamais joué</value></data>
+  <data name="NewSong" xml:space="preserve"><value>Nouveau chant</value></data>
+  <data name="Next" xml:space="preserve"><value>Suivant</value></data>
+  <data name="NextSection" xml:space="preserve"><value>Partie suivante</value></data>
+  <data name="NextSong" xml:space="preserve"><value>Chant suivant</value></data>
+  <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Aucun appareil autorisé.</value></data>
+  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Aucun chant approuvé.</value></data>
+  <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Aucun écran étendu détecté.</value></data>
+  <data name="NoMatchingSongs" xml:space="preserve"><value>Aucun résultat.</value></data>
+  <data name="TakeLeadHint" xml:space="preserve"><value>Aucun responsable. Prenez la direction.</value></data>
+  <data name="NoProjectorController" xml:space="preserve"><value>Projecteur libre</value></data>
+  <data name="NoSavedLibraryChoicesYet" xml:space="preserve"><value>Aucun choix enregistré.</value></data>
+  <data name="NoSavedPlaylistsYet" xml:space="preserve"><value>Aucune liste enregistrée.</value></data>
+  <data name="NoDisplayHint" xml:space="preserve"><value>Aucun écran local. Utilisez l’icône du projecteur pour les autres écrans.</value></data>
+  <data name="NoVersionsHint" xml:space="preserve"><value>Aucune version. Activez le versionnement des blobs Azure.</value></data>
+  <data name="None" xml:space="preserve"><value>Aucun</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Déconnecté</value></data>
+  <data name="NotNow" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="OffList" xml:space="preserve"><value>Hors liste</value></data>
+  <data name="PrivateSongHint" xml:space="preserve"><value>Ici uniquement. Aucune synchronisation ni diffusion.</value></data>
+  <data name="PrivatePlaylistNotice" xml:space="preserve"><value>Locale, sans synchro ni diffusion. Partage des chants inchangé.</value></data>
+  <data name="OnlyThisSongUsesTheseChanges" xml:space="preserve"><value>Ce chant uniquement.</value></data>
+  <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Ouvrir un fichier</value></data>
+  <data name="OpenPlaylist" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="OpenPlaylistPrompt" xml:space="preserve"><value>Ouvrir la liste ?</value></data>
+  <data name="ReplaceGroupPlaylistFormat" xml:space="preserve"><value>Ouvrir « {0} » et remplacer la liste du groupe ?</value></data>
+  <data name="ReplacePlaylistFormat" xml:space="preserve"><value>Ouvrir « {0} » et remplacer la liste actuelle ?</value></data>
+  <data name="OpeningYourSongLibrary" xml:space="preserve"><value>Ouverture de la bibliothèque…</value></data>
+  <data name="Other" xml:space="preserve"><value>Autre</value></data>
+  <data name="Outline" xml:space="preserve"><value>Contour</value></data>
+  <data name="OutlineAndShadowColour" xml:space="preserve"><value>Couleur du contour et de l’ombre</value></data>
+  <data name="OutputCCLI" xml:space="preserve"><value>Sortie et CCLI</value></data>
+  <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Sortie de cet appareil.</value></data>
+  <data name="Outro" xml:space="preserve"><value>Fin</value></data>
+  <data name="PlaylistHeading" xml:space="preserve"><value>LISTE</value></data>
+  <data name="Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Collez l’URL SAS complète du conteneur Azure. Deux URL distinctes pour les deux rôles. Vos chants restent privés avant partage.</value></data>
+  <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Coller paroles, accords ou ChordPro</value></data>
+  <data name="PasteSong" xml:space="preserve"><value>Coller un chant</value></data>
+  <data name="Pending" xml:space="preserve"><value>En attente</value></data>
+  <data name="DeviceNameHint" xml:space="preserve"><value>Visible sur le réseau lors du partage ou de la connexion.</value></data>
+  <data name="PlayTogether" xml:space="preserve"><value>Jouer ensemble</value></data>
+  <data name="PlayShapesFormat" xml:space="preserve"><value>Positions de {0}</value></data>
+  <data name="PlaylistEditorAccess" xml:space="preserve"><value>Liste + accès éditeur</value></data>
+  <data name="PlaylistLocalLibrary" xml:space="preserve"><value>Liste + bibliothèque locale</value></data>
+  <data name="PlaylistMusicianAccess" xml:space="preserve"><value>Liste + accès musicien</value></data>
+  <data name="PlaylistKey" xml:space="preserve"><value>Tonalité</value></data>
+  <data name="PlaylistName" xml:space="preserve"><value>Nom de la liste</value></data>
+  <data name="PlaylistOnly" xml:space="preserve"><value>Liste seule</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Liste indisponible.</value></data>
+  <data name="Playlists" xml:space="preserve"><value>Listes</value></data>
+  <data name="PlaylistContainsPrivateSongs" xml:space="preserve"><value>Les listes avec chants privés restent ici.</value></data>
+  <data name="Plays" xml:space="preserve"><value>Lectures</value></data>
+  <data name="PreChorus" xml:space="preserve"><value>Pré-refrain</value></data>
+  <data name="KeepAwakeHint" xml:space="preserve"><value>Évite la veille pendant l’utilisation.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Aperçu</value></data>
+  <data name="Previous" xml:space="preserve"><value>Précédent</value></data>
+  <data name="PreviousSection" xml:space="preserve"><value>Partie précédente</value></data>
+  <data name="PreviousSong" xml:space="preserve"><value>Chant précédent</value></data>
+  <data name="Private" xml:space="preserve"><value>Privé</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Copie privée</value></data>
+  <data name="PrivateOnly" xml:space="preserve"><value>Privés uniquement</value></data>
+  <data name="PrivatePlaylist" xml:space="preserve"><value>Liste privée</value></data>
+  <data name="CannotPublishPrivatePlaylist" xml:space="preserve"><value>Liste privée. Ouvrez une liste publique ou choisissez Bibliothèque seule.</value></data>
+  <data name="PrivateSongTitle" xml:space="preserve"><value>Titre privé</value></data>
+  <data name="PrivateSongRestriction" xml:space="preserve"><value>Les chants privés sont réservés à votre liste.</value></data>
+  <data name="ProjectLyricsOn" xml:space="preserve"><value>Projeter les paroles sur</value></data>
+  <data name="ProjectWholeSong" xml:space="preserve"><value>Projeter le chant entier</value></data>
+  <data name="ProjectionBackground" xml:space="preserve"><value>Fond</value></data>
+  <data name="ProjectionScreen" xml:space="preserve"><value>Écran de projection</value></data>
+  <data name="Projector" xml:space="preserve"><value>Projecteur</value></data>
+  <data name="Publish" xml:space="preserve"><value>Diffuser</value></data>
+  <data name="PublishOrJoinALocalGroup" xml:space="preserve"><value>Créer ou rejoindre un groupe local</value></data>
+  <data name="PublisherAddress" xml:space="preserve"><value>Adresse de l’hôte</value></data>
+  <data name="Publishing" xml:space="preserve"><value>Diffusion</value></data>
+  <data name="RaiseKeyForPlaylist" xml:space="preserve"><value>Monter la tonalité de la liste</value></data>
+  <data name="RaiseMyCapo" xml:space="preserve"><value>Monter mon capo</value></data>
+  <data name="ReadOnlyPlaylistHint" xml:space="preserve"><value>Lecture seule. Renommez pour créer une copie.</value></data>
+  <data name="ReconnectAzureBeforeSharingLocalSongs" xml:space="preserve"><value>Reconnectez Azure avant la synchronisation.</value></data>
+  <data name="ReconnectRequired" xml:space="preserve"><value>Reconnexion requise</value></data>
+  <data name="ReconnectBeforeSync" xml:space="preserve"><value>Reconnectez Azure avant la synchronisation.</value></data>
+  <data name="Reconnecting" xml:space="preserve"><value>Reconnexion…</value></data>
+  <data name="RecreateShared" xml:space="preserve"><value>Recréer la copie partagée</value></data>
+  <data name="Redo" xml:space="preserve"><value>Rétablir</value></data>
+  <data name="RefreshStatus" xml:space="preserve"><value>Actualiser l’état</value></data>
+  <data name="ReleaseLead" xml:space="preserve"><value>Céder la direction</value></data>
+  <data name="ReleaseProjector" xml:space="preserve"><value>Libérer le projecteur</value></data>
+  <data name="RememberMyChoiceForThisPublisher" xml:space="preserve"><value>Mémoriser pour cet hôte</value></data>
+  <data name="RememberThisDeviceForThisAccess" xml:space="preserve"><value>Mémoriser cet appareil et cet accès</value></data>
+  <data name="RememberedDevices" xml:space="preserve"><value>Appareils mémorisés</value></data>
+  <data name="RememberedDevicesHint" xml:space="preserve"><value>Connexion automatique des appareils mémorisés. Adresses pour connexion manuelle.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="RemoveChord" xml:space="preserve"><value>Supprimer l’accord</value></data>
+  <data name="RemoveSong" xml:space="preserve"><value>Retirer le chant</value></data>
+  <data name="ReplaceCredentials" xml:space="preserve"><value>Remplacer les identifiants</value></data>
+  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Remplacer la copie locale</value></data>
+  <data name="ReplaceShared" xml:space="preserve"><value>Remplacer la copie partagée</value></data>
+  <data name="RequestToJoin" xml:space="preserve"><value>Demander à rejoindre</value></data>
+  <data name="ResetStyle" xml:space="preserve"><value>Réinitialiser le style</value></data>
+  <data name="RestoreAsNewVersion" xml:space="preserve"><value>Restaurer comme nouvelle version</value></data>
+  <data name="RestoreSea" xml:space="preserve"><value>Rétablir la mer</value></data>
+  <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="RetryImport" xml:space="preserve"><value>Réessayer l’importation</value></data>
+  <data name="RetryingBonjour" xml:space="preserve"><value>Nouvel essai Bonjour…</value></data>
+  <data name="RetryingDiscovery" xml:space="preserve"><value>Nouvelle recherche… Vous pouvez saisir l’adresse.</value></data>
+  <data name="ReviewChanges" xml:space="preserve"><value>Vérifier les changements</value></data>
+  <data name="ReviewSongChanges" xml:space="preserve"><value>Vérifier les modifications</value></data>
+  <data name="Right" xml:space="preserve"><value>Droite</value></data>
+  <data name="SharingHeading" xml:space="preserve"><value>PARTAGE</value></data>
+  <data name="SampleSlide" xml:space="preserve"><value>Exemple</value></data>
+  <data name="Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="SaveAndAddToPlaylist" xml:space="preserve"><value>Enregistrer et ajouter à la liste</value></data>
+  <data name="SaveAsNew" xml:space="preserve"><value>Enregistrer sous</value></data>
+  <data name="SavePlaylistHint" xml:space="preserve"><value>Enregistrez ou changez le nom pour copier.</value></data>
+  <data name="SaveName" xml:space="preserve"><value>Enregistrer le nom</value></data>
+  <data name="SavePlaylist" xml:space="preserve"><value>Enregistrer la liste</value></data>
+  <data name="SavePrivatelyHint" xml:space="preserve"><value>Enregistrez en privé sans ajouter à la liste partagée.</value></data>
+  <data name="SaveSequence" xml:space="preserve"><value>Enregistrer la séquence</value></data>
+  <data name="SaveSettings" xml:space="preserve"><value>Enregistrer les réglages</value></data>
+  <data name="SaveShared" xml:space="preserve"><value>Enregistrer et partager</value></data>
+  <data name="SaveToLibrary" xml:space="preserve"><value>Enregistrer dans la bibliothèque</value></data>
+  <data name="SavedPlaylists" xml:space="preserve"><value>Listes enregistrées</value></data>
+  <data name="PrivatePlaylistCopyHint" xml:space="preserve"><value>Copie privée locale. La liste du groupe reste partagée.</value></data>
+  <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Enregistre ordre, tonalités et partie.</value></data>
+  <data name="SharedPlaylistNotice" xml:space="preserve"><value>Les nouveaux chants seront partagés avec tous dans Azure.</value></data>
+  <data name="ScreenMargins" xml:space="preserve"><value>Marges</value></data>
+  <data name="Search" xml:space="preserve"><value>Chercher</value></data>
+  <data name="SearchSongs" xml:space="preserve"><value>Chercher des chants</value></data>
+  <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Chercher titre, paroles ou auteur</value></data>
+  <data name="Section" xml:space="preserve"><value>Partie</value></data>
+  <data name="SectionName" xml:space="preserve"><value>Nom de la partie</value></data>
+  <data name="Sections" xml:space="preserve"><value>Parties</value></data>
+  <data name="SelectADeviceToJoinItsPlaylist" xml:space="preserve"><value>Choisissez un appareil pour rejoindre sa liste.</value></data>
+  <data name="SelectASectionToProject" xml:space="preserve"><value>Choisissez une partie à projeter</value></data>
+  <data name="SelectASongOrTapTheChartToProject" xml:space="preserve"><value>Choisissez un chant ou touchez la fiche</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Séquence</value></data>
+  <data name="Settings" xml:space="preserve"><value>Réglages</value></data>
+  <data name="Shadow" xml:space="preserve"><value>Ombre</value></data>
+  <data name="ShadowDepth" xml:space="preserve"><value>Profondeur de l’ombre</value></data>
+  <data name="Share" xml:space="preserve"><value>Partager</value></data>
+  <data name="ShareAddedSongsPrompt" xml:space="preserve"><value>Partager les chants ajoutés ?</value></data>
+  <data name="ShareAndSave" xml:space="preserve"><value>Partager et enregistrer</value></data>
+  <data name="ShareAndSync" xml:space="preserve"><value>Partager et synchroniser</value></data>
+  <data name="ShareMatchingSongs" xml:space="preserve"><value>Partager les résultats</value></data>
+  <data name="SharePersonalSongs" xml:space="preserve"><value>Partager mes chants</value></data>
+  <data name="SharePlaylist" xml:space="preserve"><value>Partager la liste</value></data>
+  <data name="SharePlaylistPrompt" xml:space="preserve"><value>Partager la liste ?</value></data>
+  <data name="ShareSongs" xml:space="preserve"><value>Partager les chants</value></data>
+  <data name="ShareSongsPrompt" xml:space="preserve"><value>Partager les chants ?</value></data>
+  <data name="ShareLocalLibraryFormat" xml:space="preserve"><value>Partager les chants locaux ({0}) et listes via connexion chiffrée ? Les membres pourront modifier les chants, enregistrer et supprimer des listes. Éléments privés, Azure et listes les contenant exclus.</value></data>
+  <data name="ShareAzureSongsFormat" xml:space="preserve"><value>Partager les chants ({0}) avec tous dans {1} ? ChordPro et modifications seront synchronisés. Le reste demeure local.</value></data>
+  <data name="ShareAzurePlaylistFormat" xml:space="preserve"><value>Partager « {0} » et ses chants avec tous dans Azure ? Modifications et suppressions seront synchronisées.</value></data>
+  <data name="Shared" xml:space="preserve"><value>Partagé</value></data>
+  <data name="SharedLibrary" xml:space="preserve"><value>Bibliothèque partagée</value></data>
+  <data name="SharedSong" xml:space="preserve"><value>Chant partagé</value></data>
+  <data name="SharedSongs" xml:space="preserve"><value>Chants partagés</value></data>
+  <data name="SharedVersion" xml:space="preserve"><value>Version partagée</value></data>
+  <data name="Sharing" xml:space="preserve"><value>Diffusion</value></data>
+  <data name="ShowChordsOnMySongSheet" xml:space="preserve"><value>Afficher les accords sur ma fiche</value></data>
+  <data name="ShowCreditsWhenACCLINumberIsSet" xml:space="preserve"><value>Afficher les crédits avec le numéro CCLI</value></data>
+  <data name="ShowLogo" xml:space="preserve"><value>Afficher le logo</value></data>
+  <data name="ShowLyrics" xml:space="preserve"><value>Afficher les paroles</value></data>
+  <data name="ShowOrHideChords" xml:space="preserve"><value>Afficher ou masquer les accords</value></data>
+  <data name="ShowSequencePanel" xml:space="preserve"><value>Afficher la séquence de tous les chants</value></data>
+  <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Afficher la séquence de tous les chants</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Connexion</value></data>
+  <data name="SizeLayout" xml:space="preserve"><value>Taille et disposition</value></data>
+  <data name="SmallerText" xml:space="preserve"><value>Réduire le texte</value></data>
+  <data name="SolidColour" xml:space="preserve"><value>Couleur unie</value></data>
+  <data name="SongBackground" xml:space="preserve"><value>Fond du chant</value></data>
+  <data name="SongLibrary" xml:space="preserve"><value>Bibliothèque de chants</value></data>
+  <data name="SongResults" xml:space="preserve"><value>Résultats</value></data>
+  <data name="SongSequence" xml:space="preserve"><value>Séquence du chant</value></data>
+  <data name="SongSheet" xml:space="preserve"><value>Fiche du chant</value></data>
+  <data name="SongTitle" xml:space="preserve"><value>Titre du chant</value></data>
+  <data name="StandbyLogo" xml:space="preserve"><value>Logo de veille</value></data>
+  <data name="Steps" xml:space="preserve"><value>Étapes</value></data>
+  <data name="StopFollowingTheLeader" xml:space="preserve"><value>Ne plus suivre</value></data>
+  <data name="StopPublishingLibraryAccessFirst" xml:space="preserve"><value>Arrêtez d’abord le partage d’accès.</value></data>
+  <data name="StopSharing" xml:space="preserve"><value>Arrêter le partage</value></data>
+  <data name="Stretch" xml:space="preserve"><value>Étirer</value></data>
+  <data name="SyncLocalLibrary" xml:space="preserve"><value>Synchroniser la bibliothèque locale</value></data>
+  <data name="SyncLocalLibraryPrompt" xml:space="preserve"><value>Synchroniser la bibliothèque locale ?</value></data>
+  <data name="SyncNow" xml:space="preserve"><value>Synchroniser</value></data>
+  <data name="SyncBeforeReadOnly" xml:space="preserve"><value>Synchronisez avant de passer en lecture seule.</value></data>
+  <data name="SyncScheduleHint" xml:space="preserve"><value>Synchronisation après modification et toutes les cinq minutes. Les chants en direct restent inchangés jusqu’à la fin.</value></data>
+  <data name="SyncSongs" xml:space="preserve"><value>Synchroniser les chants</value></data>
+  <data name="SyncBeforeSavingPlaylist" xml:space="preserve"><value>Synchronisez les chants avant d’enregistrer.</value></data>
+  <data name="SyncShareAndReviewSongs" xml:space="preserve"><value>Synchroniser, partager et vérifier les chants</value></data>
+  <data name="SyncingLibrary" xml:space="preserve"><value>Synchronisation de la bibliothèque…</value></data>
+  <data name="Syncing" xml:space="preserve"><value>Synchronisation…</value></data>
+  <data name="Tag" xml:space="preserve"><value>Reprise</value></data>
+  <data name="TakeControl" xml:space="preserve"><value>Prendre le contrôle</value></data>
+  <data name="TakeLead" xml:space="preserve"><value>Prendre la direction</value></data>
+  <data name="VerseSelectionRequiresControl" xml:space="preserve"><value>Contrôlez le projecteur pour choisir un couplet</value></data>
+  <data name="TakeTheLeadToChangeThePlaylist" xml:space="preserve"><value>Prenez la direction pour changer de liste.</value></data>
+  <data name="OpenPlaylistRequiresLead" xml:space="preserve"><value>Prenez la direction pour ouvrir une liste au groupe.</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Touchez les parties dans l’ordre, plusieurs fois si besoin. Vide pour l’ordre écrit.</value></data>
+  <data name="TestAccess" xml:space="preserve"><value>Tester l’accès</value></data>
+  <data name="TextColour" xml:space="preserve"><value>Couleur du texte</value></data>
+  <data name="SongDisplaySummary" xml:space="preserve"><value>Texte, accords, séquence et fonds</value></data>
+  <data name="LibraryChangedNotice" xml:space="preserve"><value>Bibliothèque modifiée. Copiez le brouillon ChordPro et rouvrez le chant.</value></data>
+  <data name="ThePlaylistIsEmpty" xml:space="preserve"><value>La liste est vide</value></data>
+  <data name="TheSharedCopyHasChanged" xml:space="preserve"><value>La copie partagée a changé.</value></data>
+  <data name="SharedFileMissing" xml:space="preserve"><value>Fichier partagé absent. Copie locale intacte.</value></data>
+  <data name="ReopenSequenceNotice" xml:space="preserve"><value>Chant ou droits modifiés. Rouvrez la séquence.</value></data>
+  <data name="JoinSettingsHint" xml:space="preserve"><value>Appliqué à la prochaine connexion avec synchronisation locale.</value></data>
+  <data name="ForgetDeviceHint" xml:space="preserve"><value>Accès automatique. Oublier impose une autorisation la prochaine fois sans déconnexion.</value></data>
+  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Aucun groupe pour ce compte.</value></data>
+  <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>La liste sera vidée pour tous. Le chant reste jusqu’au changement par le responsable.</value></data>
+  <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Suppression également dans le groupe local.</value></data>
+  <data name="PlaylistChangedNotice" xml:space="preserve"><value>Liste modifiée. Rouvrez-la ou changez de nom.</value></data>
+  <data name="PublicPlaylistHint" xml:space="preserve"><value>Publication et synchronisation possibles avec le groupe local.</value></data>
+  <data name="DeleteAzurePlaylistNotice" xml:space="preserve"><value>Suppression dans Azure pour tous.</value></data>
+  <data name="ThisRemovesTheSavedCopyOnThisDevice" xml:space="preserve"><value>La copie locale sera supprimée.</value></data>
+  <data name="BlankDisplayHint" xml:space="preserve"><value>Écran noir jusqu’à la prise de contrôle et au choix du chant ou de la partie. Aucun pour désactiver.</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Délai dépassé</value></data>
+  <data name="Top" xml:space="preserve"><value>Haut</value></data>
+  <data name="AutomaticFontSizeHint" xml:space="preserve"><value>Désactivez Auto pour choisir la taille. Les textes longs s’adaptent.</value></data>
+  <data name="TypeLyrics" xml:space="preserve"><value>Saisir les paroles</value></data>
+  <data name="Typeface" xml:space="preserve"><value>Police</value></data>
+  <data name="Unarchive" xml:space="preserve"><value>Désarchiver</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="Undo" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Unfollow" xml:space="preserve"><value>Ne plus suivre</value></data>
+  <data name="UnsavedPlaylistWarning" xml:space="preserve"><value>Les modifications non enregistrées seront perdues.</value></data>
+  <data name="UpdatePublisherForProjection" xml:space="preserve"><value>Mettez à jour l’hôte pour contrôler le projecteur.</value></data>
+  <data name="UpdatePublisherForEditing" xml:space="preserve"><value>Mettez à jour l’hôte pour modifier la liste partagée.</value></data>
+  <data name="Updated" xml:space="preserve"><value>Mis à jour</value></data>
+  <data name="UseGeneral" xml:space="preserve"><value>Utiliser le fond global</value></data>
+  <data name="UseShared" xml:space="preserve"><value>Utiliser la partagée</value></data>
+  <data name="UseSongSheetBackground" xml:space="preserve"><value>Fond de la fiche</value></data>
+  <data name="ProjectionPictureHint" xml:space="preserve"><value>Utilisez le bouton image pour alterner paroles et logo.</value></data>
+  <data name="UseWrittenOrder" xml:space="preserve"><value>Ordre écrit</value></data>
+  <data name="Username" xml:space="preserve"><value>Identifiant</value></data>
+  <data name="Verse" xml:space="preserve"><value>Couplet</value></data>
+  <data name="VersionHistory" xml:space="preserve"><value>Historique des versions</value></data>
+  <data name="Vertical" xml:space="preserve"><value>Vertical</value></data>
+  <data name="VerticalAlignment" xml:space="preserve"><value>Vertical</value></data>
+  <data name="View" xml:space="preserve"><value>Voir</value></data>
+  <data name="VisualEditor" xml:space="preserve"><value>Éditeur visuel</value></data>
+  <data name="WaitBeforeChangingCredentials" xml:space="preserve"><value>Attendez la fin de la synchronisation.</value></data>
+  <data name="WaitingForLAN" xml:space="preserve"><value>Attente du réseau…</value></data>
+  <data name="WaitingForALocalNetwork" xml:space="preserve"><value>Attente du réseau local…</value></data>
+  <data name="WaitingForApprovalFormat" xml:space="preserve"><value>En attente de l’accord de {0}…</value></data>
+  <data name="WaitingToSync" xml:space="preserve"><value>En attente de synchronisation</value></data>
+  <data name="WhenIJoin" xml:space="preserve"><value>Quand je rejoins</value></data>
+  <data name="WhenIPublish" xml:space="preserve"><value>Quand je diffuse</value></data>
+  <data name="FirewallWarning" xml:space="preserve"><value>Le pare-feu peut bloquer les connexions. Vérifiez Réglages → Windows Firewall.</value></data>
+  <data name="Working" xml:space="preserve"><value>En cours…</value></data>
+  <data name="WrittenOrder" xml:space="preserve"><value>Ordre écrit</value></data>
+  <data name="YouControlTheProjector" xml:space="preserve"><value>Vous contrôlez le projecteur</value></data>
+  <data name="YourNameInSongHistoryOptional" xml:space="preserve"><value>Nom dans l’historique (facultatif)</value></data>
+  <data name="YourNameInVersionHistory" xml:space="preserve"><value>Nom dans l’historique (facultatif)</value></data>
+  <data name="YourVersion" xml:space="preserve"><value>Votre version</value></data>
+  <data name="AutomaticFollowHint" xml:space="preserve"><value>Suivi automatique du nouveau responsable</value></data>
+  <data name="YoureLeading" xml:space="preserve"><value>Vous dirigez</value></data>
+  <data name="EGDavidsIPad" xml:space="preserve"><value>Ex. iPad de David</value></data>
+  <data name="Song" xml:space="preserve"><value>chant</value></data>
+  <data name="Songs" xml:space="preserve"><value>chants</value></data>
+  <data name="ThePublisher" xml:space="preserve"><value>l’hôte</value></data>
+  <data name="Guest" xml:space="preserve"><value>Invité</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Fermez l’ancienne application et réessayez.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Image</value></data>
+  <data name="Screen" xml:space="preserve"><value>Écran</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page précédente</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page suivante</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Rejoignez ou créez un groupe et touchez le projecteur sur la fiche du chant. Configurez l’écran sur l’ordinateur connecté.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Lumière du matin</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>La lumière de l’aube sur l’eau</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Les rues paisibles se mettent à chanter</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} étapes</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Choisissez jusqu’à {0} étapes.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} lectures</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 lecture</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows n’a pas pu maintenir l’écran allumé.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} est hors du réseau local. Vérifiez l’adresse Wi-Fi de l’hôte et le routage VPN. Vous pouvez essayer une connexion directe.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Pare-feu Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>privé</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>public</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domaine</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Vérification du pare-feu impossible. Vérifiez les applications autorisées dans Sécurité Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Exécutez WorshipInc.exe pour configurer le partage local.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Connectez-vous au Wi-Fi ou à Ethernet avant de configurer le partage.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Aucune règle de pare-feu supplémentaire requise.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows limite les connexions entrantes. Demandez à votre administrateur d’autoriser le partage. Vous pouvez rejoindre un groupe.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Le pare-feu bloque cette copie de Worship Inc. Vérifiez la règle dans Sécurité Windows avant de partager.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Autoriser les demandes TCP entrantes vers Worship Inc ? Uniquement sur un réseau de confiance. La règle couvre les autres réseaux de même profil et sous-réseau. Windows demandera l’accord d’un administrateur. Vous pouvez rejoindre un groupe sans cette règle.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Impossible de lancer la configuration du pare-feu.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows n’a pas ajouté la règle. Vérifiez vos droits d’administration.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Autorisation annulée. Aucune règle ajoutée.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Identifiants ou index illisibles. Reconnectez-vous au même conteneur.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Enregistrement impossible. Vérifiez le stockage et les identifiants.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Fichiers indisponibles ou en cours de modification ignorés – {0}. Relancez la synchronisation.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Listes en conflit conservées localement – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Conflits enregistrés en copies privées – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Liste rejointe. Déconnectez la bibliothèque actuelle avant d’en rejoindre une autre.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Musicien {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Appareil à proximité</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>L’hôte a refusé votre demande.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Le responsable ou la liste a changé. Réessayez.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Synchronisation locale bidirectionnelle des chants</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Seul le responsable peut changer la tonalité du chant.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Impossible d’ajouter ce chant à la liste partagée.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Ce chant ne figure plus dans la liste.</value></data>
+</root>

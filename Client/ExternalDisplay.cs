@@ -12,9 +12,9 @@ public sealed partial class Stage
 
     private string ProjectorStatus => projectorState switch
     {
-        { Mine:true } => "You control the projector",
-        { Controller: {} name } => "Projector • " + name,
-        _ => "No projector controller"
+        { Mine:true } => UiStrings.YouControlTheProjector,
+        { Controller: {} name } => UiStrings.Projector+" • " + name,
+        _ => UiStrings.NoProjectorController
     };
 
     private static Screen[] OtherScreens(Window window)
@@ -37,7 +37,7 @@ public sealed partial class Stage
         if (TabletDisplay is {} tablet) return tablet.Screen is {} output ? [output] : [];
         if (Main is not {} window) return [];
         return OtherScreens(window).Select((s,i)=>new OutputScreen(MonitorId(s),
-            $"{s.DisplayName ?? "Screen "+(i+1)}   •   {s.Bounds.Width} × {s.Bounds.Height}   ({s.Bounds.X}, {s.Bounds.Y})",
+            $"{s.DisplayName ?? UiStrings.Screen+" "+(i+1)}   •   {s.Bounds.Width} × {s.Bounds.Height}   ({s.Bounds.X}, {s.Bounds.Y})",
             (double)s.Bounds.Width/Math.Max(1,s.Bounds.Height))).ToArray();
     }
 
@@ -67,7 +67,7 @@ public sealed partial class Stage
         var scope=Text("",13,"#47627A");
         var style=draft.StyleFor(song);
         var help=Explanation("");
-        var fits=new[] { "Fill and crop","Fit inside","Stretch" };
+        var fits=new[] { UiStrings.FillAndCrop,UiStrings.FitInside,UiStrings.Stretch };
         bool logoPreview=false;
         void Refresh()
         {
@@ -78,22 +78,22 @@ public sealed partial class Stage
             var look=tab==3 ? draft.StyleFor(content.SongId) : style;
             if (content.SongId==null)
             {
-                content=new("Morning light across the water\nQuiet streets begin to sing",
-                    draft.Ccli.Length>0 ? $"CCLI #{draft.Ccli}   •   Morning Light   •   A. Writer" : "");
-                caption.Text="Sample slide";
+                content=new(UiStrings.SampleLineOne+"\n"+UiStrings.SampleLineTwo,
+                    draft.Ccli.Length>0 ? $"CCLI #{draft.Ccli}   •   {UiStrings.SampleTitle}   •   {UiStrings.Author}" : "");
+                caption.Text=UiStrings.SampleSlide;
             }
             else caption.Text=content.SongId==song ? selected?.Chart.Title : list.Items.FirstOrDefault(e=>e.Song.Id==content.SongId)?.Song.Chart.Title;
             if (logoPreview && draft.Logo is Guid logo)
             {
                 look=new() { Background=Backdrop.Image,Picture=logo,Fit=draft.LogoFit,Darken=0 };
                 content=new("","",Guid.Empty);
-                caption.Text="Logo preview";
+                caption.Text=UiStrings.LogoPreview;
             }
             slide.Present(content,look,pictures.Get(look,content.SongId));
-            scope.Text=tab==3 ? "Output settings apply to this device." : custom ? "Only this song uses these changes." : "Default for songs without an override.";
+            scope.Text=tab==3 ? UiStrings.OutputSettingsApplyToThisDevice : custom ? UiStrings.OnlyThisSongUsesTheseChanges : UiStrings.DefaultForSongsWithoutAnOverride;
             help.Text=draft.Monitor==DisplaySettings.NoMonitor
-                ? "No screen on this device. You can still use the projector icon to control other screens in the group."
-                : "This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.";
+                ? UiStrings.NoDisplayHint
+                : UiStrings.BlankDisplayHint;
         }
         void ChangeStyle(ProjectionStyle next)
         {
@@ -105,46 +105,46 @@ public sealed partial class Stage
 
         void TextPage()
         {
-            var size=Adjust("Lyric font size",style.FontSize,1,180,n=>ChangeStyle(style with { FontSize=n }));
+            var size=Adjust(UiStrings.LyricFontSize,style.FontSize,1,180,n=>ChangeStyle(style with { FontSize=n }));
             size.IsEnabled=!style.AutoSize;
-            var auto=Toggle("Auto font size",style.AutoSize,on=>
+            var auto=Toggle(UiStrings.AutoFontSize,style.AutoSize,on=>
             {
                 size.IsEnabled=!on;
                 ChangeStyle(style with { AutoSize=on });
             });
             fields.Children.Add(auto);
-            fields.Children.Add(Pair(size,Adjust("Credit font size",style.CreditSize,10,64,n=>ChangeStyle(style with { CreditSize=n }))));
-            fields.Children.Add(Explanation("Turn off Auto to choose a size. Long sections still shrink to fit."));
+            fields.Children.Add(Pair(size,Adjust(UiStrings.CreditFontSize,style.CreditSize,10,64,n=>ChangeStyle(style with { CreditSize=n }))));
+            fields.Children.Add(Explanation(UiStrings.AutomaticFontSizeHint));
             fields.Children.Add(Pair(
-                Labeled("Horizontal",Choice("Horizontal alignment",["Left","Centre","Right"],style.Horizontal,n=>ChangeStyle(style with { Horizontal=n }))),
-                Labeled("Vertical",Choice("Vertical alignment",["Top","Middle","Bottom"],style.Vertical,n=>ChangeStyle(style with { Vertical=n })))));
-            fields.Children.Add(Adjust("Extra line spacing",style.LineSpacing,0,60,n=>ChangeStyle(style with { LineSpacing=n }),"%"));
-            fields.Children.Add(Text("Screen margins",16,bold:true));
+                Labeled(UiStrings.Horizontal,Choice(UiStrings.HorizontalAlignment,[UiStrings.Left,UiStrings.Centre,UiStrings.Right],style.Horizontal,n=>ChangeStyle(style with { Horizontal=n }))),
+                Labeled(UiStrings.Vertical,Choice(UiStrings.VerticalAlignment,[UiStrings.Top,UiStrings.Middle,UiStrings.Bottom],style.Vertical,n=>ChangeStyle(style with { Vertical=n })))));
+            fields.Children.Add(Adjust(UiStrings.ExtraLineSpacing,style.LineSpacing,0,60,n=>ChangeStyle(style with { LineSpacing=n }),"%"));
+            fields.Children.Add(Text(UiStrings.ScreenMargins,16,bold:true));
             fields.Children.Add(Pair(
-                Adjust("Left",style.Left,0,35,n=>ChangeStyle(style with { Left=n }),"%"),
-                Adjust("Right",style.Right,0,35,n=>ChangeStyle(style with { Right=n }),"%")));
+                Adjust(UiStrings.Left,style.Left,0,35,n=>ChangeStyle(style with { Left=n }),"%"),
+                Adjust(UiStrings.Right,style.Right,0,35,n=>ChangeStyle(style with { Right=n }),"%")));
             fields.Children.Add(Pair(
-                Adjust("Top",style.Top,0,35,n=>ChangeStyle(style with { Top=n }),"%"),
-                Adjust("Bottom",style.Bottom,0,35,n=>ChangeStyle(style with { Bottom=n }),"%")));
+                Adjust(UiStrings.Top,style.Top,0,35,n=>ChangeStyle(style with { Top=n }),"%"),
+                Adjust(UiStrings.Bottom,style.Bottom,0,35,n=>ChangeStyle(style with { Bottom=n }),"%")));
         }
 
         void AppearancePage()
         {
             var fonts=FontManager.Current.SystemFonts.Select(f=>f.Name).Append(style.Font)
-                .Where(n=>!string.IsNullOrWhiteSpace(n)).Distinct().Order().Prepend("App default").ToArray();
-            var fontPicker=Choice("Typeface",fonts,Math.Max(0,Array.IndexOf(fonts,style.Font)),
+                .Where(n=>!string.IsNullOrWhiteSpace(n)).Distinct().Order().Prepend(UiStrings.AppDefault).ToArray();
+            var fontPicker=Choice(UiStrings.Typeface,fonts,Math.Max(0,Array.IndexOf(fonts,style.Font)),
                 n=>ChangeStyle(style with { Font=n==0 ? "" : fonts[n] }));
-            fields.Children.Add(Labeled("Typeface",fontPicker));
-            fields.Children.Add(Toggle("Bold lyrics",style.Bold,on=>ChangeStyle(style with { Bold=on })));
-            fields.Children.Add(Toggle("Show credits when a CCLI number is set",style.ShowCredits,on=>ChangeStyle(style with { ShowCredits=on })));
-            fields.Children.Add(Colour("Text colour",style.TextColor,c=>ChangeStyle(style with { TextColor=c })));
+            fields.Children.Add(Labeled(UiStrings.Typeface,fontPicker));
+            fields.Children.Add(Toggle(UiStrings.BoldLyrics,style.Bold,on=>ChangeStyle(style with { Bold=on })));
+            fields.Children.Add(Toggle(UiStrings.ShowCreditsWhenACCLINumberIsSet,style.ShowCredits,on=>ChangeStyle(style with { ShowCredits=on })));
+            fields.Children.Add(Colour(UiStrings.TextColour,style.TextColor,c=>ChangeStyle(style with { TextColor=c })));
             fields.Children.Add(Pair(
-                Toggle("Outline",style.Outline,on=>ChangeStyle(style with { Outline=on })),
-                Toggle("Shadow",style.Shadow,on=>ChangeStyle(style with { Shadow=on }))));
-            fields.Children.Add(Colour("Outline and shadow colour",style.EdgeColor,c=>ChangeStyle(style with { EdgeColor=c })));
+                Toggle(UiStrings.Outline,style.Outline,on=>ChangeStyle(style with { Outline=on })),
+                Toggle(UiStrings.Shadow,style.Shadow,on=>ChangeStyle(style with { Shadow=on }))));
+            fields.Children.Add(Colour(UiStrings.OutlineAndShadowColour,style.EdgeColor,c=>ChangeStyle(style with { EdgeColor=c })));
             fields.Children.Add(Pair(
-                Adjust("Shadow depth",style.ShadowDepth,0,10,n=>ChangeStyle(style with { ShadowDepth=n })),
-                Adjust("Direction",style.ShadowDirection,0,360,n=>ChangeStyle(style with { ShadowDirection=n }),"°")));
+                Adjust(UiStrings.ShadowDepth,style.ShadowDepth,0,10,n=>ChangeStyle(style with { ShadowDepth=n })),
+                Adjust(UiStrings.Direction,style.ShadowDirection,0,360,n=>ChangeStyle(style with { ShadowDirection=n }),"°")));
         }
 
         async Task ChoosePicture(bool logo)
@@ -161,24 +161,24 @@ public sealed partial class Stage
         }
         void BackgroundPage()
         {
-            fields.Children.Add(Labeled("Background",Choice("Projection background",["Solid colour","Use song sheet background","Custom image"],
+            fields.Children.Add(Labeled(UiStrings.Background,Choice(UiStrings.ProjectionBackground,[UiStrings.SolidColour,UiStrings.UseSongSheetBackground,UiStrings.CustomImage],
                 (int)style.Background,n=>{ ChangeStyle(style with { Background=(Backdrop)n }); Build(tab); })));
-            fields.Children.Add(Colour("Background colour",style.BackgroundColor,c=>ChangeStyle(style with { BackgroundColor=c })));
+            fields.Children.Add(Colour(UiStrings.BackgroundColour,style.BackgroundColor,c=>ChangeStyle(style with { BackgroundColor=c })));
             if (style.Background==Backdrop.Image)
-                fields.Children.Add(TaskButton(style.Picture==null ? "Choose image" : "Change image",()=>ChoosePicture(false),"image-square"));
+                fields.Children.Add(TaskButton(style.Picture==null ? UiStrings.ChooseImage : UiStrings.ChangeImage,()=>ChoosePicture(false),"image-square"));
             if (style.Background!=Backdrop.Solid)
             {
-                fields.Children.Add(Labeled("Image fit",Choice("Image fit",fits,(int)style.Fit,n=>ChangeStyle(style with { Fit=(PictureFit)n }))));
-                fields.Children.Add(Adjust("Darken image",style.Darken,0,100,n=>ChangeStyle(style with { Darken=n }),"%"));
+                fields.Children.Add(Labeled(UiStrings.ImageFit,Choice(UiStrings.ImageFit,fits,(int)style.Fit,n=>ChangeStyle(style with { Fit=(PictureFit)n }))));
+                fields.Children.Add(Adjust(UiStrings.DarkenImage,style.Darken,0,100,n=>ChangeStyle(style with { Darken=n }),"%"));
             }
-            fields.Children.Add(Text("Standby logo",16,bold:true));
-            fields.Children.Add(Explanation("Use the picture button beside Chords while projecting to switch between lyrics and a logo on this device."));
-            var actions=Row(TaskButton(draft.Logo==null ? "Choose logo" : "Change logo",()=>ChoosePicture(true),"image-square"));
+            fields.Children.Add(Text(UiStrings.StandbyLogo,16,bold:true));
+            fields.Children.Add(Explanation(UiStrings.ProjectionPictureHint));
+            var actions=Row(TaskButton(draft.Logo==null ? UiStrings.ChooseLogo : UiStrings.ChangeLogo,()=>ChoosePicture(true),"image-square"));
             if (draft.Logo!=null)
             {
-                actions.Children.Add(Btn("Preview",()=>{ logoPreview=!logoPreview; Refresh(); },light:true));
-                actions.Children.Add(Btn("Remove",()=>{ draft=draft with { Logo=null }; Build(tab); },light:true));
-                fields.Children.Add(Choice("Logo fit",fits,(int)draft.LogoFit,n=>{ draft=draft with { LogoFit=(PictureFit)n }; logoPreview=true; Refresh(); }));
+                actions.Children.Add(Btn(UiStrings.Preview,()=>{ logoPreview=!logoPreview; Refresh(); },light:true));
+                actions.Children.Add(Btn(UiStrings.Remove,()=>{ draft=draft with { Logo=null }; Build(tab); },light:true));
+                fields.Children.Add(Choice(UiStrings.LogoFit,fits,(int)draft.LogoFit,n=>{ draft=draft with { LogoFit=(PictureFit)n }; logoPreview=true; Refresh(); }));
             }
             fields.Children.Add(actions);
         }
@@ -188,32 +188,32 @@ public sealed partial class Stage
             if (Main!=null || TabletDisplay!=null)
             {
                 var monitors=new List<string> { DisplaySettings.NoMonitor,"" };
-                var labels=new List<string> { "None","Automatic • first other screen" };
+                var labels=new List<string> { UiStrings.None,UiStrings.AutomaticFirstOtherScreen };
                 monitors.AddRange(screenList.Select(s=>s.Id));
                 labels.AddRange(screenList.Select(s=>s.Label));
                 if (!monitors.Contains(draft.Monitor))
                 {
                     monitors.Add(draft.Monitor);
-                    labels.Add("Unavailable • "+draft.Monitor);
+                    labels.Add(UiStrings.Unavailable+" • "+draft.Monitor);
                 }
-                fields.Children.Add(Labeled("Project lyrics on",Choice("Projection screen",labels.ToArray(),monitors.IndexOf(draft.Monitor),
+                fields.Children.Add(Labeled(UiStrings.ProjectLyricsOn,Choice(UiStrings.ProjectionScreen,labels.ToArray(),monitors.IndexOf(draft.Monitor),
                     n=>{ draft=draft with { Monitor=monitors[n] }; Refresh(); })));
                 if (screenList.Length==0) fields.Children.Add(Explanation(TabletDisplay!=null
-                    ? "Connect a display by cable or AirPlay. Automatic will start when iPadOS makes the display available."
-                    : "No extended display detected."));
+                    ? UiStrings.ConnectDisplayHint
+                    : UiStrings.NoExtendedDisplayDetected));
             }
             fields.Children.Add(help);
             if (Online) fields.Children.Add(Text(ProjectorStatus,14,"#08786E",true));
-            var number=new TextBox { Text=draft.Ccli, Watermark="Leave blank to hide credits",MaxLength=32 };
-            AutomationProperties.SetName(number,"CCLI licence number");
+            var number=new TextBox { Text=draft.Ccli, Watermark=UiStrings.LeaveBlankToHideCredits,MaxLength=32 };
+            AutomationProperties.SetName(number,UiStrings.CCLILicenceNumber);
             number.TextChanging+=(_,_)=>{ draft=draft with { Ccli=(number.Text??"").Trim().TrimStart('#').Trim() }; Refresh(); };
-            fields.Children.Add(Labeled("CCLI licence number",number));
-            fields.Children.Add(Explanation("Displayed once at the bottom left with the title, author and any copyright notice."));
+            fields.Children.Add(Labeled(UiStrings.CCLILicenceNumber,number));
+            fields.Children.Add(Explanation(UiStrings.CcliFooterHint));
         }
 
-        var reset=Btn("Reset style",null,light:true,icon:"arrows-clockwise");
-        var active=new CheckBox { Content="Custom style for this song",IsChecked=custom };
-        AutomationProperties.SetName(active,"Custom style for this song");
+        var reset=Btn(UiStrings.ResetStyle,null,light:true,icon:"arrows-clockwise");
+        var active=new CheckBox { Content=UiStrings.CustomStyleForThisSong,IsChecked=custom };
+        AutomationProperties.SetName(active,UiStrings.CustomStyleForThisSong);
         reset.Click+=(_,_)=>{ ChangeStyle(new()); Build(tab); };
         active.IsCheckedChanged+=(_,_)=>
         {
@@ -234,7 +234,7 @@ public sealed partial class Stage
             fields.Children.Clear();
             tabs.Children.Clear();
             scroll.Offset=default;
-            string[] names=["Size & layout","Appearance","Background","Output & CCLI"];
+            string[] names=[UiStrings.SizeLayout,UiStrings.Appearance,UiStrings.Background,UiStrings.OutputCCLI];
             for (int i=0;i<names.Length;i++)
             {
                 int index=i;
@@ -259,12 +259,12 @@ public sealed partial class Stage
             if (draft.Ccli.Any(c=>!char.IsAsciiDigit(c)))
             {
                 Build(3);
-                error!.Text="Enter the CCLI number using digits only, or leave it blank.";
+                error!.Text=UiStrings.InvalidCcliNumber;
                 return;
             }
             if (startOnSave && draft.Monitor!=DisplaySettings.NoMonitor && !HasOutput(draft.Monitor))
             {
-                error!.Text="Choose a connected external display.";
+                error!.Text=UiStrings.ChooseAConnectedExternalDisplay;
                 return;
             }
             try { pictures.Save(draft); draft.Save(profile); }
@@ -279,7 +279,7 @@ public sealed partial class Stage
 
         var scopeBox=Scroll(new StackPanel { Spacing=6,Children={caption,active,scope,reset} });
         var details=Layout("Auto,14,*","*",(tabs,0,0),(scroll,2,0));
-        var footer=Row(Btn("Cancel",CloseDialog,light:true),Btn("Save settings",Save,icon:"floppy-disk"));
+        var footer=Row(Btn(UiStrings.Cancel,CloseDialog,light:true),Btn(UiStrings.SaveSettings,Save,icon:"floppy-disk"));
         footer.HorizontalAlignment=HorizontalAlignment.Right;
         footer.Margin=new(0,16,0,0);
         var previewBox=new Border { Padding=new(14),CornerRadius=new(12),Background=Brush.Parse("#F1F6FA") };
@@ -307,7 +307,7 @@ public sealed partial class Stage
         Arrange();
         SizeChanged+=Resize;
         Build(startOnSave ? 3 : 0);
-        Dialog("External display",body,()=>
+        Dialog(UiStrings.ExternalDisplay,body,()=>
         {
             refreshScreenOptions=null;
             SizeChanged-=Resize;
