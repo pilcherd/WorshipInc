@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SharedSongDiffers" xml:space="preserve"><value>Toleo la pamoja ni tofauti na lako.</value></data>
+  <data name="AccessConfirmedNoFilesWritten" xml:space="preserve"><value>Ruhusa imethibitishwa bila kuandika.</value></data>
+  <data name="Add" xml:space="preserve"><value>Ongeza</value></data>
+  <data name="AddANewSongFromTheClipboard" xml:space="preserve"><value>Ongeza wimbo kutoka ubao wa kunakili</value></data>
+  <data name="AddASong" xml:space="preserve"><value>Ongeza wimbo</value></data>
+  <data name="AddLyricLine" xml:space="preserve"><value>Ongeza mstari</value></data>
+  <data name="AddSection" xml:space="preserve"><value>Ongeza sehemu</value></data>
+  <data name="AddSong" xml:space="preserve"><value>Ongeza wimbo</value></data>
+  <data name="PlaylistEmptyHint" xml:space="preserve"><value>Ongeza nyimbo au fungua orodha iliyohifadhiwa.</value></data>
+  <data name="Added" xml:space="preserve"><value>Zimeongezwa</value></data>
+  <data name="AddressAndPortEG1921681851722" xml:space="preserve"><value>Anwani na porti, mf. 192.168.1.8:51722</value></data>
+  <data name="AllSongsWillStayInYourLibrary" xml:space="preserve"><value>Nyimbo zitabaki maktabani.</value></data>
+  <data name="AllowJoin" xml:space="preserve"><value>Ruhusu</value></data>
+  <data name="AllowLocalPublishing" xml:space="preserve"><value>Ruhusu kushiriki ndani</value></data>
+  <data name="AllowThisDeviceToJoinPrompt" xml:space="preserve"><value>Ruhusu kifaa hiki kujiunga?</value></data>
+  <data name="AzurePermissionsNotice" xml:space="preserve"><value>Yeyote mwenye URL hupata ruhusa zake. Tumia SAS ya HTTPS tu bila kufuta. Vitambulisho vitahifadhiwa hapa na nyimbo za pamoja zitapakuliwa.</value></data>
+  <data name="AppDefault" xml:space="preserve"><value>Chaguo-msingi</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Mwonekano</value></data>
+  <data name="Append" xml:space="preserve"><value>Ongeza</value></data>
+  <data name="ApplySequence" xml:space="preserve"><value>Tumia mpangilio</value></data>
+  <data name="CredentialSharingNotice" xml:space="preserve"><value>Wanachama wanaweza kusambaza kitambulisho. Kusitisha kushiriki hakuondoi ruhusa. Ziondoe Azure.</value></data>
+  <data name="ArchiveSharedSong" xml:space="preserve"><value>Hifadhi wimbo wa pamoja</value></data>
+  <data name="Archived" xml:space="preserve"><value>Kumbukumbu</value></data>
+  <data name="ArchivedSongs" xml:space="preserve"><value>Nyimbo za kumbukumbu</value></data>
+  <data name="ArchivedHiddenFromTheMainLibrary" xml:space="preserve"><value>Kumbukumbu • Imefichwa maktabani</value></data>
+  <data name="AskNextTime" xml:space="preserve"><value>Uliza tena</value></data>
+  <data name="Author" xml:space="preserve"><value>Mwandishi</value></data>
+  <data name="AutoFontSize" xml:space="preserve"><value>Ukubwa otomatiki</value></data>
+  <data name="AutomaticApprovalsAndLocalLibraryChoices" xml:space="preserve"><value>Idhini na maktaba ya kifaa</value></data>
+  <data name="AutomaticFirstOtherScreen" xml:space="preserve"><value>Otomatiki • Skrini nyingine ya kwanza</value></data>
+  <data name="AzureSASSettings" xml:space="preserve"><value>Mipangilio ya Azure SAS</value></data>
+  <data name="AzureLibrary" xml:space="preserve"><value>Maktaba ya Azure</value></data>
+  <data name="Back" xml:space="preserve"><value>Rudi</value></data>
+  <data name="BackToSettings" xml:space="preserve"><value>Rudi kwenye mipangilio</value></data>
+  <data name="Background" xml:space="preserve"><value>Mandharinyuma</value></data>
+  <data name="BackgroundColour" xml:space="preserve"><value>Rangi ya mandharinyuma</value></data>
+  <data name="BoldLyrics" xml:space="preserve"><value>Maneno mazito</value></data>
+  <data name="Bottom" xml:space="preserve"><value>Chini</value></data>
+  <data name="Bridge" xml:space="preserve"><value>Daraja</value></data>
+  <data name="BrowseSongs" xml:space="preserve"><value>Angalia nyimbo</value></data>
+  <data name="Browsing" xml:space="preserve"><value>Unavinjari</value></data>
+  <data name="CCLILicenceNumber" xml:space="preserve"><value>Nambari ya leseni CCLI</value></data>
+  <data name="CurrentSongHeading" xml:space="preserve"><value>WIMBO WA SASA</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ghairi</value></data>
+  <data name="CancelEdit" xml:space="preserve"><value>Ghairi uhariri</value></data>
+  <data name="Capo" xml:space="preserve"><value>Kapo</value></data>
+  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Anwani ya Central (https://…)</value></data>
+  <data name="Centre" xml:space="preserve"><value>Katikati</value></data>
+  <data name="ChangeImage" xml:space="preserve"><value>Badili picha</value></data>
+  <data name="ChangeLogo" xml:space="preserve"><value>Badili nembo</value></data>
+  <data name="ChangeSection" xml:space="preserve"><value>Badili sehemu</value></data>
+  <data name="CheckWindowsFirewall" xml:space="preserve"><value>Kagua Windows Firewall</value></data>
+  <data name="CheckAccessForLocalPublishing" xml:space="preserve"><value>Kagua ufikiaji wa mtandao wa ndani</value></data>
+  <data name="CheckThatWiFiOrEthernetIsConnected" xml:space="preserve"><value>Kagua Wi-Fi au Ethernet.</value></data>
+  <data name="AzurePolicyHint" xml:space="preserve"><value>Mhariri asifute, mwanamuziki asome tu.</value></data>
+  <data name="CheckingAccessWithoutWritingAnySongs" xml:space="preserve"><value>Inakagua bila kuandika…</value></data>
+  <data name="ChooseABackground" xml:space="preserve"><value>Chagua picha</value></data>
+  <data name="ChooseAConnectedExternalDisplay" xml:space="preserve"><value>Chagua skrini iliyounganishwa.</value></data>
+  <data name="ChooseAProjectionImage" xml:space="preserve"><value>Chagua picha</value></data>
+  <data name="ChooseAValidJPEGOrPNGImage" xml:space="preserve"><value>Chagua JPEG au PNG halali.</value></data>
+  <data name="ChooseImage" xml:space="preserve"><value>Chagua picha</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Chagua nembo</value></data>
+  <data name="ChooseSongKey" xml:space="preserve"><value>Chagua toni</value></data>
+  <data name="PublishSettingsHint" xml:space="preserve"><value>Chagua cha kushiriki. Nyimbo na orodha binafsi hubaki hapa.</value></data>
+  <data name="Chord" xml:space="preserve"><value>Kodi</value></data>
+  <data name="ChordName" xml:space="preserve"><value>Jina la kodi</value></data>
+  <data name="ChordProSource" xml:space="preserve"><value>Chanzo cha ChordPro</value></data>
+  <data name="Chords" xml:space="preserve"><value>Kodi</value></data>
+  <data name="Chorus" xml:space="preserve"><value>Kiitikio</value></data>
+  <data name="Clear" xml:space="preserve"><value>Futa</value></data>
+  <data name="ClearPlaylist" xml:space="preserve"><value>Futa orodha</value></data>
+  <data name="ClearSequence" xml:space="preserve"><value>Futa mpangilio</value></data>
+  <data name="ClearThePlaylistPrompt" xml:space="preserve"><value>Futa orodha?</value></data>
+  <data name="Close" xml:space="preserve"><value>Funga</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Mgongano</value></data>
+  <data name="ConnectDisplayHint" xml:space="preserve"><value>Unganisha kwa kebo au AirPlay. Otomatiki itaanza ikigunduliwa.</value></data>
+  <data name="ConnectAndSync" xml:space="preserve"><value>Unganisha na usawazishe</value></data>
+  <data name="ConnectedLibraryFormat" xml:space="preserve"><value>Imeunganishwa na {0}. URL zimefichwa. Ingiza zote tena ili kuzihifadhi.</value></data>
+  <data name="ConnectingLocalLibrary" xml:space="preserve"><value>Inaunganisha maktaba…</value></data>
+  <data name="ConnectingToFormat" xml:space="preserve"><value>Inaunganisha na {0}…</value></data>
+  <data name="ControlProjector" xml:space="preserve"><value>Dhibiti projekta</value></data>
+  <data name="Copyright" xml:space="preserve"><value>Hakimiliki</value></data>
+  <data name="CouldNotOpenTheLibrary" xml:space="preserve"><value>Imeshindwa kufungua maktaba.</value></data>
+  <data name="PublisherUnreachableFormat" xml:space="preserve"><value>Imeshindwa kuunganisha kwa {0} ({1}). Kagua anwani ya Wi-Fi na porti ya mwenyeji.</value></data>
+  <data name="CouldNotSavePlayHistoryRetrying" xml:space="preserve"><value>Historia haikuhifadhiwa. Inajaribu tena…</value></data>
+  <data name="CreateDraft" xml:space="preserve"><value>Unda rasimu</value></data>
+  <data name="CreatePrivateCopy" xml:space="preserve"><value>Unda nakala binafsi</value></data>
+  <data name="CreditFontSize" xml:space="preserve"><value>Ukubwa wa sifa</value></data>
+  <data name="CurrentPlaylist" xml:space="preserve"><value>Orodha ya sasa</value></data>
+  <data name="CustomImage" xml:space="preserve"><value>Picha maalum</value></data>
+  <data name="CustomStyleForThisSong" xml:space="preserve"><value>Mtindo wa wimbo huu</value></data>
+  <data name="DisplayHeading" xml:space="preserve"><value>SKRINI</value></data>
+  <data name="DarkenImage" xml:space="preserve"><value>Tia giza picha</value></data>
+  <data name="DefaultForSongsWithoutAnOverride" xml:space="preserve"><value>Mtindo chaguo-msingi.</value></data>
+  <data name="DeletePlaylist" xml:space="preserve"><value>Futa orodha</value></data>
+  <data name="DeleteSavedPlaylistPrompt" xml:space="preserve"><value>Futa orodha iliyohifadhiwa?</value></data>
+  <data name="DeletePlaylistFormat" xml:space="preserve"><value>Futa “{0}”? {1} Nyimbo na orodha ya sasa zitabaki.</value></data>
+  <data name="Deny" xml:space="preserve"><value>Kataa</value></data>
+  <data name="DeviceLanguage" xml:space="preserve"><value>Lugha ya kifaa</value></data>
+  <data name="DeviceName" xml:space="preserve"><value>Jina la kifaa</value></data>
+  <data name="Direction" xml:space="preserve"><value>Mwelekeo</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Tenganisha</value></data>
+  <data name="DisconnectBeforeChangingContainers" xml:space="preserve"><value>Tenganisha kabla ya kubadili kontena.</value></data>
+  <data name="DisconnectSharedLibraryPrompt" xml:space="preserve"><value>Tenganisha maktaba?</value></data>
+  <data name="CcliFooterHint" xml:space="preserve"><value>Chini kushoto na kichwa, mwandishi na hakimiliki.</value></data>
+  <data name="Done" xml:space="preserve"><value>Tayari</value></data>
+  <data name="DoubleClickSongHint" xml:space="preserve"><value>Bofya mara mbili kuongeza na kuendelea.</value></data>
+  <data name="DownloadOnly" xml:space="preserve"><value>Pakua tu</value></data>
+  <data name="DisconnectLibraryNotice" xml:space="preserve"><value>Nakala zitabaki. Vitambulisho vitaondolewa bila kufuta ruhusa za wengine.</value></data>
+  <data name="ChordEditingHint" xml:space="preserve"><value>Buruta kodi juu ya silabi. Gusa kuhariri au gusa nafasi kuongeza.</value></data>
+  <data name="DragToMoveClickToEdit" xml:space="preserve"><value>Buruta kusogeza • Bofya kuhariri</value></data>
+  <data name="Edit" xml:space="preserve"><value>Hariri</value></data>
+  <data name="EditSequence" xml:space="preserve"><value>Hariri mpangilio</value></data>
+  <data name="EditSharedSongs" xml:space="preserve"><value>Hariri nyimbo za pamoja</value></data>
+  <data name="EditSong" xml:space="preserve"><value>Hariri wimbo</value></data>
+  <data name="Editor" xml:space="preserve"><value>Mhariri</value></data>
+  <data name="EditorSASURLReadListWrite" xml:space="preserve"><value>URL ya SAS ya mhariri • Soma, orodhesha, andika</value></data>
+  <data name="EditorAndMusician" xml:space="preserve"><value>Mhariri na mwanamuziki</value></data>
+  <data name="EditorReadAndUpdateSharedSongs" xml:space="preserve"><value>Mhariri • Soma na hariri nyimbo</value></data>
+  <data name="EnableVerseSelection" xml:space="preserve"><value>Washa uteuzi wa beti</value></data>
+  <data name="PrivatePlaylistNameHint" xml:space="preserve"><value>Tumia jina tofauti kwa nakala binafsi. Orodha ya pamoja itabaki.</value></data>
+  <data name="EnterAddress" xml:space="preserve"><value>Ingiza anwani</value></data>
+  <data name="InvalidCcliNumber" xml:space="preserve"><value>Tarakimu tu au acha wazi.</value></data>
+  <data name="EnterTheAddressAndPortShownInSharing" xml:space="preserve"><value>Ingiza anwani na porti ya kushiriki.</value></data>
+  <data name="ExchangeLocalSongsFormat" xml:space="preserve"><value>Badilishana nyimbo za ndani ({0}) zinazoweza kuhaririwa na kikundi? Bila orodha au nyimbo binafsi au za Azure.</value></data>
+  <data name="ExitFullScreen" xml:space="preserve"><value>Ondoka skrini nzima</value></data>
+  <data name="ExternalDisplay" xml:space="preserve"><value>Skrini ya nje</value></data>
+  <data name="ExtraLineSpacing" xml:space="preserve"><value>Nafasi ya mistari</value></data>
+  <data name="FillAndCrop" xml:space="preserve"><value>Jaza na kata</value></data>
+  <data name="StopSharingBeforeChangingCredentials" xml:space="preserve"><value>Maliza usawazishaji na uache kushiriki kabla ya kubadili vitambulisho.</value></data>
+  <data name="FitInside" xml:space="preserve"><value>Tosheleza</value></data>
+  <data name="Follow" xml:space="preserve"><value>Fuata</value></data>
+  <data name="FollowTheLeadersSongAndSection" xml:space="preserve"><value>Fuata wimbo na sehemu ya kiongozi</value></data>
+  <data name="Following" xml:space="preserve"><value>Unafuata</value></data>
+  <data name="ExternalDisplaySummary" xml:space="preserve"><value>Fonti, mpangilio, rangi, mandharinyuma na CCLI</value></data>
+  <data name="Forget" xml:space="preserve"><value>Sahau</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>Skrini nzima</value></data>
+  <data name="StopSharingNotice" xml:space="preserve"><value>Mabadiliko hapa tu. Vifaa vingine vinabaki na nakala.</value></data>
+  <data name="GeneralBackground" xml:space="preserve"><value>Mandharinyuma ya jumla</value></data>
+  <data name="PrivateSongCopyHint" xml:space="preserve"><value>Tumia kichwa tofauti. Nakala hii ni binafsi hapa tu.</value></data>
+  <data name="GroupDetails" xml:space="preserve"><value>Maelezo ya kikundi</value></data>
+  <data name="HistoryOptions" xml:space="preserve"><value>Historia na chaguo</value></data>
+  <data name="Horizontal" xml:space="preserve"><value>Mlalo</value></data>
+  <data name="HorizontalAlignment" xml:space="preserve"><value>Mlalo</value></data>
+  <data name="AzurePolicyVerified" xml:space="preserve"><value>Nimehakiki ruhusa katika Azure.</value></data>
+  <data name="ConflictResolutionNotice" xml:space="preserve"><value>Kukitokea mgongano, toleo la mwenyeji hutumika. Rasimu yako hubaki binafsi.</value></data>
+  <data name="ImageFit" xml:space="preserve"><value>Ukubwa wa picha</value></data>
+  <data name="Import" xml:space="preserve"><value>Leta</value></data>
+  <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Leta ChordPro au XML ya Worship Inc</value></data>
+  <data name="ImportFromCentral" xml:space="preserve"><value>Leta kutoka Central</value></data>
+  <data name="ImportPersonalCopy" xml:space="preserve"><value>Leta nakala binafsi</value></data>
+  <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Inaleta nyimbo na orodha…</value></data>
+  <data name="Intro" xml:space="preserve"><value>Utangulizi</value></data>
+  <data name="Join" xml:space="preserve"><value>Jiunge</value></data>
+  <data name="JoinAPlaylist" xml:space="preserve"><value>Jiunge na orodha</value></data>
+  <data name="JoinSharedLibraryPrompt" xml:space="preserve"><value>Jiunge na maktaba ya pamoja?</value></data>
+  <data name="Joined" xml:space="preserve"><value>Umejiunga</value></data>
+  <data name="CouldNotRememberDevice" xml:space="preserve"><value>Imejiunga. Kifaa hakikuhifadhiwa.</value></data>
+  <data name="KeepLibraryAccessPrompt" xml:space="preserve"><value>Hifadhi ruhusa na upakue nyimbo? URL iliyohifadhiwa itabadilishwa. Nyimbo binafsi zitabaki binafsi.</value></data>
+  <data name="KeepBoth" xml:space="preserve"><value>Weka zote mbili</value></data>
+  <data name="KeepBothHint" xml:space="preserve"><value>Ukiweka zote mbili rasimu itahifadhiwa kando na orodha itatumia toleo la pamoja.</value></data>
+  <data name="KeepLocally" xml:space="preserve"><value>Weka hapa</value></data>
+  <data name="KeepScreenAwake" xml:space="preserve"><value>Weka skrini ikiwaka</value></data>
+  <data name="PrivatePlaylistHint" xml:space="preserve"><value>Kwenye kifaa hiki tu. Ushiriki wa nyimbo haubadiliki.</value></data>
+  <data name="Key" xml:space="preserve"><value>Toni</value></data>
+  <data name="WrittenKeyHint" xml:space="preserve"><value>Toni iliyoandikwa. Tumia ♭ na ♯ kubadili.</value></data>
+  <data name="Language" xml:space="preserve"><value>Lugha</value></data>
+  <data name="LargerText" xml:space="preserve"><value>Kuza maandishi</value></data>
+  <data name="LastPlayed" xml:space="preserve"><value>Mara ya mwisho</value></data>
+  <data name="LastSync" xml:space="preserve"><value>Usawazishaji wa mwisho</value></data>
+  <data name="LatestFirst" xml:space="preserve"><value>Mpya kwanza</value></data>
+  <data name="Lead" xml:space="preserve"><value>Ongoza</value></data>
+  <data name="Leave" xml:space="preserve"><value>Ondoka</value></data>
+  <data name="LeaveBlankToHideCredits" xml:space="preserve"><value>Acha wazi kuficha sifa</value></data>
+  <data name="LeaveSyncBeforeChangingCredentials" xml:space="preserve"><value>Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.</value></data>
+  <data name="LeaveSyncBeforeDisconnecting" xml:space="preserve"><value>Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.</value></data>
+  <data name="LeaveSyncBeforeSharing" xml:space="preserve"><value>Acha usawazishaji wa ndani kabla ya kubadili ruhusa za Azure.</value></data>
+  <data name="LeaveGroupBeforeChangingPrivacy" xml:space="preserve"><value>Ondoka kubadili faragha au unda nakala binafsi.</value></data>
+  <data name="LeaveTheGroupToOpenAPrivatePlaylist" xml:space="preserve"><value>Ondoka kwenye kikundi kufungua orodha binafsi.</value></data>
+  <data name="Left" xml:space="preserve"><value>Kushoto</value></data>
+  <data name="LibraryOnly" xml:space="preserve"><value>Maktaba tu</value></data>
+  <data name="LibrarySharingModesHint" xml:space="preserve"><value>Maktaba tu huruhusu kuhariri nyimbo za ndani bila orodha. Orodha + maktaba hushiriki pia orodha ya sasa na kusawazisha orodha zilizohifadhiwa. Nyimbo za Azure hazijumuishwi.</value></data>
+  <data name="Line" xml:space="preserve"><value>Mstari</value></data>
+  <data name="Local" xml:space="preserve"><value>Ndani</value></data>
+  <data name="LocalGroup" xml:space="preserve"><value>Kikundi cha ndani</value></data>
+  <data name="LocalLibrary" xml:space="preserve"><value>Maktaba ya ndani</value></data>
+  <data name="LogoFit" xml:space="preserve"><value>Ukubwa wa nembo</value></data>
+  <data name="LogoPreview" xml:space="preserve"><value>Hakiki nembo</value></data>
+  <data name="LookingForNearbyPublishers" xml:space="preserve"><value>Inatafuta vifaa vya karibu…</value></data>
+  <data name="LowerKeyForPlaylist" xml:space="preserve"><value>Shusha toni ya orodha</value></data>
+  <data name="LowerMyCapo" xml:space="preserve"><value>Shusha kapo yangu</value></data>
+  <data name="LyricFontSize" xml:space="preserve"><value>Ukubwa wa maneno</value></data>
+  <data name="Lyrics" xml:space="preserve"><value>Maneno</value></data>
+  <data name="MakePrivateCopy" xml:space="preserve"><value>Unda nakala binafsi</value></data>
+  <data name="ManageLibrary" xml:space="preserve"><value>Dhibiti maktaba</value></data>
+  <data name="MaximumSongTextSize" xml:space="preserve"><value>Ukubwa wa juu wa maandishi</value></data>
+  <data name="Middle" xml:space="preserve"><value>Katikati</value></data>
+  <data name="MinorKeys" xml:space="preserve"><value>Toni ndogo</value></data>
+  <data name="MissingSong" xml:space="preserve"><value>Wimbo haupo</value></data>
+  <data name="MoveChordLeft" xml:space="preserve"><value>Sogeza kodi kushoto</value></data>
+  <data name="MoveChordRight" xml:space="preserve"><value>Sogeza kodi kulia</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Shusha</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Pandisha</value></data>
+  <data name="Musician" xml:space="preserve"><value>Mwanamuziki</value></data>
+  <data name="MusicianSASURLReadAndListOnly" xml:space="preserve"><value>URL ya SAS ya mwanamuziki • Soma na orodhesha tu</value></data>
+  <data name="MusicianDownloadSharedSongs" xml:space="preserve"><value>Mwanamuziki • Pakua nyimbo</value></data>
+  <data name="MusicianReadOnly" xml:space="preserve"><value>Mwanamuziki • Kusoma tu</value></data>
+  <data name="NeverPlayed" xml:space="preserve"><value>Bado haujachezwa</value></data>
+  <data name="NewSong" xml:space="preserve"><value>Wimbo mpya</value></data>
+  <data name="Next" xml:space="preserve"><value>Mbele</value></data>
+  <data name="NextSection" xml:space="preserve"><value>Sehemu inayofuata</value></data>
+  <data name="NextSong" xml:space="preserve"><value>Wimbo unaofuata</value></data>
+  <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Hakuna vifaa vilivyoidhinishwa.</value></data>
+  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Hakuna nyimbo zilizoidhinishwa.</value></data>
+  <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Hakuna skrini ya ziada.</value></data>
+  <data name="NoMatchingSongs" xml:space="preserve"><value>Hakuna matokeo.</value></data>
+  <data name="TakeLeadHint" xml:space="preserve"><value>Hakuna kiongozi. Chukua uongozi.</value></data>
+  <data name="NoProjectorController" xml:space="preserve"><value>Hakuna mdhibiti</value></data>
+  <data name="NoSavedLibraryChoicesYet" xml:space="preserve"><value>Hakuna chaguo lililohifadhiwa.</value></data>
+  <data name="NoSavedPlaylistsYet" xml:space="preserve"><value>Hakuna orodha zilizohifadhiwa.</value></data>
+  <data name="NoDisplayHint" xml:space="preserve"><value>Hakuna skrini hapa. Dhibiti nyingine kwa ikoni ya projekta.</value></data>
+  <data name="NoVersionsHint" xml:space="preserve"><value>Hakuna matoleo. Washa matoleo ya blob katika Azure.</value></data>
+  <data name="None" xml:space="preserve"><value>Hakuna</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Haijaunganishwa</value></data>
+  <data name="NotNow" xml:space="preserve"><value>Si sasa</value></data>
+  <data name="OffList" xml:space="preserve"><value>Nje ya orodha</value></data>
+  <data name="PrivateSongHint" xml:space="preserve"><value>Hapa tu. Usisawazishe au kushiriki.</value></data>
+  <data name="PrivatePlaylistNotice" xml:space="preserve"><value>Hapa tu. Hakuna usawazishaji au uchapishaji. Nyimbo hazibadiliki.</value></data>
+  <data name="OnlyThisSongUsesTheseChanges" xml:space="preserve"><value>Wimbo huu tu.</value></data>
+  <data name="Open" xml:space="preserve"><value>Fungua</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Fungua faili</value></data>
+  <data name="OpenPlaylist" xml:space="preserve"><value>Fungua</value></data>
+  <data name="OpenPlaylistPrompt" xml:space="preserve"><value>Fungua orodha?</value></data>
+  <data name="ReplaceGroupPlaylistFormat" xml:space="preserve"><value>Fungua “{0}” na ubadilishe orodha ya kikundi?</value></data>
+  <data name="ReplacePlaylistFormat" xml:space="preserve"><value>Fungua “{0}” na ubadilishe orodha?</value></data>
+  <data name="OpeningYourSongLibrary" xml:space="preserve"><value>Inafungua maktaba…</value></data>
+  <data name="Other" xml:space="preserve"><value>Nyingine</value></data>
+  <data name="Outline" xml:space="preserve"><value>Mpaka</value></data>
+  <data name="OutlineAndShadowColour" xml:space="preserve"><value>Rangi ya mpaka na kivuli</value></data>
+  <data name="OutputCCLI" xml:space="preserve"><value>Pato na CCLI</value></data>
+  <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Pato la kifaa hiki.</value></data>
+  <data name="Outro" xml:space="preserve"><value>Mwisho</value></data>
+  <data name="PlaylistHeading" xml:space="preserve"><value>ORODHA</value></data>
+  <data name="Password" xml:space="preserve"><value>Nenosiri</value></data>
+  <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Bandika URL kamili ya SAS ya kontena la Azure. Tumia URL tofauti kwa majukumu mawili. Nyimbo binafsi hubaki binafsi hadi uzishiriki.</value></data>
+  <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Bandika maneno, kodi au ChordPro</value></data>
+  <data name="PasteSong" xml:space="preserve"><value>Bandika wimbo</value></data>
+  <data name="Pending" xml:space="preserve"><value>Inasubiri</value></data>
+  <data name="DeviceNameHint" xml:space="preserve"><value>Huonekana mtandaoni ukishiriki au kujiunga.</value></data>
+  <data name="PlayTogether" xml:space="preserve"><value>Cheza pamoja</value></data>
+  <data name="PlayShapesFormat" xml:space="preserve"><value>Maumbo ya {0}</value></data>
+  <data name="PlaylistEditorAccess" xml:space="preserve"><value>Orodha + ruhusa ya mhariri</value></data>
+  <data name="PlaylistLocalLibrary" xml:space="preserve"><value>Orodha + maktaba ya ndani</value></data>
+  <data name="PlaylistMusicianAccess" xml:space="preserve"><value>Orodha + ruhusa ya mwanamuziki</value></data>
+  <data name="PlaylistKey" xml:space="preserve"><value>Toni</value></data>
+  <data name="PlaylistName" xml:space="preserve"><value>Jina la orodha</value></data>
+  <data name="PlaylistOnly" xml:space="preserve"><value>Orodha tu</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Orodha haipatikani.</value></data>
+  <data name="Playlists" xml:space="preserve"><value>Orodha</value></data>
+  <data name="PlaylistContainsPrivateSongs" xml:space="preserve"><value>Orodha zenye nyimbo binafsi hubaki hapa.</value></data>
+  <data name="Plays" xml:space="preserve"><value>Mara</value></data>
+  <data name="PreChorus" xml:space="preserve"><value>Kabla ya kiitikio</value></data>
+  <data name="KeepAwakeHint" xml:space="preserve"><value>Zuia usingizi wa kifaa wakati wa matumizi.</value></data>
+  <data name="Preview" xml:space="preserve"><value>Hakiki</value></data>
+  <data name="Previous" xml:space="preserve"><value>Nyuma</value></data>
+  <data name="PreviousSection" xml:space="preserve"><value>Sehemu iliyopita</value></data>
+  <data name="PreviousSong" xml:space="preserve"><value>Wimbo uliopita</value></data>
+  <data name="Private" xml:space="preserve"><value>Binafsi</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Nakala binafsi</value></data>
+  <data name="PrivateOnly" xml:space="preserve"><value>Binafsi tu</value></data>
+  <data name="PrivatePlaylist" xml:space="preserve"><value>Orodha binafsi</value></data>
+  <data name="CannotPublishPrivatePlaylist" xml:space="preserve"><value>Orodha binafsi. Fungua ya umma au chagua Maktaba tu.</value></data>
+  <data name="PrivateSongTitle" xml:space="preserve"><value>Kichwa binafsi</value></data>
+  <data name="PrivateSongRestriction" xml:space="preserve"><value>Nyimbo binafsi ni za orodha yako tu.</value></data>
+  <data name="ProjectLyricsOn" xml:space="preserve"><value>Onyesha maneno kwenye</value></data>
+  <data name="ProjectWholeSong" xml:space="preserve"><value>Onyesha wimbo mzima</value></data>
+  <data name="ProjectionBackground" xml:space="preserve"><value>Mandharinyuma</value></data>
+  <data name="ProjectionScreen" xml:space="preserve"><value>Skrini ya projekta</value></data>
+  <data name="Projector" xml:space="preserve"><value>Projekta</value></data>
+  <data name="Publish" xml:space="preserve"><value>Shiriki</value></data>
+  <data name="PublishOrJoinALocalGroup" xml:space="preserve"><value>Anzisha au jiunge na kikundi cha karibu</value></data>
+  <data name="PublisherAddress" xml:space="preserve"><value>Anwani ya mwenyeji</value></data>
+  <data name="Publishing" xml:space="preserve"><value>Utangazaji</value></data>
+  <data name="RaiseKeyForPlaylist" xml:space="preserve"><value>Pandisha toni ya orodha</value></data>
+  <data name="RaiseMyCapo" xml:space="preserve"><value>Pandisha kapo yangu</value></data>
+  <data name="ReadOnlyPlaylistHint" xml:space="preserve"><value>Kusoma tu. Badili jina kuhifadhi nakala.</value></data>
+  <data name="ReconnectAzureBeforeSharingLocalSongs" xml:space="preserve"><value>Unganisha tena Azure kabla ya kusawazisha.</value></data>
+  <data name="ReconnectRequired" xml:space="preserve"><value>Unganisha tena</value></data>
+  <data name="ReconnectBeforeSync" xml:space="preserve"><value>Unganisha tena Azure kabla ya kusawazisha.</value></data>
+  <data name="Reconnecting" xml:space="preserve"><value>Inaunganisha tena…</value></data>
+  <data name="RecreateShared" xml:space="preserve"><value>Unda tena ya pamoja</value></data>
+  <data name="Redo" xml:space="preserve"><value>Rudia</value></data>
+  <data name="RefreshStatus" xml:space="preserve"><value>Sasisha hali</value></data>
+  <data name="ReleaseLead" xml:space="preserve"><value>Acha kuongoza</value></data>
+  <data name="ReleaseProjector" xml:space="preserve"><value>Achia projekta</value></data>
+  <data name="RememberMyChoiceForThisPublisher" xml:space="preserve"><value>Kumbuka kwa mwenyeji huyu</value></data>
+  <data name="RememberThisDeviceForThisAccess" xml:space="preserve"><value>Kumbuka kifaa na ruhusa</value></data>
+  <data name="RememberedDevices" xml:space="preserve"><value>Vifaa vilivyohifadhiwa</value></data>
+  <data name="RememberedDevicesHint" xml:space="preserve"><value>Vifaa vilivyohifadhiwa hujiunga vyenyewe. Anwani za kuunganisha mwenyewe.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Ondoa</value></data>
+  <data name="RemoveChord" xml:space="preserve"><value>Ondoa kodi</value></data>
+  <data name="RemoveSong" xml:space="preserve"><value>Ondoa wimbo</value></data>
+  <data name="ReplaceCredentials" xml:space="preserve"><value>Badili vitambulisho</value></data>
+  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Badilisha nakala ya hapa</value></data>
+  <data name="ReplaceShared" xml:space="preserve"><value>Badilisha ya pamoja</value></data>
+  <data name="RequestToJoin" xml:space="preserve"><value>Omba kujiunga</value></data>
+  <data name="ResetStyle" xml:space="preserve"><value>Rejesha mtindo</value></data>
+  <data name="RestoreAsNewVersion" xml:space="preserve"><value>Rejesha kama toleo jipya</value></data>
+  <data name="RestoreSea" xml:space="preserve"><value>Rejesha bahari</value></data>
+  <data name="Retry" xml:space="preserve"><value>Jaribu tena</value></data>
+  <data name="RetryImport" xml:space="preserve"><value>Jaribu kuleta tena</value></data>
+  <data name="RetryingBonjour" xml:space="preserve"><value>Inajaribu Bonjour tena…</value></data>
+  <data name="RetryingDiscovery" xml:space="preserve"><value>Inatafuta tena… Unaweza pia kuingiza anwani.</value></data>
+  <data name="ReviewChanges" xml:space="preserve"><value>Kagua mabadiliko</value></data>
+  <data name="ReviewSongChanges" xml:space="preserve"><value>Kagua mabadiliko ya wimbo</value></data>
+  <data name="Right" xml:space="preserve"><value>Kulia</value></data>
+  <data name="SharingHeading" xml:space="preserve"><value>KUSHIRIKI</value></data>
+  <data name="SampleSlide" xml:space="preserve"><value>Mfano</value></data>
+  <data name="Save" xml:space="preserve"><value>Hifadhi</value></data>
+  <data name="SaveAndAddToPlaylist" xml:space="preserve"><value>Hifadhi na ongeza kwenye orodha</value></data>
+  <data name="SaveAsNew" xml:space="preserve"><value>Hifadhi kama mpya</value></data>
+  <data name="SavePlaylistHint" xml:space="preserve"><value>Hifadhi au badili jina kunakili.</value></data>
+  <data name="SaveName" xml:space="preserve"><value>Hifadhi jina</value></data>
+  <data name="SavePlaylist" xml:space="preserve"><value>Hifadhi orodha</value></data>
+  <data name="SavePrivatelyHint" xml:space="preserve"><value>Hifadhi binafsi bila kuongeza kwenye orodha ya pamoja.</value></data>
+  <data name="SaveSequence" xml:space="preserve"><value>Hifadhi mpangilio</value></data>
+  <data name="SaveSettings" xml:space="preserve"><value>Hifadhi mipangilio</value></data>
+  <data name="SaveShared" xml:space="preserve"><value>Hifadhi kwa wote</value></data>
+  <data name="SaveToLibrary" xml:space="preserve"><value>Hifadhi maktabani</value></data>
+  <data name="SavedPlaylists" xml:space="preserve"><value>Orodha zilizohifadhiwa</value></data>
+  <data name="PrivatePlaylistCopyHint" xml:space="preserve"><value>Nakala binafsi hapa. Orodha ya kikundi bado inashirikiwa.</value></data>
+  <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Hifadhi mpangilio, toni na sehemu.</value></data>
+  <data name="SharedPlaylistNotice" xml:space="preserve"><value>Nyimbo mpya zitashirikiwa na wote kwenye maktaba ya Azure.</value></data>
+  <data name="ScreenMargins" xml:space="preserve"><value>Pambizo</value></data>
+  <data name="Search" xml:space="preserve"><value>Tafuta</value></data>
+  <data name="SearchSongs" xml:space="preserve"><value>Tafuta nyimbo</value></data>
+  <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Tafuta kichwa, maneno au mwandishi</value></data>
+  <data name="Section" xml:space="preserve"><value>Sehemu</value></data>
+  <data name="SectionName" xml:space="preserve"><value>Jina la sehemu</value></data>
+  <data name="Sections" xml:space="preserve"><value>Sehemu</value></data>
+  <data name="SelectADeviceToJoinItsPlaylist" xml:space="preserve"><value>Chagua kifaa ili kujiunga.</value></data>
+  <data name="SelectASectionToProject" xml:space="preserve"><value>Chagua sehemu ya kuonyesha</value></data>
+  <data name="SelectASongOrTapTheChartToProject" xml:space="preserve"><value>Chagua wimbo au gusa ukurasa</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Mpangilio</value></data>
+  <data name="Settings" xml:space="preserve"><value>Mipangilio</value></data>
+  <data name="Shadow" xml:space="preserve"><value>Kivuli</value></data>
+  <data name="ShadowDepth" xml:space="preserve"><value>Kina cha kivuli</value></data>
+  <data name="Share" xml:space="preserve"><value>Shiriki</value></data>
+  <data name="ShareAddedSongsPrompt" xml:space="preserve"><value>Shiriki nyimbo zilizoongezwa?</value></data>
+  <data name="ShareAndSave" xml:space="preserve"><value>Shiriki na uhifadhi</value></data>
+  <data name="ShareAndSync" xml:space="preserve"><value>Shiriki na sawazisha</value></data>
+  <data name="ShareMatchingSongs" xml:space="preserve"><value>Shiriki matokeo</value></data>
+  <data name="SharePersonalSongs" xml:space="preserve"><value>Shiriki nyimbo zangu</value></data>
+  <data name="SharePlaylist" xml:space="preserve"><value>Shiriki orodha</value></data>
+  <data name="SharePlaylistPrompt" xml:space="preserve"><value>Shiriki orodha?</value></data>
+  <data name="ShareSongs" xml:space="preserve"><value>Shiriki nyimbo</value></data>
+  <data name="ShareSongsPrompt" xml:space="preserve"><value>Shiriki nyimbo?</value></data>
+  <data name="ShareLocalLibraryFormat" xml:space="preserve"><value>Shiriki nyimbo ({0}) na orodha kwa muunganisho uliosimbwa? Wanachama wanaweza kuhariri nyimbo, kuhifadhi na kufuta orodha. Bila vya binafsi, vya Azure au orodha zenye nyimbo hizo.</value></data>
+  <data name="ShareAzureSongsFormat" xml:space="preserve"><value>Shiriki nyimbo ({0}) na wote katika {1}? ChordPro na mabadiliko yatasawazishwa. Data nyingine itabaki hapa.</value></data>
+  <data name="ShareAzurePlaylistFormat" xml:space="preserve"><value>Shiriki “{0}” na nyimbo zake kwa wote Azure? Mabadiliko na ufutaji vitasawazishwa.</value></data>
+  <data name="Shared" xml:space="preserve"><value>Imeshirikiwa</value></data>
+  <data name="SharedLibrary" xml:space="preserve"><value>Maktaba ya pamoja</value></data>
+  <data name="SharedSong" xml:space="preserve"><value>Wimbo wa pamoja</value></data>
+  <data name="SharedSongs" xml:space="preserve"><value>Nyimbo zilizoshirikiwa</value></data>
+  <data name="SharedVersion" xml:space="preserve"><value>Toleo la pamoja</value></data>
+  <data name="Sharing" xml:space="preserve"><value>Unashiriki</value></data>
+  <data name="ShowChordsOnMySongSheet" xml:space="preserve"><value>Onyesha kodi kwenye wimbo</value></data>
+  <data name="ShowCreditsWhenACCLINumberIsSet" xml:space="preserve"><value>Onyesha sifa ikiwa CCLI ipo</value></data>
+  <data name="ShowLogo" xml:space="preserve"><value>Onyesha nembo</value></data>
+  <data name="ShowLyrics" xml:space="preserve"><value>Onyesha maneno</value></data>
+  <data name="ShowOrHideChords" xml:space="preserve"><value>Onyesha au ficha kodi</value></data>
+  <data name="ShowSequencePanel" xml:space="preserve"><value>Onyesha mpangilio wa nyimbo zote</value></data>
+  <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Onyesha mpangilio wa nyimbo zote</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Ingia</value></data>
+  <data name="SizeLayout" xml:space="preserve"><value>Ukubwa na mpangilio</value></data>
+  <data name="SmallerText" xml:space="preserve"><value>Punguza maandishi</value></data>
+  <data name="SolidColour" xml:space="preserve"><value>Rangi moja</value></data>
+  <data name="SongBackground" xml:space="preserve"><value>Mandharinyuma ya wimbo</value></data>
+  <data name="SongLibrary" xml:space="preserve"><value>Maktaba ya nyimbo</value></data>
+  <data name="SongResults" xml:space="preserve"><value>Matokeo</value></data>
+  <data name="SongSequence" xml:space="preserve"><value>Mpangilio wa wimbo</value></data>
+  <data name="SongSheet" xml:space="preserve"><value>Ukurasa wa wimbo</value></data>
+  <data name="SongTitle" xml:space="preserve"><value>Kichwa cha wimbo</value></data>
+  <data name="StandbyLogo" xml:space="preserve"><value>Nembo ya kusubiri</value></data>
+  <data name="Steps" xml:space="preserve"><value>Hatua</value></data>
+  <data name="StopFollowingTheLeader" xml:space="preserve"><value>Acha kufuata</value></data>
+  <data name="StopPublishingLibraryAccessFirst" xml:space="preserve"><value>Acha kushiriki ruhusa kwanza.</value></data>
+  <data name="StopSharing" xml:space="preserve"><value>Acha kushiriki</value></data>
+  <data name="Stretch" xml:space="preserve"><value>Nyosha</value></data>
+  <data name="SyncLocalLibrary" xml:space="preserve"><value>Sawazisha maktaba ya ndani</value></data>
+  <data name="SyncLocalLibraryPrompt" xml:space="preserve"><value>Sawazisha maktaba ya ndani?</value></data>
+  <data name="SyncNow" xml:space="preserve"><value>Sawazisha</value></data>
+  <data name="SyncBeforeReadOnly" xml:space="preserve"><value>Sawazisha kabla ya kubadili kwenda kusoma tu.</value></data>
+  <data name="SyncScheduleHint" xml:space="preserve"><value>Husawazisha baada ya kuhariri na kila dakika tano. Nyimbo za live hubaki hadi mwisho.</value></data>
+  <data name="SyncSongs" xml:space="preserve"><value>Sawazisha nyimbo</value></data>
+  <data name="SyncBeforeSavingPlaylist" xml:space="preserve"><value>Sawazisha nyimbo kabla ya kuhifadhi.</value></data>
+  <data name="SyncShareAndReviewSongs" xml:space="preserve"><value>Sawazisha, shiriki na kagua nyimbo</value></data>
+  <data name="SyncingLibrary" xml:space="preserve"><value>Inasawazisha maktaba…</value></data>
+  <data name="Syncing" xml:space="preserve"><value>Inasawazisha…</value></data>
+  <data name="Tag" xml:space="preserve"><value>Marudio</value></data>
+  <data name="TakeControl" xml:space="preserve"><value>Chukua udhibiti</value></data>
+  <data name="TakeLead" xml:space="preserve"><value>Chukua uongozi</value></data>
+  <data name="VerseSelectionRequiresControl" xml:space="preserve"><value>Dhibiti projekta ili kuchagua ubeti</value></data>
+  <data name="TakeTheLeadToChangeThePlaylist" xml:space="preserve"><value>Chukua uongozi kubadilisha orodha.</value></data>
+  <data name="OpenPlaylistRequiresLead" xml:space="preserve"><value>Chukua uongozi kufungua orodha ya kikundi.</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Gusa sehemu kwa mpangilio. Gusa tena kurudia. Acha wazi kwa mpangilio ulioandikwa.</value></data>
+  <data name="TestAccess" xml:space="preserve"><value>Jaribu ufikiaji</value></data>
+  <data name="TextColour" xml:space="preserve"><value>Rangi ya maandishi</value></data>
+  <data name="SongDisplaySummary" xml:space="preserve"><value>Maandishi, kodi, mpangilio na mandharinyuma</value></data>
+  <data name="LibraryChangedNotice" xml:space="preserve"><value>Maktaba imebadilika. Nakili rasimu ya ChordPro na ufungue wimbo tena.</value></data>
+  <data name="ThePlaylistIsEmpty" xml:space="preserve"><value>Orodha ni tupu</value></data>
+  <data name="TheSharedCopyHasChanged" xml:space="preserve"><value>Nakala ya pamoja imebadilika.</value></data>
+  <data name="SharedFileMissing" xml:space="preserve"><value>Faili ya pamoja haipo. Nakala ya hapa iko salama.</value></data>
+  <data name="ReopenSequenceNotice" xml:space="preserve"><value>Wimbo au ruhusa zimebadilika. Fungua mpangilio tena.</value></data>
+  <data name="JoinSettingsHint" xml:space="preserve"><value>Itatumika unapojiunga tena na usawazishaji wa ndani.</value></data>
+  <data name="ForgetDeviceHint" xml:space="preserve"><value>Ruhusa otomatiki. Ukisahau, idhini itahitajika wakati ujao bila kukata muunganisho.</value></data>
+  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Akaunti haina vikundi.</value></data>
+  <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Orodha itafutwa kwa wote. Wimbo utabaki hadi kiongozi aubadilishe.</value></data>
+  <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Itafutwa pia kwenye kikundi cha ndani.</value></data>
+  <data name="PlaylistChangedNotice" xml:space="preserve"><value>Orodha imebadilika. Fungua tena au badili jina.</value></data>
+  <data name="PublicPlaylistHint" xml:space="preserve"><value>Unaweza kushiriki na kusawazisha na kikundi cha ndani.</value></data>
+  <data name="DeleteAzurePlaylistNotice" xml:space="preserve"><value>Itaondolewa kwenye Azure kwa wote.</value></data>
+  <data name="ThisRemovesTheSavedCopyOnThisDevice" xml:space="preserve"><value>Nakala ya hapa itafutwa.</value></data>
+  <data name="BlankDisplayHint" xml:space="preserve"><value>Skrini nyeusi hadi mtu achukue udhibiti na kuchagua wimbo au sehemu. Chagua Hakuna kuzima.</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Muda umeisha</value></data>
+  <data name="Top" xml:space="preserve"><value>Juu</value></data>
+  <data name="AutomaticFontSizeHint" xml:space="preserve"><value>Zima Auto kuchagua ukubwa. Maandishi marefu yatapunguzwa.</value></data>
+  <data name="TypeLyrics" xml:space="preserve"><value>Andika maneno</value></data>
+  <data name="Typeface" xml:space="preserve"><value>Fonti</value></data>
+  <data name="Unarchive" xml:space="preserve"><value>Toa kumbukumbuni</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Haipatikani</value></data>
+  <data name="Undo" xml:space="preserve"><value>Tendua</value></data>
+  <data name="Unfollow" xml:space="preserve"><value>Acha kufuata</value></data>
+  <data name="UnsavedPlaylistWarning" xml:space="preserve"><value>Mabadiliko yasiyohifadhiwa yatapotea.</value></data>
+  <data name="UpdatePublisherForProjection" xml:space="preserve"><value>Sasisha programu ya mwenyeji kudhibiti projekta.</value></data>
+  <data name="UpdatePublisherForEditing" xml:space="preserve"><value>Sasisha programu ya mwenyeji kuhariri orodha.</value></data>
+  <data name="Updated" xml:space="preserve"><value>Zimesasishwa</value></data>
+  <data name="UseGeneral" xml:space="preserve"><value>Tumia chaguo-msingi</value></data>
+  <data name="UseShared" xml:space="preserve"><value>Tumia ya pamoja</value></data>
+  <data name="UseSongSheetBackground" xml:space="preserve"><value>Mandharinyuma ya wimbo</value></data>
+  <data name="ProjectionPictureHint" xml:space="preserve"><value>Tumia kitufe cha picha kubadili kati ya maneno na nembo.</value></data>
+  <data name="UseWrittenOrder" xml:space="preserve"><value>Mpangilio ulioandikwa</value></data>
+  <data name="Username" xml:space="preserve"><value>Jina la mtumiaji</value></data>
+  <data name="Verse" xml:space="preserve"><value>Ubeti</value></data>
+  <data name="VersionHistory" xml:space="preserve"><value>Historia ya matoleo</value></data>
+  <data name="Vertical" xml:space="preserve"><value>Wima</value></data>
+  <data name="VerticalAlignment" xml:space="preserve"><value>Wima</value></data>
+  <data name="View" xml:space="preserve"><value>Angalia</value></data>
+  <data name="VisualEditor" xml:space="preserve"><value>Kihariri cha kuona</value></data>
+  <data name="WaitBeforeChangingCredentials" xml:space="preserve"><value>Subiri usawazishaji ukamilike.</value></data>
+  <data name="WaitingForLAN" xml:space="preserve"><value>Inasubiri LAN…</value></data>
+  <data name="WaitingForALocalNetwork" xml:space="preserve"><value>Inasubiri mtandao wa ndani…</value></data>
+  <data name="WaitingForApprovalFormat" xml:space="preserve"><value>Inasubiri idhini ya {0}…</value></data>
+  <data name="WaitingToSync" xml:space="preserve"><value>Inasubiri usawazishaji</value></data>
+  <data name="WhenIJoin" xml:space="preserve"><value>Ninapojiunga</value></data>
+  <data name="WhenIPublish" xml:space="preserve"><value>Ninaposhiriki</value></data>
+  <data name="FirewallWarning" xml:space="preserve"><value>Firewall inaweza kuzuia miunganisho. Kagua Mipangilio → Windows Firewall.</value></data>
+  <data name="Working" xml:space="preserve"><value>Inachakata…</value></data>
+  <data name="WrittenOrder" xml:space="preserve"><value>Mpangilio ulioandikwa</value></data>
+  <data name="YouControlTheProjector" xml:space="preserve"><value>Unadhibiti projekta</value></data>
+  <data name="YourNameInSongHistoryOptional" xml:space="preserve"><value>Jina katika historia (si lazima)</value></data>
+  <data name="YourNameInVersionHistory" xml:space="preserve"><value>Jina katika historia (si lazima)</value></data>
+  <data name="YourVersion" xml:space="preserve"><value>Toleo lako</value></data>
+  <data name="AutomaticFollowHint" xml:space="preserve"><value>Utamfuata kiongozi mpya kiotomatiki</value></data>
+  <data name="YoureLeading" xml:space="preserve"><value>Unaongoza</value></data>
+  <data name="EGDavidsIPad" xml:space="preserve"><value>Mf. iPad ya David</value></data>
+  <data name="Song" xml:space="preserve"><value>wimbo</value></data>
+  <data name="Songs" xml:space="preserve"><value>nyimbo</value></data>
+  <data name="ThePublisher" xml:space="preserve"><value>mwenyeji</value></data>
+</root>

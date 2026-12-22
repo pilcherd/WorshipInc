@@ -19,18 +19,18 @@ public sealed partial class Stage
             return;
         }
         CloseDialog();
-        var privacy = new CheckBox { Content=Ui.T("Private"), IsChecked=(song??draft)?.IsPrivate==true,
+        var privacy = new CheckBox { Content=UiStrings.Private, IsChecked=(song??draft)?.IsPrivate==true,
             IsVisible=link==null, IsEnabled=!Online || song==null };
-        AutomationProperties.SetName(privacy,Ui.T("Private"));
-        HoverHint.SetTip(privacy,privacy.IsEnabled ? Ui.T("Only on this device. Never sync or publish this song.")
-            : Ui.T("Leave the group to change privacy, or make a private copy."));
+        AutomationProperties.SetName(privacy,UiStrings.Private);
+        HoverHint.SetTip(privacy,privacy.IsEnabled ? UiStrings.PrivateSongHint
+            : UiStrings.LeaveGroupBeforeChangingPrivacy);
         var summary=song==null ? null : Text(PlaySummary(song.Id),13,"#536C84");
         var editor = new SongEditor(song?.Source, CloseDialog, (source,add) =>
         {
             if (song!=null && library.Songs.TryGetValue(song.Id,out var latest) && latest.Source!=song.Source)
-                throw new InvalidOperationException(Ui.T("The library changed. Copy your ChordPro draft and reopen this song."));
+                throw new InvalidOperationException(UiStrings.LibraryChangedNotice);
             var chart = new Song(song?.Id ?? Guid.NewGuid(),source) { IsPrivate=privacy.IsChecked==true };
-            if (add && Online && chart.IsPrivate) throw new InvalidOperationException(Ui.T("Save privately without adding to the shared playlist."));
+            if (add && Online && chart.IsPrivate) throw new InvalidOperationException(UiStrings.SavePrivatelyHint);
             SaveChart(chart,fromEditor:true);
             CloseDialog();
             if (add) ModifyPlaylist(PlaylistAction.Add,chart);
@@ -53,7 +53,6 @@ public sealed partial class Stage
     private sealed class SongEditor : Grid
     {
         private const string Template = "{title: }\n{author: }\n{copyright: }\n{key: C}\n\n{start_of_verse: Verse 1}\n\n{end_of_verse}\n\n{start_of_chorus: Chorus}\n\n{end_of_chorus}";
-        private static readonly string[] Kinds = ["Verse","Chorus","Pre-Chorus","Bridge","Intro","Tag","Outro","Other"];
         private readonly List<string> lines = [];
         private readonly string newline;
         private readonly Stack<string> undo = new(), redo = new();
@@ -61,8 +60,8 @@ public sealed partial class Stage
         private readonly Border metadata = new();
         private readonly ScrollViewer page = new();
         private readonly TextBox source = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, FontSize = 16 };
-        private readonly TextBlock hint = Text(Ui.T("Drag a chord above a syllable. Tap a chord to edit it or a gap above the words to add one."),14,"#405A73");
-        private readonly TextBox chord = new() { Watermark = Ui.T("Chord"), Width = 105, FontSize = 17 };
+        private readonly TextBlock hint = Text(UiStrings.ChordEditingHint,14,"#405A73");
+        private readonly TextBox chord = new() { Watermark = UiStrings.Chord, Width = 105, FontSize = 17 };
         private readonly StackPanel editing;
         private readonly Border bar = new();
         private readonly TextBlock problem = Text("",14,"#AE1220");
@@ -88,13 +87,13 @@ public sealed partial class Stage
             CheckBox privacy,bool canAdd,bool online,string? draft,TextBlock? info,bool showSequence)
         {
             newline = (initial??draft)?.Contains("\r\n") == true ? "\r\n" : "\n";
-            back = Icon("arrow-u-up-left",Ui.T("Undo"),()=>Restore(undo,redo));
-            forward = Icon("arrow-u-up-right",Ui.T("Redo"),()=>Restore(redo,undo));
+            back = Icon("arrow-u-up-left",UiStrings.Undo,()=>Restore(undo,redo));
+            forward = Icon("arrow-u-up-right",UiStrings.Redo,()=>Restore(redo,undo));
             mode = Btn("ChordPro",() => { raw = !raw; Render(); },light:true);
-            section = Btn(Ui.T("Section"),null,Ui.T("Add section"),icon:"plus");
+            section = Btn(UiStrings.Section,null,UiStrings.AddSection,icon:"plus");
             Menu(section,AddSection);
             var tools = Row(privacy,back,forward,section,mode);
-            var title = Text(initial == null ? Ui.T("New song") : Ui.T("Edit song"),22,bold:true);
+            var title = Text(initial == null ? UiStrings.NewSong : UiStrings.EditSong,22,bold:true);
             var header = Layout("Auto,Auto,Auto","*,Auto",(title,0,0),(metadata,0,0),(tools,0,1));
             if (info!=null)
             {
@@ -105,10 +104,10 @@ public sealed partial class Stage
             }
             metadata.Margin = new(0,0,12,0);
             header.Margin = new(0,0,0,8);
-            var exit = Row(Btn(Ui.T("Cancel edit"),cancel,light:true),Btn(shared?Ui.T("Save shared"):Ui.T("Save"),()=>Save(false),Ui.T("Save to library"),icon:"floppy-disk"));
+            var exit = Row(Btn(UiStrings.CancelEdit,cancel,light:true),Btn(shared?UiStrings.SaveShared:UiStrings.Save,()=>Save(false),UiStrings.SaveToLibrary,icon:"floppy-disk"));
             if (initial == null && canAdd)
             {
-                var add = Btn(Ui.T("Save and add to playlist"),()=>Save(true));
+                var add = Btn(UiStrings.SaveAndAddToPlaylist,()=>Save(true));
                 add.IsEnabled=!online || privacy.IsChecked!=true;
                 privacy.IsCheckedChanged += (_,_)=>add.IsEnabled=!online || privacy.IsChecked!=true;
                 exit.Children.Add(add);
@@ -119,10 +118,10 @@ public sealed partial class Stage
                 catch (Exception ex) { problem.Text = ex.Message; }
             }
 
-            AutomationProperties.SetName(chord,Ui.T("Chord name"));
-            editing = Row(Text(Ui.T("Chord"),15,bold:true),chord,Icon("arrow-left",Ui.T("Move chord left"),()=>selection?.Nudge(-1)),
-                Icon("arrow-right",Ui.T("Move chord right"),()=>selection?.Nudge(1)),
-                Icon("trash",Ui.T("Remove chord"),()=>selection?.RemoveChord()),Btn(Ui.T("Done"),()=>Select(null),icon:"check"));
+            AutomationProperties.SetName(chord,UiStrings.ChordName);
+            editing = Row(Text(UiStrings.Chord,15,bold:true),chord,Icon("arrow-left",UiStrings.MoveChordLeft,()=>selection?.Nudge(-1)),
+                Icon("arrow-right",UiStrings.MoveChordRight,()=>selection?.Nudge(1)),
+                Icon("trash",UiStrings.RemoveChord,()=>selection?.RemoveChord()),Btn(UiStrings.Done,()=>Select(null),icon:"check"));
             chord.TextChanging += (_,_) =>
             {
                 if (settingChord || selection == null) return;
@@ -142,7 +141,7 @@ public sealed partial class Stage
             Children.Add(grid);
             if (showSequence)
             {
-                tools.Children.Insert(4,Btn(Ui.T("Sequence"),()=>
+                tools.Children.Insert(4,Btn(UiStrings.Sequence,()=>
                 {
                     try
                     {
@@ -152,7 +151,7 @@ public sealed partial class Stage
                             cancelSequence=null;
                             grid.IsVisible=true;
                         }
-                        var form=SequenceForm(ContentText,Ui.T("Apply sequence"),updated=>
+                        var form=SequenceForm(ContentText,UiStrings.ApplySequence,updated=>
                         {
                             if (updated!=ContentText) { Remember(); Read(updated); }
                             Back();
@@ -165,7 +164,7 @@ public sealed partial class Stage
                     catch (InvalidDataException ex) { problem.Text=ex.Message; }
                 },light:true,icon:"playlists"));
             }
-            AutomationProperties.SetName(source,Ui.T("ChordPro source"));
+            AutomationProperties.SetName(source,UiStrings.ChordProSource);
             source.TextChanging += (_,_) =>
             {
                 if (!raw || loading) return;
@@ -263,9 +262,16 @@ public sealed partial class Stage
         private static void Menu(Button trigger, Action<string> choose)
         {
             var menu = new ContextMenu();
-            foreach (string kind in Kinds)
+            (string Kind, string Label)[] sections =
+            [
+                ("Verse", UiStrings.Verse), ("Chorus", UiStrings.Chorus),
+                ("Pre-Chorus", UiStrings.PreChorus), ("Bridge", UiStrings.Bridge),
+                ("Intro", UiStrings.Intro), ("Tag", UiStrings.Tag),
+                ("Outro", UiStrings.Outro), ("Other", UiStrings.Other)
+            ];
+            foreach (var (kind, label) in sections)
             {
-                var item = new MenuItem { Header = Ui.T(kind) };
+                var item = new MenuItem { Header = label };
                 item.Click += (_,_) => choose(kind);
                 menu.Items.Add(item);
             }
@@ -356,7 +362,7 @@ public sealed partial class Stage
                 string tag = Directive(lines[pos]).Tag;
                 lines[pos] = "{" + (tag.Length > 0 ? tag : slots[i]) + ": " + value + "}";
             }
-            var title = Field(Value(0),Ui.T("Song title"),s=>Set(0,s));
+            var title = Field(Value(0),UiStrings.SongTitle,s=>Set(0,s));
             title.FontWeight = FontWeight.Bold;
             title.Margin = new(0,0,8,0);
             // Respect alternate credits in ChordPro files without rewriting the supplied chart.
@@ -367,17 +373,17 @@ public sealed partial class Stage
                 if (fallback<0) fallback=lines.FindLastIndex(s=>Directive(s).Tag is "artist" or "subtitle" or "st");
                 if (fallback>=0) authorName=Directive(lines[fallback]).Value;
             }
-            var author = Field(authorName,Ui.T("Author"),s=>Set(3,s));
+            var author = Field(authorName,UiStrings.Author,s=>Set(3,s));
             author.Margin = new(14,0,0,0);
-            var copyright = Field(Value(1),Ui.T("Copyright"),s=>Set(1,s));
+            var copyright = Field(Value(1),UiStrings.Copyright,s=>Set(1,s));
             copyright.Margin = new(8,0,0,0);
-            HoverHint.SetTip(author,Ui.T("Author"));
-            HoverHint.SetTip(copyright,Ui.T("Copyright"));
-            var key = Field(Value(2),Ui.T("Key"),s=>Set(2,s));
-            HoverHint.SetTip(key,Ui.T("Key of the written chords. Use the playlist ♭ and ♯ buttons to transpose."));
-            var chooseKey = Icon("caret-down",Ui.T("Choose song key"),null);
+            HoverHint.SetTip(author,UiStrings.Author);
+            HoverHint.SetTip(copyright,UiStrings.Copyright);
+            var key = Field(Value(2),UiStrings.Key,s=>Set(2,s));
+            HoverHint.SetTip(key,UiStrings.WrittenKeyHint);
+            var chooseKey = Icon("caret-down",UiStrings.ChooseSongKey,null);
             var keys = new ContextMenu();
-            var minors=new MenuItem { Header=Ui.T("Minor keys") };
+            var minors=new MenuItem { Header=UiStrings.MinorKeys };
             keys.Items.Add(minors);
             foreach (string root in "C Db D Eb E F F# Gb G Ab A Bb B".Split())
             {
@@ -402,7 +408,7 @@ public sealed partial class Stage
             Select(null);
             HistoryButtons();
             metadata.IsVisible = section.IsVisible = bar.IsVisible = !raw;
-            var modeLabel = raw ? Ui.T("Visual editor") : "ChordPro";
+            var modeLabel = raw ? UiStrings.VisualEditor : "ChordPro";
             mode.Content = Caption(raw ? "music-notes" : "code", modeLabel);
             AutomationProperties.SetName(mode,modeLabel);
             body.Children.Clear();
@@ -452,7 +458,7 @@ public sealed partial class Stage
 
         private Control Heading(Block block)
         {
-            var title = Field(block.Label,Ui.T("Section name"),name=>
+            var title = Field(block.Label,UiStrings.SectionName,name=>
             {
                 if (block.Header < 0) return;
                 Remember(block.Header+5);
@@ -461,7 +467,7 @@ public sealed partial class Stage
             title.FontWeight = FontWeight.SemiBold;
             title.Background = Brush.Parse("#F1F4F7");
             title.IsReadOnly = block.Header < 0;
-            var type = Icon("caret-down",Ui.T("Change section"),null);
+            var type = Icon("caret-down",UiStrings.ChangeSection,null);
             Menu(type, kind=>
             {
                 Remember();
@@ -481,7 +487,7 @@ public sealed partial class Stage
                 }
                 Render();
             });
-            var add = Btn(Ui.T("Line"),()=>
+            var add = Btn(UiStrings.Line,()=>
             {
                 Remember();
                 int at = block.End;
@@ -492,7 +498,7 @@ public sealed partial class Stage
                 }
                 lines.Insert(at,"");
                 Render(at);
-            },Ui.T("Add lyric line"),light:true,icon:"plus");
+            },UiStrings.AddLyricLine,light:true,icon:"plus");
             add.Margin = new(8,0,0,0);
             return Layout("Auto","*,Auto,Auto",(title,0,0),(type,0,1),(add,0,2));
         }

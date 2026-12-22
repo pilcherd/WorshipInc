@@ -32,7 +32,9 @@ Open **Settings → Language** to choose English, Spanish, French, Brazilian Por
 
 Each profile remembers its own choice. Switching languages leaves song titles, lyrics, chords, section names, projected words and shared playlists unchanged.
 
-Translations live in [Client/Languages](Client/Languages). Each UTF-8 text file has one English label and its translation per line, separated by a tab. Keep numbered placeholders such as `{0}` and `{1}` in the translation. For a new locale, register its code and native name in `Client/Ui.cs` and add the code to `CFBundleLocalizations` in `iPad/Info.plist`.
+The English labels in [UiStrings.resx](Client/Languages/UiStrings.resx) generate strongly typed properties such as `UiStrings.AddSong` at build time. Use these properties when creating or refreshing controls so language changes take effect immediately. English is the fallback.
+
+Translate the values in [Client/Languages](Client/Languages) using the same keys and numbered placeholders such as `{0}` and `{1}`. For a new locale, add `UiStrings.<code>.resx`, register its code and native name in `Client/Ui.cs` and add the code to `CFBundleLocalizations` in `iPad/Info.plist`.
 
 ## Play and edit
 

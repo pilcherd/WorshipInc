@@ -117,7 +117,7 @@ public sealed partial class Stage
         if (firewall.Registration is {} command)
         {
             panel.Children.Add(Explanation(Environment.ProcessPath!));
-            panel.Children.Add(TaskButton(Ui.T("Allow local publishing"),async ()=>
+            panel.Children.Add(TaskButton(UiStrings.AllowLocalPublishing,async ()=>
             {
                 var original=modal.Child;
                 try
@@ -132,7 +132,7 @@ public sealed partial class Stage
                 }
                 if (original==modal.Child && !disposed) await CheckFirewall();
             }));
-            panel.Children.Add(Btn(Ui.T("Not now"),CloseDialog,light:true));
+            panel.Children.Add(Btn(UiStrings.NotNow,CloseDialog,light:true));
         }
         Dialog("Windows Firewall",panel,maxWidth:510);
     }

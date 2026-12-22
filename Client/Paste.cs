@@ -29,10 +29,10 @@ public sealed partial class Stage
         catch (InvalidDataException ex)
         {
             var input=new TextBox { AcceptsReturn=true, Height=260, TextWrapping=TextWrapping.Wrap,
-                Watermark=Ui.T("Paste lyrics, chords or ChordPro"), Text=text is { Length: <=250_000 } ? text : null };
-            Dialog(Ui.T("Paste song"),new StackPanel { Spacing=12, Children=
+                Watermark=UiStrings.PasteLyricsChordsOrChordPro, Text=text is { Length: <=250_000 } ? text : null };
+            Dialog(UiStrings.PasteSong,new StackPanel { Spacing=12, Children=
             {
-                Explanation(ex.Message), input, Btn(Ui.T("Create draft"),()=>
+                Explanation(ex.Message), input, Btn(UiStrings.CreateDraft,()=>
                 {
                     try { Open(input.Text); }
                     catch (InvalidDataException problem) { Fail(problem); }

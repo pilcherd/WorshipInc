@@ -24,7 +24,7 @@ internal sealed class ProjectionPictures(string profile) : IDisposable
     {
         var files=await storage.OpenFilePickerAsync(new()
         {
-            Title=Ui.T("Choose a projection image"),
+            Title=UiStrings.ChooseAProjectionImage,
             FileTypeFilter=[new("Picture") { Patterns=["*.png","*.jpg","*.jpeg"], AppleUniformTypeIdentifiers=["public.png","public.jpeg"] }]
         });
         if (files.Count==0) return null;

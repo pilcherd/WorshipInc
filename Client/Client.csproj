@@ -6,7 +6,13 @@
     <InternalsVisibleTo Include="Tests" />
     <InternalsVisibleTo Include="iPad" />
     <AvaloniaResource Include="Sea.png" />
-    <EmbeddedResource Include="Languages/*.txt" WithCulture="false" LogicalName="Languages/%(Filename)%(Extension)" />
+    <EmbeddedResource Update="Languages/UiStrings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Worship</StronglyTypedNamespace>
+      <StronglyTypedManifestPrefix>$(RootNamespace).Languages</StronglyTypedManifestPrefix>
+      <StronglyTypedClassName>UiStrings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)UiStrings.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
     <AvaloniaResource Include="worshipinc_icon.ico" />
     <None Update="Phosphor-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Core/Core.csproj" />

@@ -6,11 +6,10 @@ namespace Worship;
 internal static class Ui
 {
     internal static readonly string[] Codes = ["", "en", "es", "fr", "pt-BR", "de", "id", "fil", "sw", "it", "nl", "pl"];
-    internal static string[] Names => [T("Device language"), "English", "Español", "Français", "Português (Brasil)",
+    internal static string[] Names => [UiStrings.DeviceLanguage, "English", "Español", "Français", "Português (Brasil)",
         "Deutsch", "Bahasa Indonesia", "Filipino", "Kiswahili", "Italiano", "Nederlands", "Polski"];
     internal static string Preference { get; private set; } = "";
     internal static string Language { get; private set; } = "en";
-    private static Dictionary<string,string> translations = new();
 
     internal static string Resolve(string culture)
     {
@@ -24,29 +23,11 @@ internal static class Ui
         };
     }
 
-    internal static Dictionary<string,string> Read(string language)
-    {
-        var table = new Dictionary<string,string>(StringComparer.Ordinal);
-        if (language == "en") return table;
-        using var stream = typeof(Ui).Assembly.GetManifestResourceStream($"Languages/{language}.txt");
-        if (stream == null) return table;
-        using var reader = new StreamReader(stream);
-        while (reader.ReadLine() is {} line)
-        {
-            var tab = line.IndexOf('\t');
-            if (tab > 0 && tab < line.Length-1) table.Add(line[..tab],line[(tab+1)..]);
-        }
-        return table;
-    }
-
-    internal static string T(string english) => translations.GetValueOrDefault(english,english);
-
     private static void Apply(string preference)
     {
         Preference = Codes.Contains(preference) ? preference : "";
         var language = Preference.Length == 0 ? Resolve(CultureInfo.CurrentUICulture.Name) : Preference;
-        if (language == Language) return;
-        translations = Read(language);
+        UiStrings.Culture = CultureInfo.GetCultureInfo(language);
         Language = language;
     }
 
@@ -69,7 +50,7 @@ internal static class Ui
 
     internal static string Songs(int count)
     {
-        var noun = count == 1 ? T("song") : T("songs");
+        var noun = count == 1 ? UiStrings.Song : UiStrings.Songs;
         return Language == "sw" ? $"{noun} {count}" : $"{count} {noun}";
     }
 }

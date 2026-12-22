@@ -13,7 +13,15 @@ internal static partial class Program
             Ui.Resolve("fil-PH")=="fil" && Ui.Resolve("tl")=="fil" && Ui.Resolve("ja-JP")=="en",
             "regional language matching and English fallback");
         var before=new Library(path).Last.Items.Select(i=>(i.Song.Id,i.Song.Source,i.Shift)).ToArray();
-        var keys=Ui.Read("es").Keys.ToHashSet();
+        static Dictionary<string,string> ReadCatalog(System.Globalization.CultureInfo culture)
+        {
+            var resources=UiStrings.ResourceManager.GetResourceSet(culture,true,false)
+                ?? throw new InvalidOperationException($"Missing translation resources for {culture.Name}");
+            return resources.Cast<System.Collections.DictionaryEntry>()
+                .ToDictionary(entry=>(string)entry.Key,entry=>(string)entry.Value!);
+        }
+        var english=ReadCatalog(System.Globalization.CultureInfo.InvariantCulture);
+        var keys=english.Keys.ToHashSet();
         Check(keys.Contains("Language"),"embedded translation resources");
         var manifest=Path.Combine(AppContext.BaseDirectory,"../../../../iPad/Info.plist");
         var locales=System.Xml.Linq.XDocument.Load(manifest).Descendants("key")
@@ -23,11 +31,11 @@ internal static partial class Program
         void Select(string code)
         {
             var selector=window.GetVisualDescendants().OfType<ComboBox>().Single(c=>
-                c.IsEffectivelyVisible && AutomationProperties.GetName(c)==Ui.T("Language"));
+                c.IsEffectivelyVisible && AutomationProperties.GetName(c)==UiStrings.Language);
             var scroll=selector.GetVisualAncestors().OfType<ScrollViewer>().First();
             var right=selector.TranslatePoint(new Point(selector.Bounds.Width,0),scroll);
             Check(right.HasValue && right.Value.X<=scroll.Bounds.Width-15 &&
-                !shows(Ui.T("CURRENT SONG")), "settings reserve scrollbar space and omit duplicate song editing");
+                !shows(UiStrings.CurrentSongHeading), "settings reserve scrollbar space and omit duplicate song editing");
             selector.SelectedIndex=Array.IndexOf(Ui.Codes,code);
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
@@ -35,26 +43,26 @@ internal static partial class Program
         click("Settings");
         foreach (var code in Ui.Codes.Skip(2))
         {
-            var catalog=Ui.Read(code);
+            var catalog=ReadCatalog(System.Globalization.CultureInfo.GetCultureInfo(code));
             Check(keys.SetEquals(catalog.Keys) && catalog.Values.All(v=>!string.IsNullOrWhiteSpace(v)),
                 code+" catalog complete");
             foreach (var (key,value) in catalog)
             {
-                if (!key.Contains('{')) continue;
-                var original=System.Text.CompositeFormat.Parse(key);
+                if (!english[key].Contains('{')) continue;
+                var original=System.Text.CompositeFormat.Parse(english[key]);
                 var translated=System.Text.CompositeFormat.Parse(value);
                 Check(original.MinimumArgumentCount==translated.MinimumArgumentCount,code+" format "+key);
             }
             Select(code);
-            Check(Ui.Language==code && shows(catalog["Settings"]) && Ui.T("Unknown label")=="Unknown label",
-                code+" settings refresh and missing-key fallback");
-            click(Ui.T("Close"));
-            click(Ui.T("Edit"));
+            Check(Ui.Language==code && shows(catalog["Settings"]) && UiStrings.Settings==catalog["Settings"],
+                code+" settings refresh and typed translation");
+            click(UiStrings.Close);
+            click(UiStrings.Edit);
             Check(window.GetVisualDescendants().OfType<TextBox>().Any(box=>
-                AutomationProperties.GetName(box)==catalog["Song title"] && box.IsEffectivelyVisible),
+                AutomationProperties.GetName(box)==catalog["SongTitle"] && box.IsEffectivelyVisible),
                 code+" translated visual editor");
-            click(Ui.T("Cancel edit"));
-            click(Ui.T("Settings"));
+            click(UiStrings.CancelEdit);
+            click(UiStrings.Settings);
         }
         Select("es");
         Ui.Load(Path.Combine(path,"other-device"));
@@ -64,6 +72,7 @@ internal static partial class Program
         Select("");
         Check(Ui.Preference=="","restore device language");
         if (Ui.Language!="en") Select("en");
+        Check(UiStrings.Settings=="Settings","English resources restored after switching languages");
         click("Close");
         Check(before.SequenceEqual(new Library(path).Last.Items.Select(i=>(i.Song.Id,i.Song.Source,i.Shift))),
             "changing language preserves playlist songs");
