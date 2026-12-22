@@ -1,0 +1,97 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Windows version (major.minor.patch)
+        required: true
+        default: '1.0.0'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - name: Validate MSI version
+        shell: pwsh
+        run: |
+          if (-not ($env:VERSION -cmatch '\A(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,4})\z') -or
+              [int]$Matches[1] -gt 255 -or [int]$Matches[2] -gt 255 -or [int]$Matches[3] -gt 65535) {
+            throw 'Use a version such as 1.0.0. The maximum MSI version is 255.255.65535.'
+          }
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build WorshipInc.Next.slnx -c Release
+      - run: dotnet run --project Tests -c Release --no-build
+      - name: Build x64 and ARM64 installers
+        shell: pwsh
+        run: |
+          foreach ($arch in 'x64','arm64') {
+            ./Packaging/Windows/Build.ps1 -Architecture $arch -Version $env:VERSION
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Windows-${{ inputs.version }}
+          path: artifacts/WorshipInc-${{ inputs.version }}-*.msi
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Attach both installers and checksums to a new draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          tags=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo "::error::A release or draft already exists for $tag."
+            exit 1
+          fi
+          refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+            echo "::error::Tag $tag already exists. Choose a new version."
+            exit 1
+          fi
+          gh run download "$GITHUB_RUN_ID" --name "Windows-$VERSION"
+          x64="WorshipInc-$VERSION-x64.msi"
+          arm="WorshipInc-$VERSION-arm64.msi"
+          test -s "$x64" && test -s "$arm" || exit 1
+          sha256sum "$x64" "$arm" > SHA256SUMS.txt
+          cat > notes.md <<EOF
+          Download **$x64** for Intel or AMD PCs, or **$arm** for Windows on Arm.
+
+          Both installers include the .NET runtime. They are unsigned, so Windows may show a warning.
+
+          Built from commit $GITHUB_SHA.
+          EOF
+          gh release create "$tag" --draft --target "$GITHUB_SHA" \
+            --title "Worship Inc $VERSION for Windows" --notes-file notes.md \
+            "$x64" "$arm" SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
