@@ -417,6 +417,7 @@ internal static partial class Program
         bool Shows(string text) => window.GetVisualDescendants().OfType<TextBlock>().Any(t=>t.Text==text);
         window.Show();
         Check(window.Icon != null,"desktop window loads the original Worship Inc icon");
+        CheckLanguages(path,window,Click,Shows);
         Capture("stage");
         Check(!Find<Button>("Enable verse selection").IsEffectivelyEnabled &&
             !Buttons().Any(b=>AutomationProperties.GetName(b)=="Next section"),

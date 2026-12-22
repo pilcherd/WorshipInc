@@ -26,6 +26,14 @@ The main Windows profile looks for `%LOCALAPPDATA%\WorshipInc\Database\SongDatab
 
 The new app stores its own files under the platform's local application data directory in `WorshipInc.Next`. Each song has a UTF-8 `Songs/<id>.cho` file. The playlist, current selection, section, transpositions and chord visibility live in `playlist.json`. Back up the whole folder while the app is closed. Backgrounds are local copies. The guest profile has a separate subfolder, skips migration and starts with sample songs. Devices without old data also get sample songs.
 
+## Interface language
+
+Open **Settings → Language** to choose English, Spanish, French, Brazilian Portuguese, German, Indonesian, Filipino, Swahili, Italian, Dutch or Polish. Choose **Device language** to follow the operating system. Unsupported languages and missing labels fall back to English.
+
+Each profile remembers its own choice. Switching languages leaves song titles, lyrics, chords, section names, projected words and shared playlists unchanged.
+
+Translations live in [Client/Languages](Client/Languages). Each UTF-8 text file has one English label and its translation per line, separated by a tab. Keep numbered placeholders such as `{0}` and `{1}` in the translation. For a new locale, register its code and native name in `Client/Ui.cs` and add the code to `CFBundleLocalizations` in `iPad/Info.plist`.
+
 ## Play and edit
 
 - On Windows and iPad, enable **Keep screen awake** in the **Display** section of **Settings**. It defaults to off and is remembered locally for each profile. While the operator window is active, Windows uses the same display and system requests as PowerToys Awake. PowerToys does not need to be installed. On iPad, the active operator scene temporarily disables the idle timer. Switching apps, minimizing or closing Worship Inc restores normal idle behavior. You can still lock the device or put it to sleep manually.
