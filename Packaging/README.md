@@ -6,7 +6,36 @@
 
 To prepare a release, open [Windows release](https://github.com/pilcherd/WorshipInc/actions/workflows/windows-release.yml), select **Run workflow** on **main**, and enter a version such as `1.0.0` without a leading `v`. The workflow tests the selected commit and builds both Windows installers with that exact version.
 
-Open **Releases** to review the draft for the selected version. It includes two unsigned EXE installers, one for x64 and one for ARM64. The release notes include their SHA-256 checksums. The workflow stops if the tag or release already exists. Publishing is a separate manual step.
+Open **Releases** to review the draft for the selected version. It includes two signed EXE installers, one for x64 and one for ARM64. The release notes include their SHA-256 checksums. The workflow stops before signing if the tag or release already exists. Publishing is a separate manual step.
+
+### Configure Windows release signing once
+
+1. In GitHub repository **Settings → Environments**, create `windows-signing`. Restrict deployments to the selected branch `main`. Require a reviewer if available. Only trusted release workflows should use this environment.
+2. Use a dedicated Microsoft Entra app registration with a service principal. In the app's **Certificates & secrets → Federated credentials**, add an **Other issuer** credential with the exact values below. This repository uses GitHub's immutable subject format. A subject without the numeric IDs will fail.
+
+   | Field | Value |
+   | --- | --- |
+   | Issuer | `https://token.actions.githubusercontent.com` |
+   | Subject | `repo:pilcherd@25464172/WorshipInc@1504621780:environment:windows-signing` |
+   | Audience | `api://AzureADTokenExchange` |
+
+3. In Azure, open the Artifact Signing account's **Public Trust** certificate profile. In **Access control (IAM)** grant the app's service principal **Artifact Signing Certificate Profile Signer** at that profile's scope. The workflow uses short-lived GitHub OIDC authentication through Azure CLI. It does not need a client secret, private key or PFX file.
+4. Set these values in the GitHub `windows-signing` environment.
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | Secret | `AZURE_CLIENT_ID` | Application (client) ID from the Entra registration |
+   | Secret | `AZURE_TENANT_ID` | Directory (tenant) ID |
+   | Secret | `AZURE_SUBSCRIPTION_ID` | Subscription ID for the signing account |
+   | Variable | `AZURE_SIGNING_ENDPOINT` | Regional endpoint from the account overview, for example `https://eus.codesigning.azure.net/` |
+   | Variable | `AZURE_SIGNING_ACCOUNT` | Artifact Signing account name |
+   | Variable | `AZURE_SIGNING_PROFILE` | Certificate profile name |
+
+The manual workflow uses Microsoft's ArtifactSigning PowerShell module to sign the published Worship Inc binaries and language assemblies, the MSI, the detached WiX Burn engine and the reassembled installer. It checks the Authenticode signature and timestamp at every stage. A missing setting or failed check stops the release. Allow for 28 signatures per architecture with ten translations.
+
+See [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc), [Azure federation](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect), [Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/how-to-signing-integrations) and [WiX bundle signing](https://docs.firegiant.com/wix/tools/signing/).
+
+### Local unsigned builds
 
 Use PowerShell 7 on Windows with the .NET 10 SDK and the .NET Framework 4.8 targeting pack for the first-run importer. From the repository root run
 

@@ -6,7 +6,7 @@ Worship Inc Next is an Avalonia song library, playlist and presentation app for 
 
 ## Windows installers
 
-Open [Releases](https://github.com/pilcherd/WorshipInc/releases) or a successful [Build and test](https://github.com/pilcherd/WorshipInc/actions/workflows/build.yml) run. Download the installer ending in **-x64.exe** for Intel or AMD, or **-arm64.exe** for Windows on Arm. Run it directly. Both installers include the .NET 10 runtime and add a Start menu shortcut. These builds are unsigned.
+Open [Releases](https://github.com/pilcherd/WorshipInc/releases) and download the installer ending in **-x64.exe** for Intel or AMD, or **-arm64.exe** for Windows on Arm. Run it directly. Both installers include the .NET 10 runtime and add a Start menu shortcut. The Windows release workflow signs both installers. Development builds from [Build and test](https://github.com/pilcherd/WorshipInc/actions/workflows/build.yml) are unsigned.
 
 [Build and signing instructions](Packaging/README.md) cover both Windows installers and the manual [iPad App Store Connect workflow](https://github.com/pilcherd/WorshipInc/actions/workflows/ipad-store.yml).
 
