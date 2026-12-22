@@ -1,5 +1,7 @@
 # Worship Inc Next
 
+![Worship Inc — Play together. Stay in sync. Chord charts, setlists and live lyrics on iPad.](Marketing/GitHub-Banner.png)
+
 Worship Inc Next is an Avalonia song library, playlist and presentation app for worship teams. This repository contains the new app, its tests and its packaging tools. It builds independently of the original Windows client and Central website.
 
 ## Windows installers
