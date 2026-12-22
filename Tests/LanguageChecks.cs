@@ -38,6 +38,7 @@ internal static partial class Program
         Check(locales.SequenceEqual(Ui.Codes.Skip(1)),"iPad and app language lists match");
         void Select(string code)
         {
+            Check(shows("v"+App.BuildVersion),"Settings shows the running build in "+Ui.Language);
             var selector=window.GetVisualDescendants().OfType<ComboBox>().Single(c=>
                 c.IsEffectivelyVisible && AutomationProperties.GetName(c)==UiStrings.Language);
             var scroll=selector.GetVisualAncestors().OfType<ScrollViewer>().First();
@@ -48,6 +49,8 @@ internal static partial class Program
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
         }
+        Check(App.FormatVersion("1.2.34+0123456789abcdef0123456789abcdef01234567")=="1.2.34 (0123456)" &&
+            App.FormatVersion("1.2.34")=="1.2.34","desktop build label preserves package version and shortens Git revision");
         click("Settings");
         foreach (var code in Ui.Codes.Skip(2))
         {

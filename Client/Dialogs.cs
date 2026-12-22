@@ -21,7 +21,7 @@ public sealed partial class Stage
     }
 
     private void Dialog(string title, Control body, Action? cleanup = null, Action? back = null, Control? footer = null,
-        double maxWidth=700, bool scroll=true)
+        double maxWidth=700, bool scroll=true, string? headerNote=null)
     {
         CloseDialog();
         dialogCleanup = cleanup;
@@ -29,7 +29,9 @@ public sealed partial class Stage
         error.TextWrapping = TextWrapping.Wrap;
         Control heading = Text(title,23,bold:true);
         if (back!=null) heading=Row(Icon("arrow-left",UiStrings.BackToSettings,back),heading);
-        var head = Layout("*","*,Auto",(heading,0,0),(Icon("x",UiStrings.Close, CloseDialog),0,1));
+        var close = Icon("x",UiStrings.Close, CloseDialog);
+        var head = Layout("*","*,Auto",(heading,0,0),
+            (headerNote == null ? close : Row(Text(headerNote,13,"#536C84"),close),0,1));
         head.Margin = new(0,0,0,14);
         var content = Layout("Auto,*,Auto,Auto","*",(head,0,0),(scroll ? Scroll(body) : body,1,0),(error,2,0));
         if (footer!=null) { Grid.SetRow(footer,3); content.Children.Add(footer); }
@@ -412,7 +414,7 @@ public sealed partial class Stage
             { Pending: >0 } => UiStrings.Pending+" • "+cloud.Pending,
             _ => UiStrings.SyncShareAndReviewSongs
         },CloudDialog);
-        Dialog(UiStrings.Settings,panel,maxWidth:606);
+        Dialog(UiStrings.Settings,panel,maxWidth:606,headerNote:"v"+App.BuildVersion);
     }
 
     private void SheetSettings()

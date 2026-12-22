@@ -27,6 +27,11 @@ public class AppDelegate : UIApplicationDelegate, IAvaloniaAppDelegate
 
     public override bool FinishedLaunching(UIApplication application,NSDictionary? options)
     {
+        var bundle = NSBundle.MainBundle;
+        if (bundle.ObjectForInfoDictionary("CFBundleShortVersionString") is NSString version &&
+            bundle.ObjectForInfoDictionary("CFBundleVersion") is NSString build)
+            App.BundleVersion = $"{version} ({build})";
+
         // UIKit supplies the two windows in separate scene callbacks. Initialise
         // Avalonia only once, independently of which scene connects first.
         AppBuilder.Configure<App>().UseiOS(this).WithInterFont().SetupWithoutStarting();

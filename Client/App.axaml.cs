@@ -2,11 +2,28 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using System.Reflection;
 
 namespace Worship;
 
 public partial class App : Application
 {
+    internal static string? BundleVersion { get; set; }
+
+    internal static string BuildVersion => BundleVersion ?? FormatVersion(
+        Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? typeof(App).Assembly.GetName().Version!.ToString(3));
+
+    internal static string FormatVersion(string version)
+    {
+        // The desktop SDK appends the source revision to the package version.
+        int separator = version.LastIndexOfAny(['+', '.']);
+        if (separator >= 0 && version.Contains('+') && version.Length - separator == 41 &&
+            version.AsSpan(separator + 1).IndexOfAnyExcept("0123456789abcdefABCDEF") < 0)
+            return version[..separator] + " (" + version.Substring(separator + 1, 7) + ")";
+        return version;
+    }
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     internal static (Size Client, PixelPoint Position) StartupBounds(PixelRect work, double scale, Size frame)
