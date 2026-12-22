@@ -4,6 +4,10 @@
 
 ## Windows
 
+To prepare a release, open [Windows release](https://github.com/pilcherd/WorshipInc/actions/workflows/windows-release.yml), select **Run workflow** on **main**, and enter a version such as `1.0.0` without a leading `v`. The workflow tests the selected commit and builds both Windows installers with that exact version.
+
+Open **Releases** to review the draft for `v1.0.0`. It includes the unsigned x64 and ARM64 MSI files and their SHA-256 checksums. The workflow stops if the tag or release already exists. Publishing is a separate manual step.
+
 Use PowerShell 7 on Windows with the .NET 10 SDK and the .NET Framework 4.8 targeting pack for the first-run importer. From the repository root run
 
 ```powershell
