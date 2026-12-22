@@ -201,6 +201,17 @@ internal static partial class Program
         viewport.SetKeyboard(keyboard);
         Layout();
         Check(Visible(address) && address.IsFocused,"iPad scrolls the focused network address above the keyboard");
+        address.Text="host:1234";
+        address.SelectionStart=0;
+        address.SelectionEnd=4;
+        window.Clipboard!.SetTextAsync("192.168.1.2").GetAwaiter().GetResult();
+        viewport.PasteTarget?.Paste();
+        Layout();
+        Check(address.Text=="192.168.1.2:1234" && address.CaretIndex==11,
+            "tablet paste replaces the selection once and advances the caret");
+        address.IsReadOnly=true;
+        Check(viewport.PasteTarget==null,"tablet paste skips read-only fields");
+        address.IsReadOnly=false;
         var position=stage.TranslatePoint(default,window)!.Value.Y;
         window.MouseWheel(new Point(80,200),new Vector(0,-2));
         Layout();
@@ -224,6 +235,7 @@ internal static partial class Program
         viewport.SetKeyboard(keyboard);
         Layout();
         Check(Visible(low) && low.IsFocused,"iPad keeps the selected lyric visible while editing");
+        Check(viewport.PasteTarget==low,"tablet paste follows focus into the lyric editor");
         var high=lyrics.MinBy(t=>t.TranslatePoint(default,window)!.Value.Y)!;
         high.Focus();
         Layout();

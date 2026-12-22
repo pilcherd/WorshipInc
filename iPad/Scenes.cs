@@ -6,6 +6,21 @@ using ObjCRuntime;
 using UIKit;
 using Worship;
 
+// The keyboard's Paste action travels up UIKit's responder chain from
+// Avalonia's text input responder. Only the operator view handles edits.
+internal sealed class OperatorView : AvaloniaView
+{
+    private TextBox? PasteTarget => (Content as Border)?.Child is TabletViewport viewport
+        ? viewport.PasteTarget : null;
+
+    public override bool CanPerform(Selector action, NSObject? withSender) =>
+        action.Name == "paste:"
+            ? PasteTarget != null && UIPasteboard.General.HasStrings
+            : base.CanPerform(action, withSender);
+
+    public override void Paste(NSObject? sender) => PasteTarget?.Paste();
+}
+
 [Register("WorshipOperatorScene")]
 public sealed class OperatorScene : UIWindowSceneDelegate
 {
@@ -30,7 +45,7 @@ public sealed class OperatorScene : UIWindowSceneDelegate
             UIApplication.SharedApplication.RequestSceneSessionDestruction(session,null,null);
             return;
         }
-        view=new AvaloniaView();
+        view=new OperatorView();
         var controller=new DefaultAvaloniaViewController { View=view };
         view.InitWithController(controller);
         Window=app.Window=new UIWindow(screen) { RootViewController=controller };

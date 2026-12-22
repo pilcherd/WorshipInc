@@ -41,6 +41,11 @@ internal sealed class TabletViewport : Grid
         }, RoutingStrategies.Bubble, true);
     }
 
+    internal TextBox? PasteTarget =>
+        TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox
+            { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, IsReadOnly: false } box
+        && this.IsVisualAncestorOf(box) ? box : null;
+
     // UIKit supplies the keyboard rectangle in operator view coordinates.
     internal void SetKeyboard(Rect frame)
     {
