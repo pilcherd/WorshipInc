@@ -362,7 +362,7 @@ public sealed partial class Stage
         if (!SingleView || TabletDisplay!=null)
             Link("projector-screen",UiStrings.ExternalDisplay,UiStrings.ExternalDisplaySummary,ExternalDisplay);
         else
-            panel.Children.Add(Explanation("To control a projector, join or publish a group and tap the projector on the song sheet. Set up the display on the connected computer."));
+            panel.Children.Add(Explanation(UiStrings.ProjectorSetup));
         Link("music-notes",UiStrings.SongSheet,UiStrings.SongDisplaySummary,SheetSettings);
         if (WindowsAwake!=null || TabletAwake!=null)
         {
@@ -396,7 +396,7 @@ public sealed partial class Stage
         Link("broadcast",UiStrings.Publishing,PublishLabel(PublishingMode),PublishingSettings);
         Link("check",UiStrings.RememberedDevices,UiStrings.AutomaticApprovalsAndLocalLibraryChoices,RememberedDevices);
         if (OperatingSystem.IsWindows() && !SingleView)
-            Link("broadcast","Windows Firewall",UiStrings.CheckAccessForLocalPublishing,async ()=>await CheckFirewall());
+            Link("broadcast",UiStrings.Firewall,UiStrings.CheckAccessForLocalPublishing,async ()=>await CheckFirewall());
         var access = credentialProblem ? UiStrings.ReconnectRequired : keys switch
         {
             { Editor: not null, Reader: not null } => UiStrings.EditorAndMusician,

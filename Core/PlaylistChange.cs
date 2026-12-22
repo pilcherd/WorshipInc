@@ -12,13 +12,13 @@ public record PlaylistChange(PlaylistAction Kind,Guid RowId=default,Song? Song=n
         if (Kind is PlaylistAction.RaiseKey or PlaylistAction.LowerKey)
         {
             if (!isLeader || current.Current?.RowId!=RowId)
-                throw new InvalidDataException("Only the leader can change the current song’s key.");
+                throw new InvalidDataException(GroupWire.LeaderKeyOnly);
             return current.Transpose(Kind==PlaylistAction.RaiseKey ? 1 : -1);
         }
         if (Kind==PlaylistAction.Add)
         {
             if (Song==null || Song.IsPrivate || Song.Id==Guid.Empty || string.IsNullOrWhiteSpace(Song.Source) || items.Length>=1000)
-                throw new InvalidDataException("Cannot add this song to the shared playlist.");
+                throw new InvalidDataException(GroupWire.CannotShareSong);
             var existing=items.FirstOrDefault(e=>e.Song.Id==Song.Id);
             var added=(existing ?? new Entry(Song)) with { RowId=Guid.NewGuid() };
             var result=current with { Items=[..items,added] };
@@ -27,7 +27,7 @@ public record PlaylistChange(PlaylistAction Kind,Guid RowId=default,Song? Song=n
         if (Kind==PlaylistAction.Clear)
             return hasLeader ? current with { Items=[], Index=0, Held=current.Current } : new([]);
         int row=Array.FindIndex(items,e=>e.RowId==RowId);
-        if (row<0 || RowId==Guid.Empty) throw new InvalidDataException("That song is no longer in the playlist.");
+        if (row<0 || RowId==Guid.Empty) throw new InvalidDataException(GroupWire.SongRemoved);
         if (Kind==PlaylistAction.Remove)
         {
             if (row==current.Index && current.Held==null && !hasLeader) return current.Remove();

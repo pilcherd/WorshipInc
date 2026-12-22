@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>song</value></data>
   <data name="Songs" xml:space="preserve"><value>songs</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>the publisher</value></data>
+  <data name="Guest" xml:space="preserve"><value>Guest</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Close the old app and try again.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Picture</value></data>
+  <data name="Screen" xml:space="preserve"><value>Screen</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>To control a projector, join or publish a group and tap the projector on the song sheet. Set up the display on the connected computer.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Morning Light</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Morning light across the water</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Quiet streets begin to sing</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} steps</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Choose up to {0} steps.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} plays</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 play</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows could not keep the screen awake.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} is outside your local network. Check the publisher’s Wi-Fi address and VPN routing. You can still try connecting directly.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Windows Firewall</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>private</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>public</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domain</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Could not check Windows Firewall. Check allowed apps in Windows Security.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Run WorshipInc.exe to set up local publishing.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Connect to Wi-Fi or Ethernet before setting up publishing.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>No additional firewall rule is needed.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows restricts incoming connections. Ask your administrator to allow publishing. You can still join a group.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>A firewall rule blocks this copy of Worship Inc. Review it in Windows Security before publishing.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Allow incoming TCP requests to Worship Inc? Only approve on a trusted network. This rule applies to other networks with the same profile and subnet. Windows will ask for administrator approval. You can join without this rule.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Could not start firewall setup.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows did not add the rule. Check your administrator permissions.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Administrator approval was cancelled. No rule was added.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Could not open the saved credentials or index. Reconnect to the same container.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Could not save the library. Check storage and credentials.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Files skipped because they were unavailable or changing – {0}. Try syncing again.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Conflicting playlists kept as local copies – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Conflicts saved as private copies – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Joined the playlist. Disconnect your current library before joining a different one.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Player {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Nearby device</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>The publisher declined your request.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>The leader or playlist changed. Try again.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Two-way local song sync</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Only the leader can change the current song’s key.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Cannot add this song to the shared playlist.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>That song is no longer in the playlist.</value></data>
 </root>

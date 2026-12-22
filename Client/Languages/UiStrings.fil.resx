@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>awit</value></data>
   <data name="Songs" xml:space="preserve"><value>awit</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>host</value></data>
+  <data name="Guest" xml:space="preserve"><value>Bisita</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Isara ang lumang app at subukang muli.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Larawan</value></data>
+  <data name="Screen" xml:space="preserve"><value>Screen</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Sumali o gumawa ng grupo at i-tap ang projector sa pahina ng kanta. I-set up ang display sa nakakonektang computer.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Liwanag ng umaga</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Liwanag ng umaga sa tubig</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Umaawit ang tahimik na mga lansangan</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} hakbang</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Pumili ng hanggang {0} hakbang.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} pagpatugtog</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 pagpatugtog</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Hindi napanatiling bukas ng Windows ang screen.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>Wala sa lokal na network ang {0}. Suriin ang Wi-Fi address ng host at ruta ng VPN. Puwede pa ring subukang direktang kumonekta.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Windows Firewall</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>pribado</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>pampubliko</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domain</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Hindi masuri ang firewall. Tingnan ang mga pinapayagang app sa Windows Security.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Patakbuhin ang WorshipInc.exe para mag-set up ng lokal na pagbabahagi.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Kumonekta muna sa Wi-Fi o Ethernet bago mag-set up ng pagbabahagi.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Hindi na kailangan ng karagdagang patakaran sa firewall.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Nililimitahan ng Windows ang mga papasok na koneksyon. Hilingin sa administrator na payagan ang pagbabahagi. Maaari ka pa ring sumali.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Hinaharang ng firewall ang kopyang ito ng Worship Inc. Suriin ang patakaran sa Windows Security bago magbahagi.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Payagan ang papasok na TCP sa Worship Inc? Sa pinagkakatiwalaang network lang. Sakop din ang ibang network na pareho ang profile at subnet. Hihingi ang Windows ng pahintulot ng administrator. Puwede kang sumali kahit walang patakarang ito.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Hindi masimulan ang pag-setup ng firewall.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Hindi idinagdag ng Windows ang patakaran. Suriin ang mga pahintulot ng administrator.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Kinansela ang pahintulot. Walang patakarang idinagdag.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Hindi mabuksan ang mga kredensyal o index. Kumonekta muli sa parehong container.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Hindi mai-save ang library. Suriin ang storage at mga kredensyal.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Mga nilaktawang file na hindi magamit o binabago – {0}. I-sync muli.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Mga playlist na may salungatan na na-save nang lokal – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Mga salungatang na-save bilang pribadong kopya – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Nakasali sa playlist. Idiskonekta ang kasalukuyang library bago sumali sa iba.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Musikero {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Kalapit na device</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>Tinanggihan ng host ang kahilingan mo.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Nagbago ang lider o playlist. Subukang muli.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Dalawahang pag-sync ng lokal na kanta</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Lider lang ang makakapagpalit ng tono ng kanta.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Hindi maidagdag ang kanta sa ibinahaging playlist.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Wala na ang kanta sa playlist.</value></data>
 </root>

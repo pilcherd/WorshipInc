@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AzureDenied" xml:space="preserve"><value>Azure menolak akses. Periksa izin dan masa berlaku SAS.</value></data>
+  <data name="AzureUnavailable" xml:space="preserve"><value>Kontainer atau lagu tidak tersedia. Periksa alamat dan sinkronkan lagi.</value></data>
+  <data name="AzureChanged" xml:space="preserve"><value>Lagu bersama berubah. Sinkronkan lagi untuk meninjau.</value></data>
+  <data name="SyncPaused" xml:space="preserve"><value>Sinkronisasi dijeda.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Sinkronisasi gagal. Periksa koneksi dan SAS. Perubahan lokal tersimpan.</value></data>
+  <data name="SongLength" xml:space="preserve"><value>Masukkan lagu hingga 250.000 karakter.</value></data>
+  <data name="MissingSongContent" xml:space="preserve"><value>Tambahkan judul dan minimal satu baris lirik atau akor.</value></data>
+  <data name="SongTitleTaken" xml:space="preserve"><value>Pilih judul lagu yang belum dipakai.</value></data>
+  <data name="InvalidSequence" xml:space="preserve"><value>Pilih bagian yang valid untuk urutan.</value></data>
+  <data name="PlaylistMissingSongs" xml:space="preserve"><value>Ada lagu yang hilang. Sinkronkan pustaka sebelum membuka daftar putar.</value></data>
+  <data name="PlaylistDeleted" xml:space="preserve"><value>Daftar putar ini telah dihapus.</value></data>
+  <data name="PrivatePlaylistGroup" xml:space="preserve"><value>Keluar dari grup untuk membuka daftar putar pribadi.</value></data>
+  <data name="PlaylistNameLimit" xml:space="preserve"><value>Masukkan nama daftar putar hingga 100 karakter.</value></data>
+  <data name="PlaylistLength" xml:space="preserve"><value>Pilih 1 hingga 1.000 lagu untuk disimpan.</value></data>
+  <data name="PlaylistNameTaken" xml:space="preserve"><value>Nama sudah dipakai. Buka daftar untuk memperbarui atau pilih nama lain.</value></data>
+  <data name="ManageSharedPlaylist" xml:space="preserve"><value>Kelola daftar putar ini di pustaka bersama.</value></data>
+  <data name="InvalidDeviceName" xml:space="preserve"><value>Gunakan huruf, angka, spasi, tanda hubung, garis bawah atau apostrof.</value></data>
+  <data name="ShorterDeviceName" xml:space="preserve"><value>Pilih nama perangkat yang lebih pendek.</value></data>
+  <data name="InvalidSas" xml:space="preserve"><value>Tempel URL SAS HTTPS lengkap kontainer Azure Blob Storage.</value></data>
+  <data name="DistinctUrls" xml:space="preserve"><value>Gunakan URL berbeda untuk kontainer yang sama.</value></data>
+  <data name="FinishSync" xml:space="preserve"><value>Selesaikan sinkronisasi atau perubahan tertunda sebelum memutus koneksi.</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Pustaka hanya baca. Simpan salinan pribadi untuk mengedit.</value></data>
+  <data name="CentralAddress" xml:space="preserve"><value>Masukkan alamat HTTPS Central atau localhost untuk pengembangan.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Gagal masuk. Periksa situs dan kredensial.</value></data>
+  <data name="SongUnavailable" xml:space="preserve"><value>Lagu tidak tersedia.</value></data>
+  <data name="PublisherTimeout" xml:space="preserve"><value>Host tidak merespons. Coba lagi.</value></data>
+  <data name="ApprovalWarning" xml:space="preserve"><value>Gagal memuat persetujuan. Setujui kembali perangkat.</value></data>
+  <data name="PlaylistWarning" xml:space="preserve"><value>Gagal membaca playlists.json. Daftar tersimpan dinonaktifkan untuk melindungi file.</value></data>
+  <data name="HistoryWarning" xml:space="preserve"><value>Gagal membaca play-history.json. Pencatatan dijeda untuk melindungi riwayat.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Gagal memulihkan daftar putar. Pustaka masih tersedia.</value></data>
+  <data name="SkippedChartFormat" xml:space="preserve"><value>Lagu tidak terbaca dilewati – {0}</value></data>
+  <data name="ImportSummaryFormat" xml:space="preserve"><value>{0} lagu diimpor. Entri dilewati – {1}. Lihat import-skipped.txt.</value></data>
+  <data name="PlaylistChanged" xml:space="preserve"><value>Daftar berubah. Buka ulang atau ganti nama.</value></data>
+  <data name="SyncBeforeSaving" xml:space="preserve"><value>Sinkronkan lagu sebelum menyimpan.</value></data>
+  <data name="EditorPermissions" xml:space="preserve"><value>URL SAS editor • Baca, daftar, tulis</value></data>
+  <data name="ReaderPermissions" xml:space="preserve"><value>URL SAS musisi • Hanya baca dan daftar</value></data>
+  <data name="DisconnectFirst" xml:space="preserve"><value>Putuskan sebelum ganti kontainer.</value></data>
+  <data name="PrivateSong" xml:space="preserve"><value>Hanya di sini. Jangan sinkronkan atau bagikan.</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Gunakan judul lain. Salinan terpisah hanya di sini.</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Daftar tidak tersedia.</value></data>
+  <data name="SyncThenRetry" xml:space="preserve"><value>Sinkronkan dan buka ulang tampilan ini untuk versi terbaru.</value></data>
+  <data name="ShareablePlaylist" xml:space="preserve"><value>Pilih daftar putar lokal yang dapat dibagikan.</value></data>
+  <data name="ConnectPlaylistLibrary" xml:space="preserve"><value>Hubungkan dulu ke pustaka daftar putar ini.</value></data>
+  <data name="RemoveUnsharedSongs" xml:space="preserve"><value>Hapus lagu pribadi, hilang atau diarsipkan sebelum berbagi.</value></data>
+  <data name="ReaderUnavailable" xml:space="preserve"><value>Basis data lama memerlukan aplikasi Windows dan file impornya.</value></data>
+  <data name="NoReadableSongs" xml:space="preserve"><value>Tidak ada lagu yang dapat dibaca.</value></data>
+  <data name="PlaylistTooLarge" xml:space="preserve"><value>Daftar putar bersama melebihi 8 MB.</value></data>
+  <data name="JoinFirst" xml:space="preserve"><value>Bergabunglah dengan host dahulu.</value></data>
+  <data name="NoLocalSync" xml:space="preserve"><value>Sinkronisasi lokal dinonaktifkan untuk sesi ini.</value></data>
+  <data name="KeychainErrorFormat" xml:space="preserve"><value>Akses rantai kunci gagal ({0}).</value></data>
+</root>

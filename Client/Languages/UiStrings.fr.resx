@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>chant</value></data>
   <data name="Songs" xml:space="preserve"><value>chants</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>l’hôte</value></data>
+  <data name="Guest" xml:space="preserve"><value>Invité</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Fermez l’ancienne application et réessayez.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Image</value></data>
+  <data name="Screen" xml:space="preserve"><value>Écran</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page précédente</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page suivante</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Rejoignez ou créez un groupe et touchez le projecteur sur la fiche du chant. Configurez l’écran sur l’ordinateur connecté.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Lumière du matin</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>La lumière de l’aube sur l’eau</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Les rues paisibles se mettent à chanter</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} étapes</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Choisissez jusqu’à {0} étapes.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} lectures</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 lecture</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows n’a pas pu maintenir l’écran allumé.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} est hors du réseau local. Vérifiez l’adresse Wi-Fi de l’hôte et le routage VPN. Vous pouvez essayer une connexion directe.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Pare-feu Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>privé</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>public</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domaine</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Vérification du pare-feu impossible. Vérifiez les applications autorisées dans Sécurité Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Exécutez WorshipInc.exe pour configurer le partage local.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Connectez-vous au Wi-Fi ou à Ethernet avant de configurer le partage.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Aucune règle de pare-feu supplémentaire requise.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows limite les connexions entrantes. Demandez à votre administrateur d’autoriser le partage. Vous pouvez rejoindre un groupe.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Le pare-feu bloque cette copie de Worship Inc. Vérifiez la règle dans Sécurité Windows avant de partager.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Autoriser les demandes TCP entrantes vers Worship Inc ? Uniquement sur un réseau de confiance. La règle couvre les autres réseaux de même profil et sous-réseau. Windows demandera l’accord d’un administrateur. Vous pouvez rejoindre un groupe sans cette règle.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Impossible de lancer la configuration du pare-feu.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows n’a pas ajouté la règle. Vérifiez vos droits d’administration.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Autorisation annulée. Aucune règle ajoutée.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Identifiants ou index illisibles. Reconnectez-vous au même conteneur.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Enregistrement impossible. Vérifiez le stockage et les identifiants.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Fichiers indisponibles ou en cours de modification ignorés – {0}. Relancez la synchronisation.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Listes en conflit conservées localement – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Conflits enregistrés en copies privées – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Liste rejointe. Déconnectez la bibliothèque actuelle avant d’en rejoindre une autre.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Musicien {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Appareil à proximité</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>L’hôte a refusé votre demande.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Le responsable ou la liste a changé. Réessayez.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Synchronisation locale bidirectionnelle des chants</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Seul le responsable peut changer la tonalité du chant.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Impossible d’ajouter ce chant à la liste partagée.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Ce chant ne figure plus dans la liste.</value></data>
 </root>

@@ -18,7 +18,7 @@ internal sealed class ProjectionWindow : Window
 
     public ProjectionWindow()
     {
-        Title = "Worship Inc • Lyrics";
+        Title = "Worship Inc • "+UiStrings.Lyrics;
         Background = Brushes.Black;
         SystemDecorations = SystemDecorations.None;
         ShowActivated = false;

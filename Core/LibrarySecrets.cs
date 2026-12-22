@@ -9,14 +9,14 @@ public sealed class LibraryKeys
 {
     public LibraryAccess? Editor { get; }
     public LibraryAccess? Reader { get; }
-    public LibraryAccess Primary => Editor ?? Reader ?? throw new InvalidOperationException("Missing SAS.");
+    public LibraryAccess Primary => Editor ?? Reader ?? throw new InvalidOperationException(Messages.InvalidSas);
     public LibraryKeys(string editor, string reader)
     {
         if (!string.IsNullOrWhiteSpace(editor)) Editor = new(editor,true);
         if (!string.IsNullOrWhiteSpace(reader)) Reader = new(reader,false);
-        if (Editor == null && Reader == null) throw new InvalidDataException("Enter at least one SAS URL.");
+        if (Editor == null && Reader == null) throw new InvalidDataException(Messages.InvalidSas);
         if (Reader != null && Editor != null && (Reader.Container!=Editor.Container || Reader.Secret==Editor.Secret))
-            throw new InvalidDataException("Provide distinct URLs for the same container.");
+            throw new InvalidDataException(Messages.DistinctUrls);
     }
     public LibraryKeys(LibraryAccess access, LibraryAccess? existingReader=null)
         : this(access.Editor ? access.Secret : "",
@@ -101,7 +101,7 @@ internal static class AppleKeychain
     private const int Missing = -25300;
     private static void Check(int code)
     {
-        if (code!=0) throw new InvalidOperationException($"Keychain access failed ({code}).");
+        if (code!=0) throw new InvalidOperationException(string.Format(Messages.KeychainErrorFormat,code));
     }
     private static void Query(string id,Action<nint> operation)
     {

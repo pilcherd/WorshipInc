@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>wimbo</value></data>
   <data name="Songs" xml:space="preserve"><value>nyimbo</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>mwenyeji</value></data>
+  <data name="Guest" xml:space="preserve"><value>Mgeni</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Funga programu ya zamani na ujaribu tena.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Picha</value></data>
+  <data name="Screen" xml:space="preserve"><value>Skrini</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Ukurasa juu</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Ukurasa chini</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Jiunge na kikundi au uunde kimoja na uguse projekta kwenye ukurasa wa wimbo. Sanidi skrini kwenye kompyuta iliyounganishwa.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Mwanga wa asubuhi</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Mwanga wa asubuhi juu ya maji</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Barabara tulivu zaanza kuimba</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>Hatua {0}</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Chagua hadi hatua {0}.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>Imechezwa mara {0}</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>Imechezwa mara 1</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows haikuweza kuweka skrini ikiwa imewashwa.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} iko nje ya mtandao wa ndani. Kagua anwani ya Wi-Fi ya mwenyeji na njia za VPN. Unaweza kujaribu kuunganisha moja kwa moja.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Ngome ya Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>binafsi</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>umma</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>kikoa</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Imeshindikana kukagua ngome. Kagua programu zinazoruhusiwa katika Usalama wa Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Endesha WorshipInc.exe ili kusanidi uchapishaji wa ndani.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Unganisha Wi-Fi au Ethernet kabla ya kusanidi uchapishaji.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Hakuna kanuni nyingine ya ngome inayohitajika.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows inazuia miunganisho inayoingia. Mwombe msimamizi aruhusu uchapishaji. Bado unaweza kujiunga na kikundi.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Ngome inazuia nakala hii ya Worship Inc. Kagua kanuni katika Usalama wa Windows kabla ya kuchapisha.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Ruhusu maombi ya TCP yanayoingia kwenye Worship Inc? Kubali tu kwenye mtandao unaouamini. Kanuni inahusu pia mitandao yenye wasifu na mtandao mdogo sawa. Windows itaomba idhini ya msimamizi. Unaweza kujiunga bila kanuni hii.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Imeshindikana kuanza usanidi wa ngome.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows haikuongeza kanuni. Kagua ruhusa za msimamizi.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Idhini imeghairiwa. Hakuna kanuni iliyoongezwa.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Imeshindikana kufungua vitambulisho au faharasa. Unganisha tena kwenye kontena lilelile.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Imeshindikana kuhifadhi maktaba. Kagua nafasi na vitambulisho.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Faili zisizopatikana au zinazobadilika zilizorukwa – {0}. Sawazisha tena.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Orodha zenye migongano zilizohifadhiwa hapa – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Migongano iliyohifadhiwa kama nakala binafsi – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Umejiunga na orodha. Tenganisha maktaba ya sasa kabla ya kujiunga na nyingine.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Mwanamuziki {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Kifaa kilicho karibu</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>Mwenyeji amekataa ombi lako.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Kiongozi au orodha imebadilika. Jaribu tena.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Usawazishaji wa nyimbo za ndani pande zote mbili</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Kiongozi pekee anaweza kubadili toni ya wimbo.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Wimbo hauwezi kuongezwa kwenye orodha iliyoshirikiwa.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Wimbo haupo tena kwenye orodha.</value></data>
 </root>

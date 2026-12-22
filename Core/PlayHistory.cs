@@ -30,7 +30,7 @@ public sealed class PlayHistory
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
-            Warning="Unable to read play-history.json. Recording is paused to protect the existing history.";
+            Warning=Messages.HistoryWarning;
         }
     }
 

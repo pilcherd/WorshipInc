@@ -43,7 +43,7 @@ public partial class App : Application
     {
         var window = new Window
         {
-            Title = guest ? "Worship Inc • Guest" : "Worship Inc", Width = 1320, Height = 860, MinWidth = 800, MinHeight = 560,
+            Title = guest ? "Worship Inc • "+UiStrings.Guest : "Worship Inc", Width = 1320, Height = 860, MinWidth = 800, MinHeight = 560,
             WindowStartupLocation = WindowStartupLocation.CenterScreen
         };
         // Set the restore bounds before maximizing so Restore stays in the work area.
@@ -112,7 +112,7 @@ public partial class App : Application
                 }
                 catch (Exception ex)
                 {
-                    message.Text = UiStrings.CouldNotOpenTheLibrary+" "+$"{ex.Message}\nClose the old app and try again.";
+                    message.Text = UiStrings.CouldNotOpenTheLibrary+" "+ex.Message+"\n"+UiStrings.CloseOldApp;
                     retry.IsVisible = true;
                 }
             }

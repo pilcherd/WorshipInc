@@ -100,7 +100,7 @@ internal sealed class ScreenAwake : IDisposable
                 {
                     if (disposed || requested != state) return;
                     requested = Passive;
-                    report(new InvalidOperationException("Windows could not apply the keep-awake request."));
+                    report(new InvalidOperationException(UiStrings.KeepAwakeFailed));
                 });
             }
         }

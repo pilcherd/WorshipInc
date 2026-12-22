@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AzureDenied" xml:space="preserve"><value>Azure weigert toegang. Controleer SAS-machtigingen en vervaldatum.</value></data>
+  <data name="AzureUnavailable" xml:space="preserve"><value>Container of lied niet beschikbaar. Controleer het adres en synchroniseer opnieuw.</value></data>
+  <data name="AzureChanged" xml:space="preserve"><value>Gedeeld lied gewijzigd. Synchroniseer opnieuw om te controleren.</value></data>
+  <data name="SyncPaused" xml:space="preserve"><value>Synchronisatie gepauzeerd.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Synchronisatie mislukt. Controleer verbinding en SAS. Lokale wijzigingen zijn opgeslagen.</value></data>
+  <data name="SongLength" xml:space="preserve"><value>Voer een lied van maximaal 250.000 tekens in.</value></data>
+  <data name="MissingSongContent" xml:space="preserve"><value>Geef een titel en minstens één regel tekst of akkoorden op.</value></data>
+  <data name="SongTitleTaken" xml:space="preserve"><value>Kies een ongebruikte liedtitel.</value></data>
+  <data name="InvalidSequence" xml:space="preserve"><value>Kies geldige delen voor de volgorde.</value></data>
+  <data name="PlaylistMissingSongs" xml:space="preserve"><value>Er ontbreken liederen. Synchroniseer de bibliotheek voordat je de lijst opent.</value></data>
+  <data name="PlaylistDeleted" xml:space="preserve"><value>Deze afspeellijst is verwijderd.</value></data>
+  <data name="PrivatePlaylistGroup" xml:space="preserve"><value>Verlaat de groep om een privélijst te openen.</value></data>
+  <data name="PlaylistNameLimit" xml:space="preserve"><value>Geef de afspeellijst een naam van maximaal 100 tekens.</value></data>
+  <data name="PlaylistLength" xml:space="preserve"><value>Kies 1 tot 1.000 liederen om op te slaan.</value></data>
+  <data name="PlaylistNameTaken" xml:space="preserve"><value>Naam al in gebruik. Open de lijst om die bij te werken of kies een andere naam.</value></data>
+  <data name="ManageSharedPlaylist" xml:space="preserve"><value>Beheer deze lijst in de gedeelde bibliotheek.</value></data>
+  <data name="InvalidDeviceName" xml:space="preserve"><value>Gebruik letters, cijfers, spaties, koppeltekens, lage streepjes of apostrofs.</value></data>
+  <data name="ShorterDeviceName" xml:space="preserve"><value>Kies een kortere apparaatnaam.</value></data>
+  <data name="InvalidSas" xml:space="preserve"><value>Plak de volledige HTTPS-SAS-URL van de Azure Blob Storage-container.</value></data>
+  <data name="DistinctUrls" xml:space="preserve"><value>Gebruik verschillende URL’s voor dezelfde container.</value></data>
+  <data name="FinishSync" xml:space="preserve"><value>Rond de synchronisatie af of verwerk wijzigingen voordat je ontkoppelt.</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Bibliotheek alleen-lezen. Bewaar een eigen kopie om te bewerken.</value></data>
+  <data name="CentralAddress" xml:space="preserve"><value>Voer een HTTPS-adres van Central of localhost voor ontwikkeling in.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Aanmelden mislukt. Controleer website en aanmeldgegevens.</value></data>
+  <data name="SongUnavailable" xml:space="preserve"><value>Lied niet beschikbaar.</value></data>
+  <data name="PublisherTimeout" xml:space="preserve"><value>De host reageerde niet. Probeer opnieuw.</value></data>
+  <data name="ApprovalWarning" xml:space="preserve"><value>Kan goedkeuringen niet laden. Keur apparaten opnieuw goed.</value></data>
+  <data name="PlaylistWarning" xml:space="preserve"><value>Kan playlists.json niet lezen. Opgeslagen lijsten uitgeschakeld om het bestand te beschermen.</value></data>
+  <data name="HistoryWarning" xml:space="preserve"><value>Kan play-history.json niet lezen. Registratie gepauzeerd om geschiedenis te beschermen.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Kan afspeellijst niet herstellen. De bibliotheek blijft beschikbaar.</value></data>
+  <data name="SkippedChartFormat" xml:space="preserve"><value>Onleesbaar lied overgeslagen – {0}</value></data>
+  <data name="ImportSummaryFormat" xml:space="preserve"><value>{0} liederen geïmporteerd. Overgeslagen vermeldingen – {1}. Zie import-skipped.txt.</value></data>
+  <data name="PlaylistChanged" xml:space="preserve"><value>Lijst gewijzigd. Heropen of hernoem.</value></data>
+  <data name="SyncBeforeSaving" xml:space="preserve"><value>Synchroniseer liederen voor het opslaan.</value></data>
+  <data name="EditorPermissions" xml:space="preserve"><value>SAS-URL redacteur • Lezen, lijst, schrijven</value></data>
+  <data name="ReaderPermissions" xml:space="preserve"><value>SAS-URL muzikant • Alleen lezen en lijst</value></data>
+  <data name="DisconnectFirst" xml:space="preserve"><value>Verbreek de verbinding voor een andere container.</value></data>
+  <data name="PrivateSong" xml:space="preserve"><value>Alleen hier. Nooit synchroniseren of delen.</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Kies een andere titel. Afzonderlijke privékopie op dit apparaat.</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Lijst niet beschikbaar.</value></data>
+  <data name="SyncThenRetry" xml:space="preserve"><value>Synchroniseer en heropen deze weergave voor de nieuwste versie.</value></data>
+  <data name="ShareablePlaylist" xml:space="preserve"><value>Kies een lokale lijst die je kunt delen.</value></data>
+  <data name="ConnectPlaylistLibrary" xml:space="preserve"><value>Verbind eerst met de bibliotheek van deze afspeellijst.</value></data>
+  <data name="RemoveUnsharedSongs" xml:space="preserve"><value>Verwijder privénummers, ontbrekende en gearchiveerde liederen voordat je deelt.</value></data>
+  <data name="ReaderUnavailable" xml:space="preserve"><value>Voor de oude database zijn de Windows-app en de importbestanden nodig.</value></data>
+  <data name="NoReadableSongs" xml:space="preserve"><value>Geen leesbare liederen gevonden.</value></data>
+  <data name="PlaylistTooLarge" xml:space="preserve"><value>De gedeelde afspeellijst is groter dan 8 MB.</value></data>
+  <data name="JoinFirst" xml:space="preserve"><value>Neem eerst deel bij een host.</value></data>
+  <data name="NoLocalSync" xml:space="preserve"><value>Lokale synchronisatie uitgeschakeld voor deze sessie.</value></data>
+  <data name="KeychainErrorFormat" xml:space="preserve"><value>Toegang tot sleutelhanger mislukt ({0}).</value></data>
+</root>

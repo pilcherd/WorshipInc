@@ -63,7 +63,7 @@ public record Chart(string Title, string Artist, string Key, Section[] Sections)
     public static Chart Parse(string source)
     {
         if (string.IsNullOrWhiteSpace(source) || source.Length > 250_000)
-            throw new InvalidDataException("Enter a song up to 250,000 characters.");
+            throw new InvalidDataException(Messages.SongLength);
         string title = "", artist = "", author = "", composer = "", copyright = "", key = "", label = "";
         bool blank = false;
         List<Section> sections = [];
@@ -127,7 +127,7 @@ public record Chart(string Title, string Artist, string Key, Section[] Sections)
         Flush();
         if (blank && sections.Count == 0) sections.Add(new("Empty song", []));
         if (title.Length == 0 || sections.Count == 0)
-            throw new InvalidDataException("Include a {title: Song name} and at least one line of lyrics or chords.");
+            throw new InvalidDataException(Messages.MissingSongContent);
         return new(title, artist, key, [.. sections])
         {
             Author = author.Length>0 ? author : composer.Length>0 ? composer : artist,

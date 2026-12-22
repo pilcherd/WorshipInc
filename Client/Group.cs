@@ -61,8 +61,8 @@ public sealed partial class Stage
                 VerticalAlignment=VerticalAlignment.Center,Margin=new(16),
                 Child=new StackPanel { Spacing=10,Children={
                     Text(UiStrings.AllowThisDeviceToJoinPrompt,20,bold:true),
-                    Explanation($"{request.Device}  •  {request.Address}"),
-                    Explanation(request.Access+(request.Container==null ? "" : "\n"+request.Container)),
+                    Explanation($"{Ui.Device(request.Device)}  •  {request.Address}"),
+                    Explanation(Ui.Access(request.Access)+(request.Container==null ? "" : "\n"+request.Container)),
                     remember,buttons
                 }}
             };
@@ -271,12 +271,12 @@ public sealed partial class Stage
         projectorState = reply.Projector;
         if (!songsOnly && projectorState?.Mine!=true)
             projectionSelection=null;
-        if (reply.Error != null) Fail(new InvalidOperationException(reply.Error));
+        if (reply.Error != null) Fail(new InvalidOperationException(Ui.GroupError(reply.Error)));
         if (reply.Sync is {} page && localSync is {} sync)
         {
             sync.Receive(page);
             var status = sync.Ready ? UiStrings.LocalLibrary+" • "+Ui.Songs(sync.Count) : UiStrings.SyncingLibrary+" "+sync.Count;
-            if (sync.Conflicts>0) status += $"\n{sync.Conflicts} conflict(s) saved as private copies.";
+            if (sync.Conflicts>0) status += "\n"+string.Format(UiStrings.PrivateConflictsFormat,sync.Conflicts);
             bool changed=localStatus!=status;
             localStatus=status;
             if (page.Changes.Length>0 || page.Playlists.Changes.Length>0 || changed) refreshBrowser?.Invoke();
@@ -470,11 +470,9 @@ public sealed partial class Stage
     private string LocalInvite()
     {
         int count = library.Songs.Values.Count(s=>!s.IsPrivate && LocalEligible(s.Id));
-        if (Ui.Language!="en") return string.Format(songsOnly
+        return string.Format(songsOnly
             ? UiStrings.ExchangeLocalSongsFormat
             : UiStrings.ShareLocalLibraryFormat, count);
-        if (songsOnly) return $"Exchange {count} local songs with this group. Members can edit songs. Private songs, Azure-managed songs and all playlists are excluded.";
-        return $"Share {count} local {(count==1 ? "song" : "songs")} and saved playlists over the encrypted connection. Members can edit songs and save or delete playlists. Private and Azure-managed playlists and songs are excluded, along with playlists containing those songs.";
     }
 
     private void Publish()
@@ -551,7 +549,7 @@ public sealed partial class Stage
         if (!disposed) Persist();
     }
     private string GroupStatus => advertisement?.Status ?? (songsOnly ? UiStrings.LibraryOnly : leading ? UiStrings.YoureLeading : leader.Length==0 ?
-        publisher!=null ? UiStrings.Sharing : UiStrings.Joined : (following ? UiStrings.Following+" " : UiStrings.Browsing+"  /  ")+leader);
+        publisher!=null ? UiStrings.Sharing : UiStrings.Joined : (following ? UiStrings.Following+" " : UiStrings.Browsing+"  /  ")+Ui.Leader(leader));
 
     private void UpdateGroupLabel()
     {
@@ -744,7 +742,7 @@ public sealed partial class Stage
         var local = string.Join("   ·   ", networks.Take(2).Select(lan=>$"{lan.Adapter}  {lan.Address}"));
         if (IPEndPoint.TryParse(input?.Trim() ?? "", out var remote) && remote.AddressFamily == AddressFamily.InterNetwork &&
             !IPAddress.IsLoopback(remote.Address) && !networks.Any(lan=>lan.Contains(remote.Address)))
-            return $"{local}\n{remote.Address} is outside this device’s local network. Check the publisher’s Wi-Fi address and VPN routing. You can still try a direct connection.";
+            return local+"\n"+string.Format(UiStrings.OutsideNetworkFormat,remote.Address);
         return local;
     }
 
@@ -837,7 +835,7 @@ public sealed partial class Stage
                 var reply=await client.Join(host,port,fingerprint,cancellation.Token,
                     ()=>Dispatcher.UIThread.Post(()=> { if (!closed && joining) status.Text=string.Format(UiStrings.WaitingForApprovalFormat,publisherName); }));
                 if (closed) { client.Dispose(); return; }
-                if (reply.List == null) throw new InvalidDataException(reply.Error ?? UiStrings.PlaylistUnavailable);
+                if (reply.List == null) throw new InvalidDataException(reply.Error is {} reason ? Ui.GroupError(reason) : UiStrings.PlaylistUnavailable);
                 peer = client;
                 songsOnly=client.SongsOnly;
                 if (!songsOnly)
@@ -942,14 +940,14 @@ public sealed partial class Stage
         foreach (var group in allowed.GroupBy(d=>d.Fingerprint))
         {
             var device=group.First();
-            var details=new StackPanel { Spacing=3,Children={Text(device.Device,15,bold:true)} };
+            var details=new StackPanel { Spacing=3,Children={Text(Ui.Device(device.Device),15,bold:true)} };
             foreach (var item in group)
-                details.Children.Add(Explanation(item.Access+(item.Container==null ? "" : "\n"+item.Container)));
+                details.Children.Add(Explanation(Ui.Access(item.Access)+(item.Container==null ? "" : "\n"+item.Container)));
             var forget=Btn(UiStrings.Forget,()=>
             {
                 try { approvals.Forget(device.Fingerprint); RememberedDevices(); }
                 catch (Exception ex) { Fail(ex); }
-            },UiStrings.Forget+" "+device.Device,light:true);
+            },UiStrings.Forget+" "+Ui.Device(device.Device),light:true);
             panel.Children.Add(Layout("Auto","*,10,Auto",(details,0,0),(forget,0,2)));
         }
         panel.Children.Add(Text(UiStrings.WhenIJoin,17,bold:true));
@@ -974,7 +972,7 @@ public sealed partial class Stage
     {
         if (keys!=null && keys.Primary.Container!=access.Container)
         {
-            Message("Joined the playlist. Your current shared library is unchanged. Disconnect it before joining a different library.");
+            Message(UiStrings.JoinedKeepLibrary);
             return;
         }
         if (keys?.Editor != null && !access.Editor) return;

@@ -37,7 +37,7 @@ public sealed partial class Stage
         if (TabletDisplay is {} tablet) return tablet.Screen is {} output ? [output] : [];
         if (Main is not {} window) return [];
         return OtherScreens(window).Select((s,i)=>new OutputScreen(MonitorId(s),
-            $"{s.DisplayName ?? "Screen "+(i+1)}   •   {s.Bounds.Width} × {s.Bounds.Height}   ({s.Bounds.X}, {s.Bounds.Y})",
+            $"{s.DisplayName ?? UiStrings.Screen+" "+(i+1)}   •   {s.Bounds.Width} × {s.Bounds.Height}   ({s.Bounds.X}, {s.Bounds.Y})",
             (double)s.Bounds.Width/Math.Max(1,s.Bounds.Height))).ToArray();
     }
 
@@ -78,8 +78,8 @@ public sealed partial class Stage
             var look=tab==3 ? draft.StyleFor(content.SongId) : style;
             if (content.SongId==null)
             {
-                content=new("Morning light across the water\nQuiet streets begin to sing",
-                    draft.Ccli.Length>0 ? $"CCLI #{draft.Ccli}   •   Morning Light   •   A. Writer" : "");
+                content=new(UiStrings.SampleLineOne+"\n"+UiStrings.SampleLineTwo,
+                    draft.Ccli.Length>0 ? $"CCLI #{draft.Ccli}   •   {UiStrings.SampleTitle}   •   {UiStrings.Author}" : "");
                 caption.Text=UiStrings.SampleSlide;
             }
             else caption.Text=content.SongId==song ? selected?.Chart.Title : list.Items.FirstOrDefault(e=>e.Song.Id==content.SongId)?.Song.Chart.Title;

@@ -41,13 +41,13 @@ internal sealed record SharingFirewall(string Message, ProcessStartInfo? Registr
 
     public static async Task<SharingFirewall> Inspect(string? app=null)
     {
-        const string unknown="Windows Firewall could not be checked. Check the allowed apps for this copy of Worship Inc.";
+        var unknown=UiStrings.FirewallUnknown;
         app??=Environment.ProcessPath;
         if (!OperatingSystem.IsWindows() || app==null ||
             !Path.GetFileName(app).Equals("WorshipInc.exe",StringComparison.OrdinalIgnoreCase))
-            return new("Run WorshipInc.exe to set up local publishing.");
+            return new(UiStrings.RunAppForPublishing);
         var lan=LanAddress.Current().FirstOrDefault();
-        if (lan==null) return new("Connect to Wi-Fi or Ethernet before setting up publishing.");
+        if (lan==null) return new(UiStrings.ConnectNetworkFirst);
         var mask=uint.MaxValue << (32-lan.Prefix);
         var network=BinaryPrimitives.ReadUInt32BigEndian(lan.Address.GetAddressBytes()) & mask;
         static IPAddress IP(uint bits)
@@ -87,19 +87,20 @@ internal sealed record SharingFirewall(string Message, ProcessStartInfo? Registr
 
     internal static SharingFirewall Evaluate(string app,string subnet,string profile,string state)
     {
-        var scope=$"{profile} network {subnet}";
-        if (state=="Ready") return new($"No additional Windows Firewall rule is needed for the {scope}.",Ready:true);
-        if (state=="Managed") return new($"Windows policy restricts inbound rules on the {scope}. Ask your administrator to allow Worship Inc for local publishing. You can still join another publisher.");
-        if (state=="Blocked") return new($"Windows Firewall has a blocking rule for this copy of Worship Inc on the {scope}. Review it in Windows Security before publishing.");
-        if (state!="Missing" || profile is not ("Domain" or "Private" or "Public"))
-            return new("Unable to verify Windows Firewall. Check the allowed apps in Windows Security.");
+        if (profile is not ("Domain" or "Private" or "Public")) return new(UiStrings.FirewallUnknown);
+        var category=profile switch { "Domain"=>UiStrings.NetworkDomain, "Private"=>UiStrings.NetworkPrivate, _=>UiStrings.NetworkPublic };
+        var scope=$"{subnet} ({category})\n";
+        if (state=="Ready") return new(scope+UiStrings.FirewallReady,Ready:true);
+        if (state=="Managed") return new(scope+UiStrings.FirewallManaged);
+        if (state=="Blocked") return new(scope+UiStrings.FirewallBlocked);
+        if (state!="Missing") return new(UiStrings.FirewallUnknown);
         var command=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"netsh.exe"))
         {
             UseShellExecute=true, Verb="runas", WindowStyle=ProcessWindowStyle.Hidden,
             ArgumentList={"advfirewall","firewall","add","rule",$"name=Worship Inc - local publishing ({profile} {subnet})",
                 "dir=in","action=allow","enable=yes","protocol=TCP",$"program={app}",$"profile={profile}",$"remoteip={subnet}"}
         };
-        return new($"Allow devices on the {scope} to request a connection to this copy of Worship Inc? Only allow this on a trusted network. The TCP rule also applies on other {profile} networks using that subnet. Windows will ask for administrator approval. You can join without this rule.",command);
+        return new(scope+UiStrings.FirewallPrompt,command);
     }
 }
 
@@ -122,18 +123,18 @@ public sealed partial class Stage
                 var original=modal.Child;
                 try
                 {
-                    using var process=Process.Start(command) ?? throw new IOException("Could not start Windows Firewall setup.");
+                    using var process=Process.Start(command) ?? throw new IOException(UiStrings.FirewallSetupFailed);
                     await process.WaitForExitAsync();
-                    if (process.ExitCode!=0) throw new IOException("Windows did not add the rule. Check your administrator permissions.");
+                    if (process.ExitCode!=0) throw new IOException(UiStrings.FirewallRuleFailed);
                 }
                 catch (Win32Exception ex) when (ex.NativeErrorCode==1223)
                 {
-                    throw new IOException("Administrator approval was cancelled. No rule was added.");
+                    throw new IOException(UiStrings.FirewallCancelled);
                 }
                 if (original==modal.Child && !disposed) await CheckFirewall();
             }));
             panel.Children.Add(Btn(UiStrings.NotNow,CloseDialog,light:true));
         }
-        Dialog("Windows Firewall",panel,maxWidth:510);
+        Dialog(UiStrings.Firewall,panel,maxWidth:510);
     }
 }

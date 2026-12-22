@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>lagu</value></data>
   <data name="Songs" xml:space="preserve"><value>lagu</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>host</value></data>
+  <data name="Guest" xml:space="preserve"><value>Tamu</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Tutup aplikasi lama dan coba lagi.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Screen" xml:space="preserve"><value>Layar</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Bergabunglah atau buat grup, lalu ketuk ikon proyektor di lembar lagu. Atur layar di komputer yang terhubung.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Cahaya pagi</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Cahaya pagi di atas air</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Jalanan sunyi mulai bernyanyi</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} langkah</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Pilih maksimal {0} langkah.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} kali diputar</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 kali diputar</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows tidak dapat menjaga layar tetap aktif.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} di luar jaringan lokal. Periksa alamat Wi-Fi host dan rute VPN. Anda masih dapat mencoba koneksi langsung.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Firewall Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>pribadi</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>publik</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domain</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Firewall tidak dapat diperiksa. Periksa aplikasi yang diizinkan di Keamanan Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Jalankan WorshipInc.exe untuk mengatur publikasi lokal.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Hubungkan Wi-Fi atau Ethernet sebelum mengatur publikasi.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Tidak perlu aturan firewall tambahan.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows membatasi koneksi masuk. Minta administrator mengizinkan publikasi. Anda tetap dapat bergabung ke grup.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>Firewall memblokir salinan Worship Inc ini. Periksa aturan di Keamanan Windows sebelum menerbitkan.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Izinkan permintaan TCP masuk ke Worship Inc? Hanya di jaringan tepercaya. Aturan ini juga berlaku di jaringan lain dengan profil dan subnet yang sama. Windows akan meminta persetujuan administrator. Anda dapat bergabung tanpa aturan ini.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Gagal memulai pengaturan firewall.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows tidak menambahkan aturan. Periksa izin administrator.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Persetujuan dibatalkan. Aturan tidak ditambahkan.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Gagal membuka kredensial atau indeks. Hubungkan lagi ke kontainer yang sama.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Gagal menyimpan pustaka. Periksa penyimpanan dan kredensial.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>File tidak tersedia atau berubah yang dilewati – {0}. Sinkronkan lagi.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Daftar putar konflik yang disimpan lokal – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Konflik disimpan sebagai salinan pribadi – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Berhasil bergabung. Putuskan pustaka saat ini sebelum bergabung ke pustaka lain.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Pemain {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Perangkat terdekat</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>Host menolak permintaan Anda.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>Pemimpin atau daftar putar berubah. Coba lagi.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Sinkronisasi lagu lokal dua arah</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Hanya pemimpin yang dapat mengubah nada dasar.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Lagu tidak dapat ditambahkan ke daftar putar bersama.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Lagu sudah tidak ada di daftar putar.</value></data>
 </root>

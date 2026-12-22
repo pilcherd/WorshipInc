@@ -27,7 +27,7 @@ public sealed partial class Stage
         catch (Exception)
         {
             credentialProblem = true;
-            cloudStatus = "Could not open the saved credential or library index. Reconnect to the same container.";
+            cloudStatus = UiStrings.CloudOpenFailed;
         }
     }
     private void Attach(LibraryKeys saved,CloudLibrary librarySync)
@@ -52,10 +52,9 @@ public sealed partial class Stage
         try
         {
             int changed = await sync.Sync(closing.Token);
-            cloudStatus = Ui.Language=="en" ? $"Last sync {DateTime.Now:HH:mm}    •    {changed} updated    •    {sync.Pending} pending" :
-                $"{UiStrings.LastSync} {DateTime.Now:HH:mm} • {UiStrings.Updated} {changed} • {UiStrings.Pending} {sync.Pending}";
-            if (sync.Skipped>0) cloudStatus += $"\nSkipped {sync.Skipped} unavailable or changing file(s). Sync again or check the library.";
-            if (sync.RecoveredPlaylists>0) cloudStatus += $"\nKept {sync.RecoveredPlaylists} conflicting playlist(s) as local copies.";
+            cloudStatus = $"{UiStrings.LastSync} {DateTime.Now:HH:mm} • {UiStrings.Updated} {changed} • {UiStrings.Pending} {sync.Pending}";
+            if (sync.Skipped>0) cloudStatus += "\n"+string.Format(UiStrings.SkippedFilesFormat,sync.Skipped);
+            if (sync.RecoveredPlaylists>0) cloudStatus += "\n"+string.Format(UiStrings.RecoveredPlaylistsFormat,sync.RecoveredPlaylists);
             if (changed>0) { refreshBrowser?.Invoke(); refreshing=true; }
             nextSync = sync.Pending>sync.Conflicts ? DateTime.UtcNow.AddSeconds(30) : DateTime.UtcNow.AddMinutes(5);
         }
@@ -125,7 +124,7 @@ public sealed partial class Stage
                 if (values.Editor!=null && values.Reader!=null)
                     await storageFor(values.Reader).List(null,closing.Token);
                 if (closed) return;
-                result.Text = Ui.Language=="en" ? $"List access confirmed for {files.Count} songs. No test files were written." : UiStrings.AccessConfirmedNoFilesWritten+" "+Ui.Songs(files.Count);
+                result.Text = UiStrings.AccessConfirmedNoFilesWritten+" "+Ui.Songs(files.Count);
                 if (!connect) return;
             }
             catch (Exception ex) { result.Text = AzureSongs.Explain(ex); return; }
@@ -164,7 +163,7 @@ public sealed partial class Stage
         }
         catch (Exception ex)
         {
-            Fail(ex is InvalidOperationException ? ex : new InvalidOperationException("Unable to save the library. Check local storage and credential access."));
+            Fail(ex is InvalidOperationException ? ex : new InvalidOperationException(UiStrings.CloudSaveFailed));
             return false;
         }
     }
@@ -269,7 +268,7 @@ public sealed partial class Stage
             foreach (var version in versions.Where(v=>v.Version!=null).OrderByDescending(v=>v.Modified))
             {
                 var when = version.Modified?.ToLocalTime().ToString("g");
-                var desc = Text($"{when}   {version.Editor}"+(version.Archived?"   • Archived":""),15);
+                var desc = Text($"{when}   {version.Editor}"+(version.Archived?"   • "+UiStrings.Archived:""),15);
                 items.Children.Add(Layout("Auto","*,Auto",(desc,0,0),(TaskButton(UiStrings.View,async ()=>
                 {
                     var target = error;

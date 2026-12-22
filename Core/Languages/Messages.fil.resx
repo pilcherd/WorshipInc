@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AzureDenied" xml:space="preserve"><value>Tinanggihan ng Azure ang access. Suriin ang pahintulot at bisa ng SAS.</value></data>
+  <data name="AzureUnavailable" xml:space="preserve"><value>Hindi available ang container o kanta. Suriin ang address at i-sync muli.</value></data>
+  <data name="AzureChanged" xml:space="preserve"><value>Nagbago ang ibinahaging kanta. I-sync muli para suriin.</value></data>
+  <data name="SyncPaused" xml:space="preserve"><value>Naka-pause ang pag-sync.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Hindi ma-sync. Suriin ang koneksyon at SAS. Naka-save ang lokal na pagbabago.</value></data>
+  <data name="SongLength" xml:space="preserve"><value>Maglagay ng kantang hanggang 250,000 character.</value></data>
+  <data name="MissingSongContent" xml:space="preserve"><value>Maglagay ng pamagat at kahit isang linya ng liriko o chord.</value></data>
+  <data name="SongTitleTaken" xml:space="preserve"><value>Pumili ng pamagat na hindi pa gamit.</value></data>
+  <data name="InvalidSequence" xml:space="preserve"><value>Pumili ng mga wastong bahagi para sa pagkakasunod-sunod.</value></data>
+  <data name="PlaylistMissingSongs" xml:space="preserve"><value>May mga nawawalang kanta. I-sync ang library bago buksan ang playlist.</value></data>
+  <data name="PlaylistDeleted" xml:space="preserve"><value>Tinanggal na ang playlist na ito.</value></data>
+  <data name="PrivatePlaylistGroup" xml:space="preserve"><value>Umalis sa grupo para magbukas ng pribadong playlist.</value></data>
+  <data name="PlaylistNameLimit" xml:space="preserve"><value>Maglagay ng pangalan ng playlist na hanggang 100 character.</value></data>
+  <data name="PlaylistLength" xml:space="preserve"><value>Pumili ng 1 hanggang 1,000 kantang ise-save.</value></data>
+  <data name="PlaylistNameTaken" xml:space="preserve"><value>Gamit na ang pangalan. Buksan ang playlist para i-update o pumili ng ibang pangalan.</value></data>
+  <data name="ManageSharedPlaylist" xml:space="preserve"><value>Pamahalaan ang playlist sa ibinahaging library.</value></data>
+  <data name="InvalidDeviceName" xml:space="preserve"><value>Gumamit ng mga titik, numero, espasyo, gitling, underscore o kudlit.</value></data>
+  <data name="ShorterDeviceName" xml:space="preserve"><value>Pumili ng mas maikling pangalan ng device.</value></data>
+  <data name="InvalidSas" xml:space="preserve"><value>I-paste ang buong HTTPS SAS URL ng container ng Azure Blob Storage.</value></data>
+  <data name="DistinctUrls" xml:space="preserve"><value>Gumamit ng magkaibang URL para sa iisang container.</value></data>
+  <data name="FinishSync" xml:space="preserve"><value>Tapusin ang pag-sync o ayusin ang mga nakabinbing pagbabago bago magdiskonekta.</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Basahin lang ang library. Mag-save ng personal na kopya para mag-edit.</value></data>
+  <data name="CentralAddress" xml:space="preserve"><value>Ilagay ang HTTPS address ng Central o localhost para sa development.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Hindi makapag-sign in. Suriin ang site at mga kredensyal.</value></data>
+  <data name="SongUnavailable" xml:space="preserve"><value>Hindi available ang kanta.</value></data>
+  <data name="PublisherTimeout" xml:space="preserve"><value>Hindi tumugon ang host. Subukang muli.</value></data>
+  <data name="ApprovalWarning" xml:space="preserve"><value>Hindi ma-load ang mga pahintulot. Aprubahan muli ang mga device.</value></data>
+  <data name="PlaylistWarning" xml:space="preserve"><value>Hindi mabasa ang playlists.json. Naka-disable ang mga playlist para protektahan ang file.</value></data>
+  <data name="HistoryWarning" xml:space="preserve"><value>Hindi mabasa ang play-history.json. Nakahinto ang pagtatala para protektahan ang kasaysayan.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Hindi maibalik ang playlist. Available pa rin ang library.</value></data>
+  <data name="SkippedChartFormat" xml:space="preserve"><value>Nilaktawan ang di-mabasang kanta – {0}</value></data>
+  <data name="ImportSummaryFormat" xml:space="preserve"><value>Na-import ang {0} kanta. Nilaktawan – {1}. Tingnan ang import-skipped.txt.</value></data>
+  <data name="PlaylistChanged" xml:space="preserve"><value>Nagbago ang listahan. Buksan muli o palitan ang pangalan.</value></data>
+  <data name="SyncBeforeSaving" xml:space="preserve"><value>I-sync ang mga awit bago i-save.</value></data>
+  <data name="EditorPermissions" xml:space="preserve"><value>SAS URL ng editor • Basa, lista, sulat</value></data>
+  <data name="ReaderPermissions" xml:space="preserve"><value>SAS URL ng musikero • Basa at lista lang</value></data>
+  <data name="DisconnectFirst" xml:space="preserve"><value>Idiskonekta bago magpalit ng container.</value></data>
+  <data name="PrivateSong" xml:space="preserve"><value>Dito lang. Huwag i-sync o ibahagi.</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Gumamit ng ibang pamagat. Hiwalay at pribado ang kopya rito.</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Di magagamit ang listahan.</value></data>
+  <data name="SyncThenRetry" xml:space="preserve"><value>I-sync at buksang muli ang pahinang ito para sa pinakabagong bersyon.</value></data>
+  <data name="ShareablePlaylist" xml:space="preserve"><value>Pumili ng lokal na playlist na maaaring ibahagi.</value></data>
+  <data name="ConnectPlaylistLibrary" xml:space="preserve"><value>Kumonekta muna sa library ng playlist na ito.</value></data>
+  <data name="RemoveUnsharedSongs" xml:space="preserve"><value>Alisin muna ang pribado, nawawala o naka-archive na kanta bago magbahagi.</value></data>
+  <data name="ReaderUnavailable" xml:space="preserve"><value>Kailangan ang Windows app at mga import file para mabasa ang lumang database.</value></data>
+  <data name="NoReadableSongs" xml:space="preserve"><value>Walang nabasang kanta.</value></data>
+  <data name="PlaylistTooLarge" xml:space="preserve"><value>Lampas sa 8 MB ang ibinahaging playlist.</value></data>
+  <data name="JoinFirst" xml:space="preserve"><value>Sumali muna sa host.</value></data>
+  <data name="NoLocalSync" xml:space="preserve"><value>Naka-off ang lokal na pag-sync sa session na ito.</value></data>
+  <data name="KeychainErrorFormat" xml:space="preserve"><value>Hindi ma-access ang Keychain ({0}).</value></data>
+</root>

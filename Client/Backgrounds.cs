@@ -36,7 +36,7 @@ public sealed class Backgrounds(string folder) : IDisposable
         var files = await storage.OpenFilePickerAsync(new()
         {
             Title = UiStrings.ChooseABackground,
-            FileTypeFilter = [new("Photo") { Patterns = ["*.png","*.jpg","*.jpeg"], AppleUniformTypeIdentifiers = ["public.png","public.jpeg"] }]
+            FileTypeFilter = [new(UiStrings.Picture) { Patterns = ["*.png","*.jpg","*.jpeg"], AppleUniformTypeIdentifiers = ["public.png","public.jpeg"] }]
         });
         if (files.Count == 0) return;
         using var file = files[0];

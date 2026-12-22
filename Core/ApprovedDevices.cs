@@ -68,7 +68,7 @@ public sealed class ApprovedDevices
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            Warning="Could not load saved approvals. Devices will need approval again.";
+            Warning=Messages.ApprovalWarning;
         }
     }
 
@@ -124,9 +124,9 @@ public sealed class ApprovedDevices
         // A Bonjour instance label has 63 bytes including our prefix and certificate pin.
         if (name.Length==0 || name.Equals("localhost",StringComparison.OrdinalIgnoreCase) ||
             name.Any(c=>!char.IsLetterOrDigit(c) && c is not (' ' or '-' or '_' or '\'' or '’')))
-            throw new ArgumentException("Choose a device name using letters, numbers, spaces, hyphens, underscores or apostrophes.");
+            throw new ArgumentException(Messages.InvalidDeviceName);
         if (System.Text.Encoding.UTF8.GetByteCount(name)>34)
-            throw new ArgumentException("Please choose a shorter device name.");
+            throw new ArgumentException(Messages.ShorterDeviceName);
         lock (gate) Save(entries,publishers,Mode,Container,name);
     }
 

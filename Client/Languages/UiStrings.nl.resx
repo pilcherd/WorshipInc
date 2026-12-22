@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>lied</value></data>
   <data name="Songs" xml:space="preserve"><value>liederen</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>de host</value></data>
+  <data name="Guest" xml:space="preserve"><value>Gast</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Sluit de oude app en probeer het opnieuw.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Afbeelding</value></data>
+  <data name="Screen" xml:space="preserve"><value>Scherm</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Maak een groep of sluit je aan en tik op de projector op het liedblad. Stel het scherm in op de aangesloten computer.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Ochtendlicht</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Ochtendlicht over het water</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>Stille straten beginnen te zingen</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} stappen</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Kies maximaal {0} stappen.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} keer gespeeld</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 keer gespeeld</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>Windows kon het scherm niet aanhouden.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} valt buiten je lokale netwerk. Controleer het wifi-adres van de host en de VPN-routering. Je kunt een directe verbinding proberen.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Windows Firewall</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>privé</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>openbaar</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domein</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Firewallcontrole mislukt. Controleer toegestane apps in Windows-beveiliging.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Start WorshipInc.exe om lokaal delen in te stellen.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Maak eerst verbinding via wifi of ethernet om delen in te stellen.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Geen extra firewallregel nodig.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>Windows beperkt inkomende verbindingen. Vraag de beheerder om delen toe te staan. Je kunt nog steeds deelnemen.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>De firewall blokkeert deze kopie van Worship Inc. Bekijk de regel in Windows-beveiliging voordat je deelt.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Inkomende TCP-verzoeken aan Worship Inc toestaan? Alleen op een vertrouwd netwerk. De regel geldt ook voor andere netwerken met hetzelfde profiel en subnet. Windows vraagt toestemming van een beheerder. Deelnemen kan zonder deze regel.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Firewallinstellingen openen mislukt.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>Windows heeft de regel niet toegevoegd. Controleer je beheerdersrechten.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Goedkeuring geannuleerd. Geen regel toegevoegd.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Kan aanmeldgegevens of index niet openen. Verbind opnieuw met dezelfde container.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Opslaan mislukt. Controleer opslag en aanmeldgegevens.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Overgeslagen bestanden in bewerking of niet beschikbaar – {0}. Synchroniseer opnieuw.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Conflicterende afspeellijsten lokaal bewaard – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Conflicten bewaard als privékopieën – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Je neemt deel. Ontkoppel de huidige bibliotheek voordat je een andere kiest.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Muzikant {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Apparaat in de buurt</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>De host heeft je verzoek geweigerd.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>De leider of lijst is veranderd. Probeer opnieuw.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Lokale liedsynchronisatie in beide richtingen</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Alleen de leider kan de toonsoort wijzigen.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Kan dit lied niet toevoegen aan de gedeelde lijst.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>Dit lied staat niet meer in de lijst.</value></data>
 </root>

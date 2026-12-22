@@ -34,9 +34,9 @@ public sealed partial class Stage
     }
 
     private string PlaySummary(Guid id) => historyError ?? history.Warning ?? (history.For(id) is {} stats
-        ? Ui.Language!="en" ? $"{UiStrings.Plays} {stats.Count}   •   {UiStrings.LastPlayed} {stats.LastPlayed:d}"
-            : $"{stats.Count} {(stats.Count==1 ? "play" : "plays")}   •   Last played {stats.LastPlayed:d MMM yyyy}"
-        : Ui.Language=="en" ? "0 plays   •   Never played" : UiStrings.NeverPlayed);
+        ? (stats.Count==1 ? UiStrings.OnePlay : string.Format(UiStrings.PlayCountFormat,stats.Count)) +
+            $"   •   {UiStrings.LastPlayed} {stats.LastPlayed:d MMM yyyy}"
+        : string.Format(UiStrings.PlayCountFormat,0)+"   •   "+UiStrings.NeverPlayed);
     internal Func<ProjectionWindow> CreateProjection { get; init; } = () => new();
     private readonly ProjectionPictures projectionPictures;
     // This musician's sheet mode is independent of incoming projector cues.
@@ -213,11 +213,11 @@ public sealed partial class Stage
             HoverHint.SetTip(button,$"{label} ({shortcut})");
             return button;
         }
-        var tuning = Row(TuningButton("♭",UiStrings.LowerKeyForPlaylist,"Page Down",()=>ChangeKey(-1),CanEdit),
-            Text(UiStrings.Key+" "+key,14,bold:true),TuningButton("♯",UiStrings.RaiseKeyForPlaylist,"Page Up",()=>ChangeKey(1),CanEdit),
+        var tuning = Row(TuningButton("♭",UiStrings.LowerKeyForPlaylist,UiStrings.PageDown,()=>ChangeKey(-1),CanEdit),
+            Text(UiStrings.Key+" "+key,14,bold:true),TuningButton("♯",UiStrings.RaiseKeyForPlaylist,UiStrings.PageUp,()=>ChangeKey(1),CanEdit),
             new Border { Background=Brush.Parse("#D9E2EB"), Width=1, Height=24, Margin=new(3,0) },
-            TuningButton("minus",UiStrings.LowerMyCapo,"Ctrl+Page Down",()=>ChangeCapo(-1), tune.Capo > 0),
-            Text(UiStrings.Capo+" "+tune.Capo,14,bold:true),TuningButton("plus",UiStrings.RaiseMyCapo,"Ctrl+Page Up",()=>ChangeCapo(1), tune.Capo<11));
+            TuningButton("minus",UiStrings.LowerMyCapo,"Ctrl+"+UiStrings.PageDown,()=>ChangeCapo(-1), tune.Capo > 0),
+            Text(UiStrings.Capo+" "+tune.Capo,14,bold:true),TuningButton("plus",UiStrings.RaiseMyCapo,"Ctrl+"+UiStrings.PageUp,()=>ChangeCapo(1), tune.Capo<11));
         var paging = Row(compact ? Icon("caret-left",UiStrings.PreviousSong,()=>Step(-1),list.Index>0)
                 : Btn(UiStrings.Previous,()=>Step(-1),UiStrings.PreviousSong,light:true,enabled:list.Index>0,icon:"caret-left"),
             Text(list.Held==null ? $"{list.Index+1} / {list.Items.Length}" : UiStrings.OffList,14,"#44556A",true),

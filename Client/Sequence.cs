@@ -91,7 +91,7 @@ public sealed partial class Stage
         {
             feedback.Text="";
             clear.IsEnabled=order.Count>0;
-            count.Text=order.Count==0 ? UiStrings.WrittenOrder : Ui.Language=="en" ? $"{order.Count} steps" : UiStrings.Steps+" "+order.Count;
+            count.Text=order.Count==0 ? UiStrings.WrittenOrder : string.Format(UiStrings.StepCountFormat,order.Count);
             steps.Children.Clear();
             if (order.Count==0)
             {
@@ -128,7 +128,7 @@ public sealed partial class Stage
             var section=chart.Sections[i];
             var add=Btn(section.Label,()=>
             {
-                if (order.Count>=SongSequence.Limit) { feedback.Text=Ui.Language=="en" ? $"Choose up to {SongSequence.Limit} steps." : UiStrings.Steps+" ≤ "+SongSequence.Limit; return; }
+                if (order.Count>=SongSequence.Limit) { feedback.Text=string.Format(UiStrings.StepLimitFormat,SongSequence.Limit); return; }
                 order.Add(index);
                 Refresh(order.Count-1);
             },UiStrings.Append+" "+section.Label,light:true);

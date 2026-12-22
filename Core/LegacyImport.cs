@@ -15,7 +15,7 @@ internal static class LegacyImport
     private static XElement ReadDatabase(string source)
     {
         if (!OperatingSystem.IsWindows())
-            throw new PlatformNotSupportedException("Importing a SQL CE database requires the Windows desktop app.");
+            throw new PlatformNotSupportedException(Messages.ReaderUnavailable);
         var temp = Directory.CreateTempSubdirectory("WorshipInc-import-");
         try
         {
@@ -30,7 +30,7 @@ internal static class LegacyImport
                 RedirectStandardOutput = true, RedirectStandardError = true,
                 ArgumentList = { snapshot }
             };
-            using var process = Process.Start(start) ?? throw new IOException("Database reader unavailable.");
+            using var process = Process.Start(start) ?? throw new IOException(Messages.ReaderUnavailable);
             var error = process.StandardError.ReadToEndAsync();
             using var xml = new MemoryStream();
             process.StandardOutput.BaseStream.CopyTo(xml);
@@ -104,7 +104,7 @@ internal static class LegacyImport
                 entries.Add(new(song,shift));
             }
         }
-        if (songs.Count == 0 && skipped.Count > 0) throw new InvalidDataException("No readable songs found.");
+        if (songs.Count == 0 && skipped.Count > 0) throw new InvalidDataException(Messages.NoReadableSongs);
         return ([..songs.Values],new([..entries],index),[..skipped]);
     }
 }

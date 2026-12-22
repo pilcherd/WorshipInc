@@ -307,9 +307,11 @@ public sealed partial class Stage
                     Finish(i);
                     var fallback = tag switch
                     {
-                        "sov" => "Verse", "soc"=>"Chorus", "sob"=>"Bridge",
+                        "sov" or "start_of_verse" => UiStrings.Verse,
+                        "soc" or "start_of_chorus" => UiStrings.Chorus,
+                        "sob" or "start_of_bridge" => UiStrings.Bridge,
                         _ when tag.Length>9 => char.ToUpperInvariant(tag[9])+tag[10..].Replace('_',' '),
-                        _=>"Section"
+                        _=>UiStrings.Section
                     };
                     block = new(i,tag,value.Length == 0 ? fallback : value);
                 }
@@ -458,7 +460,7 @@ public sealed partial class Stage
 
         private Control Heading(Block block)
         {
-            var title = Field(block.Label,UiStrings.SectionName,name=>
+            var title = Field(block.Header < 0 ? UiStrings.Song : block.Label,UiStrings.SectionName,name=>
             {
                 if (block.Header < 0) return;
                 Remember(block.Header+5);

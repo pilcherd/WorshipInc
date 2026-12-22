@@ -19,7 +19,7 @@ public sealed class LibraryAccess
 
     public LibraryAccess(string input, bool editor)
     {
-        const string invalid = "Paste a full HTTPS container SAS URL for Azure Blob Storage.";
+        var invalid = Messages.InvalidSas;
         if (input.Length > 8192 || !Uri.TryCreate(input.Trim(),UriKind.Absolute,out var url)
             || url.Scheme != Uri.UriSchemeHttps || !url.IsDefaultPort || url.UserInfo != "" || url.Fragment != ""
             || !Regex.IsMatch(url.Host,@"\A[a-z0-9]{3,24}\.blob\.core\.windows\.net\z")
@@ -43,8 +43,8 @@ public sealed class LibraryAccess
             if (!permissions.Contains('r') || !permissions.Contains('l') ||
                 permissions.Any(c=>!(editor ? "rcwl" : "rl").Contains(c)) || editor != permissions.Contains('w'))
                 throw new InvalidDataException(editor
-                    ? "Use an editor SAS with Read, List and Write. Create is optional. Omit delete permissions."
-                    : "Use a musician SAS with only Read and List.");
+                    ? Messages.EditorPermissions
+                    : Messages.ReaderPermissions);
         }
         Editor = editor;
         Container = url.GetLeftPart(UriPartial.Path).TrimEnd('/');
@@ -136,7 +136,7 @@ public sealed class AzureSongs : ICloudSongs
 
     public async Task<string> WritePlaylist(Guid id,string json,string? ifMatch,CancellationToken token)
     {
-        if (!editor) throw new InvalidOperationException("Read-only library.");
+        if (!editor) throw new InvalidOperationException(Messages.ReadOnly);
         var options=new BlobUploadOptions
         {
             Conditions=ifMatch==null ? new() { IfNoneMatch=ETag.All } : new() { IfMatch=new ETag(ifMatch) },
@@ -148,8 +148,8 @@ public sealed class AzureSongs : ICloudSongs
 
     public async Task<string> Write(Song song, bool archived, string? ifMatch, string editorName, CancellationToken token)
     {
-        if (!editor) throw new InvalidOperationException("Read-only library.");
-        if (song.IsPrivate) throw new InvalidOperationException("Private songs stay on this device.");
+        if (!editor) throw new InvalidOperationException(Messages.ReadOnly);
+        if (song.IsPrivate) throw new InvalidOperationException(Messages.PrivateSong);
         static string Encode(string value) => Uri.EscapeDataString(string.Concat(value.EnumerateRunes().Take(80)));
         var chart = song.Chart;
         var options = new BlobUploadOptions
@@ -169,10 +169,10 @@ public sealed class AzureSongs : ICloudSongs
     // Azure exceptions may contain request URLs. Never present their raw messages.
     public static string Explain(Exception error) => error switch
     {
-        RequestFailedException { Status: 401 or 403 } => "Azure declined access. Check the SAS permissions and expiry.",
-        RequestFailedException { Status: 404 } => "The container or song is unavailable. Sync again or check the address.",
-        RequestFailedException { Status: 409 or 412 } => "The remote song changed. Sync again to review it.",
-        OperationCanceledException => "Sync paused.",
-        _ => "Could not sync. Check your connection and SAS. Local changes are still saved."
+        RequestFailedException { Status: 401 or 403 } => Messages.AzureDenied,
+        RequestFailedException { Status: 404 } => Messages.AzureUnavailable,
+        RequestFailedException { Status: 409 or 412 } => Messages.AzureChanged,
+        OperationCanceledException => Messages.SyncPaused,
+        _ => Messages.SyncFailed
     };
 }

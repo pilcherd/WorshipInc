@@ -181,7 +181,7 @@ internal sealed class IPadDisplay : ITabletDisplay
                 ? scene.EffectiveGeometry.CoordinateSpace : scene.CoordinateSpace;
             var size=space.Bounds.Size;
             if (size.Width<=0 || size.Height<=0) return null;
-            return new("iPad external display",$"External display   •   {size.Width:0} × {size.Height:0}",
+            return new("iPad external display",$"{UiStrings.ExternalDisplay}   •   {size.Width:0} × {size.Height:0}",
                 (double)size.Width/(double)size.Height);
         }
     }

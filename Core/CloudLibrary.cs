@@ -46,7 +46,7 @@ public sealed partial class CloudLibrary
                 ?? throw new InvalidDataException("Cannot open sync state.")
             : new(access.Container,[]);
         if (index.Container != access.Container)
-            throw new InvalidOperationException("Disconnect the current library before connecting a different container.");
+            throw new InvalidOperationException(Messages.DisconnectFirst);
         if (index.Songs == null || index.Songs.Any(p=>p.Value == null || p.Key != p.Value.LocalId))
             throw new InvalidDataException("Invalid sync state.");
     }
@@ -66,14 +66,14 @@ public sealed partial class CloudLibrary
     public void Forget()
     {
         if (Running || Pending > 0 || Conflicts > 0)
-            throw new InvalidOperationException("Finish syncing or resolve pending edits before disconnecting.");
+            throw new InvalidOperationException(Messages.FinishSync);
         foreach (var item in SharedPlaylists.ToArray())
             library.Playlists.Put(new StoredPlaylist(item.List,LocalOnly:true));
         File.Delete(path);
     }
     private void RequireWrite()
     {
-        if (!CanWrite) throw new InvalidOperationException("This is a read-only library. Save a personal copy to edit.");
+        if (!CanWrite) throw new InvalidOperationException(Messages.ReadOnly);
     }
     private void Track(SongLink link)
     {
@@ -96,7 +96,7 @@ public sealed partial class CloudLibrary
     public void Edit(Song song)
     {
         if (Find(song.Id) is not {} entry) { library.Store(song); return; }
-        if (song.IsPrivate) throw new InvalidOperationException("Make a private copy of a shared song.");
+        if (song.IsPrivate) throw new InvalidOperationException(Messages.PrivateCopy);
         RequireWrite();
         _ = song.Chart;
         if (!entry.Pending) Track(entry with { Pending = true });
@@ -214,7 +214,7 @@ public sealed partial class CloudLibrary
         RequireWrite();
         if (Running || Find(before.LocalId)!=before || before.NeedsReview || before.Pending ||
             version.Id!=before.BlobId || preview.Id!=version.Id)
-            throw new InvalidOperationException("Sync and reopen history before restoring.");
+            throw new InvalidOperationException(Messages.SyncThenRetry);
         Edit(new(before.LocalId,preview.Source));
         Archive(before.LocalId,version.Archived);
         Updated?.Invoke(library.Songs[before.LocalId]);
@@ -223,7 +223,7 @@ public sealed partial class CloudLibrary
     public void Resolve(SongLink seen,Resolution choice,Song? preview = null)
     {
         if (Running || Find(seen.LocalId)!=seen || !seen.NeedsReview)
-            throw new InvalidOperationException("Sync and reopen the conflict to see the latest version.");
+            throw new InvalidOperationException(Messages.SyncThenRetry);
         if (choice == Resolution.ReplaceShared)
         {
             RequireWrite();
@@ -237,7 +237,7 @@ public sealed partial class CloudLibrary
             return;
         }
         if (seen.Conflict == null || preview?.Id!=seen.BlobId)
-            throw new InvalidOperationException("Load the shared revision first.");
+            throw new InvalidOperationException(Messages.SyncThenRetry);
         if (choice == Resolution.KeepBoth)
             library.PrivateCopy(library.Songs[seen.LocalId],library.PrivateTitle(library.Songs[seen.LocalId]));
         Accept(new(seen.LocalId,preview.Source),seen.Conflict);

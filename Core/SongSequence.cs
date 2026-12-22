@@ -31,7 +31,7 @@ public static class SongSequence
         if (order.Count>0 && !order.SequenceEqual(Enumerable.Range(0,count)))
         {
             if (order.Count>Limit || order.Any(i=>i<0 || i>=count))
-                throw new InvalidDataException("Choose valid sections for the sequence.");
+                throw new InvalidDataException(Messages.InvalidSequence);
             lines.Insert(0,Prefix+" "+string.Join(" ",order.Select(i=>(i+1).ToString(CultureInfo.InvariantCulture))));
         }
         return string.Join(newline,lines);

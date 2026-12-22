@@ -27,7 +27,7 @@ internal static class Ui
     {
         Preference = Codes.Contains(preference) ? preference : "";
         var language = Preference.Length == 0 ? Resolve(CultureInfo.CurrentUICulture.Name) : Preference;
-        UiStrings.Culture = CultureInfo.GetCultureInfo(language);
+        UiStrings.Culture = Messages.Culture = CultureInfo.GetCultureInfo(language);
         Language = language;
     }
 
@@ -47,6 +47,33 @@ internal static class Ui
         File.Move(file+".tmp",file,true);
         Apply(preference);
     }
+
+    internal static string Access(string access) => access switch
+    {
+        GroupWire.Editor => "Azure • "+UiStrings.PlaylistEditorAccess,
+        GroupWire.Reader => "Azure • "+UiStrings.PlaylistMusicianAccess,
+        GroupWire.Library => UiStrings.TwoWaySync,
+        GroupWire.Everything => UiStrings.PlaylistHeading+" + "+UiStrings.TwoWaySync,
+        GroupWire.Playlist => UiStrings.PlaylistOnly,
+        _ => access
+    };
+
+    internal static string Device(string name) => name == GroupWire.Device ? UiStrings.NearbyDevice : name;
+
+    internal static string Leader(string name) => name == GroupWire.Host ? UiStrings.ThePublisher :
+        name.StartsWith(GroupWire.PlayerPrefix,StringComparison.Ordinal) &&
+        int.TryParse(name.AsSpan(GroupWire.PlayerPrefix.Length),out int id)
+            ? string.Format(UiStrings.PlayerFormat,id) : name;
+
+    internal static string GroupError(string error) => error switch
+    {
+        GroupWire.LeaderKeyOnly => UiStrings.LeaderKeyOnly,
+        GroupWire.CannotShareSong => UiStrings.CannotShareSong,
+        GroupWire.SongRemoved => UiStrings.SongRemoved,
+        GroupWire.Declined => UiStrings.JoinDeclined,
+        GroupWire.Changed or GroupWire.RetryLead or GroupWire.Review => UiStrings.GroupChanged,
+        _ => error
+    };
 
     internal static string Songs(int count)
     {

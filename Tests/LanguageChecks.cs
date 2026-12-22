@@ -15,10 +15,18 @@ internal static partial class Program
         var before=new Library(path).Last.Items.Select(i=>(i.Song.Id,i.Song.Source,i.Shift)).ToArray();
         static Dictionary<string,string> ReadCatalog(System.Globalization.CultureInfo culture)
         {
-            var resources=UiStrings.ResourceManager.GetResourceSet(culture,true,false)
-                ?? throw new InvalidOperationException($"Missing translation resources for {culture.Name}");
-            return resources.Cast<System.Collections.DictionaryEntry>()
-                .ToDictionary(entry=>(string)entry.Key,entry=>(string)entry.Value!);
+            var catalog=new Dictionary<string,string>();
+            foreach (var manager in new[] { UiStrings.ResourceManager, Messages.ResourceManager })
+            {
+                var resources=manager.GetResourceSet(culture,true,false)
+                    ?? throw new InvalidOperationException($"Missing {manager.BaseName} resources for {culture.Name}");
+                foreach (System.Collections.DictionaryEntry entry in resources)
+                {
+                    var prefix=manager==Messages.ResourceManager ? "Core." : "";
+                    catalog.Add(prefix+(string)entry.Key,(string)entry.Value!);
+                }
+            }
+            return catalog;
         }
         var english=ReadCatalog(System.Globalization.CultureInfo.InvariantCulture);
         var keys=english.Keys.ToHashSet();
@@ -54,6 +62,13 @@ internal static partial class Program
                 Check(original.MinimumArgumentCount==translated.MinimumArgumentCount,code+" format "+key);
             }
             Select(code);
+            Check(AzureSongs.Explain(new OperationCanceledException())==catalog["Core.SyncPaused"] &&
+                Ui.Access(GroupWire.Library)==catalog["TwoWaySync"] &&
+                Ui.GroupError(GroupWire.Declined)==catalog["JoinDeclined"] &&
+                SharingFirewall.Evaluate("app.exe","192.168.1.0/24","Private","Ready").Message.Contains(catalog["FirewallReady"]),
+                code+" live sync, access, join and firewall messages");
+            try { SongPaste.Parse(""); throw new Exception("Expected invalid paste"); }
+            catch (InvalidDataException ex) { Check(ex.Message==catalog["Core.SongLength"],code+" pasted song validation"); }
             Check(Ui.Language==code && shows(catalog["Settings"]) && UiStrings.Settings==catalog["Settings"],
                 code+" settings refresh and typed translation");
             click(UiStrings.Close);

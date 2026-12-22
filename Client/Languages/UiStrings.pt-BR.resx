@@ -473,4 +473,48 @@
   <data name="Song" xml:space="preserve"><value>música</value></data>
   <data name="Songs" xml:space="preserve"><value>músicas</value></data>
   <data name="ThePublisher" xml:space="preserve"><value>o anfitrião</value></data>
+  <data name="Guest" xml:space="preserve"><value>Convidado</value></data>
+  <data name="CloseOldApp" xml:space="preserve"><value>Feche o aplicativo antigo e tente novamente.</value></data>
+  <data name="Picture" xml:space="preserve"><value>Imagem</value></data>
+  <data name="Screen" xml:space="preserve"><value>Tela</value></data>
+  <data name="PageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="PageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="ProjectorSetup" xml:space="preserve"><value>Entre em um grupo ou crie um e toque no projetor na tela da música. Configure a tela no computador conectado.</value></data>
+  <data name="SampleTitle" xml:space="preserve"><value>Luz da manhã</value></data>
+  <data name="SampleLineOne" xml:space="preserve"><value>Luz da manhã sobre a água</value></data>
+  <data name="SampleLineTwo" xml:space="preserve"><value>As ruas tranquilas começam a cantar</value></data>
+  <data name="StepCountFormat" xml:space="preserve"><value>{0} etapas</value></data>
+  <data name="StepLimitFormat" xml:space="preserve"><value>Escolha até {0} etapas.</value></data>
+  <data name="PlayCountFormat" xml:space="preserve"><value>{0} reproduções</value></data>
+  <data name="OnePlay" xml:space="preserve"><value>1 reprodução</value></data>
+  <data name="KeepAwakeFailed" xml:space="preserve"><value>O Windows não conseguiu manter a tela ligada.</value></data>
+  <data name="OutsideNetworkFormat" xml:space="preserve"><value>{0} está fora da rede local. Confira o endereço Wi-Fi do anfitrião e as rotas da VPN. Você pode tentar uma conexão direta.</value></data>
+  <data name="Firewall" xml:space="preserve"><value>Firewall do Windows</value></data>
+  <data name="NetworkPrivate" xml:space="preserve"><value>privada</value></data>
+  <data name="NetworkPublic" xml:space="preserve"><value>pública</value></data>
+  <data name="NetworkDomain" xml:space="preserve"><value>domínio</value></data>
+  <data name="FirewallUnknown" xml:space="preserve"><value>Não foi possível verificar o firewall. Confira os aplicativos permitidos na Segurança do Windows.</value></data>
+  <data name="RunAppForPublishing" xml:space="preserve"><value>Execute WorshipInc.exe para configurar a publicação local.</value></data>
+  <data name="ConnectNetworkFirst" xml:space="preserve"><value>Conecte-se ao Wi-Fi ou Ethernet antes de configurar a publicação.</value></data>
+  <data name="FirewallReady" xml:space="preserve"><value>Nenhuma regra adicional de firewall é necessária.</value></data>
+  <data name="FirewallManaged" xml:space="preserve"><value>O Windows restringe conexões de entrada. Peça ao administrador para permitir a publicação. Você ainda pode entrar em um grupo.</value></data>
+  <data name="FirewallBlocked" xml:space="preserve"><value>O firewall bloqueia esta cópia do Worship Inc. Confira a regra na Segurança do Windows antes de publicar.</value></data>
+  <data name="FirewallPrompt" xml:space="preserve"><value>Permitir solicitações TCP de entrada no Worship Inc? Apenas em redes confiáveis. A regra vale para outras redes com o mesmo perfil e sub-rede. O Windows pedirá autorização de administrador. Você pode entrar sem essa regra.</value></data>
+  <data name="FirewallSetupFailed" xml:space="preserve"><value>Falha ao iniciar a configuração do firewall.</value></data>
+  <data name="FirewallRuleFailed" xml:space="preserve"><value>O Windows não adicionou a regra. Verifique suas permissões de administrador.</value></data>
+  <data name="FirewallCancelled" xml:space="preserve"><value>Autorização cancelada. Nenhuma regra adicionada.</value></data>
+  <data name="CloudOpenFailed" xml:space="preserve"><value>Erro ao abrir credenciais ou índice. Reconecte o mesmo contêiner.</value></data>
+  <data name="CloudSaveFailed" xml:space="preserve"><value>Falha ao salvar a biblioteca. Confira o armazenamento e as credenciais.</value></data>
+  <data name="SkippedFilesFormat" xml:space="preserve"><value>Arquivos indisponíveis ou em alteração ignorados – {0}. Sincronize novamente.</value></data>
+  <data name="RecoveredPlaylistsFormat" xml:space="preserve"><value>Listas em conflito salvas localmente – {0}</value></data>
+  <data name="PrivateConflictsFormat" xml:space="preserve"><value>Conflitos salvos como cópias privadas – {0}</value></data>
+  <data name="JoinedKeepLibrary" xml:space="preserve"><value>Você entrou na lista. Desconecte a biblioteca atual antes de entrar em outra.</value></data>
+  <data name="PlayerFormat" xml:space="preserve"><value>Músico {0}</value></data>
+  <data name="NearbyDevice" xml:space="preserve"><value>Dispositivo próximo</value></data>
+  <data name="JoinDeclined" xml:space="preserve"><value>O anfitrião recusou sua solicitação.</value></data>
+  <data name="GroupChanged" xml:space="preserve"><value>O líder ou a lista mudou. Tente novamente.</value></data>
+  <data name="TwoWaySync" xml:space="preserve"><value>Sincronização local bidirecional de músicas</value></data>
+  <data name="LeaderKeyOnly" xml:space="preserve"><value>Só o líder pode mudar o tom da música.</value></data>
+  <data name="CannotShareSong" xml:space="preserve"><value>Não foi possível adicionar esta música à lista compartilhada.</value></data>
+  <data name="SongRemoved" xml:space="preserve"><value>A música não está mais na lista.</value></data>
 </root>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AzureDenied" xml:space="preserve"><value>Azure imekataa ufikiaji. Kagua ruhusa na muda wa SAS.</value></data>
+  <data name="AzureUnavailable" xml:space="preserve"><value>Kontena au wimbo haupatikani. Kagua anwani na usawazishe tena.</value></data>
+  <data name="AzureChanged" xml:space="preserve"><value>Wimbo ulioshirikiwa umebadilika. Sawazisha tena ili ukague.</value></data>
+  <data name="SyncPaused" xml:space="preserve"><value>Usawazishaji umesitishwa.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Usawazishaji umeshindwa. Kagua muunganisho na SAS. Mabadiliko yamehifadhiwa hapa.</value></data>
+  <data name="SongLength" xml:space="preserve"><value>Weka wimbo usiozidi herufi 250,000.</value></data>
+  <data name="MissingSongContent" xml:space="preserve"><value>Weka kichwa na angalau mstari mmoja wa maneno au kodi.</value></data>
+  <data name="SongTitleTaken" xml:space="preserve"><value>Chagua kichwa cha wimbo ambacho hakijatumika.</value></data>
+  <data name="InvalidSequence" xml:space="preserve"><value>Chagua sehemu sahihi kwa mpangilio.</value></data>
+  <data name="PlaylistMissingSongs" xml:space="preserve"><value>Nyimbo zingine hazipo. Sawazisha maktaba kabla ya kufungua orodha.</value></data>
+  <data name="PlaylistDeleted" xml:space="preserve"><value>Orodha hii imefutwa.</value></data>
+  <data name="PrivatePlaylistGroup" xml:space="preserve"><value>Ondoka kwenye kikundi kufungua orodha binafsi.</value></data>
+  <data name="PlaylistNameLimit" xml:space="preserve"><value>Weka jina la orodha lisilozidi herufi 100.</value></data>
+  <data name="PlaylistLength" xml:space="preserve"><value>Chagua nyimbo 1 hadi 1,000 za kuhifadhi.</value></data>
+  <data name="PlaylistNameTaken" xml:space="preserve"><value>Jina linatumika. Fungua orodha ili usasishe au chagua jina jingine.</value></data>
+  <data name="ManageSharedPlaylist" xml:space="preserve"><value>Dhibiti orodha hii kwenye maktaba ya pamoja.</value></data>
+  <data name="InvalidDeviceName" xml:space="preserve"><value>Tumia herufi, tarakimu, nafasi, vistari, mistari ya chini au apostrofi.</value></data>
+  <data name="ShorterDeviceName" xml:space="preserve"><value>Chagua jina fupi zaidi la kifaa.</value></data>
+  <data name="InvalidSas" xml:space="preserve"><value>Bandika URL kamili ya HTTPS SAS ya kontena la Azure Blob Storage.</value></data>
+  <data name="DistinctUrls" xml:space="preserve"><value>Tumia URL tofauti za kontena lilelile.</value></data>
+  <data name="FinishSync" xml:space="preserve"><value>Kamilisha usawazishaji au shughulikia mabadiliko kabla ya kutenganisha.</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Maktaba ya kusoma tu. Hifadhi nakala binafsi ili uhariri.</value></data>
+  <data name="CentralAddress" xml:space="preserve"><value>Weka anwani ya HTTPS ya Central au localhost kwa majaribio.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Imeshindikana kuingia. Kagua tovuti na vitambulisho.</value></data>
+  <data name="SongUnavailable" xml:space="preserve"><value>Wimbo haupatikani.</value></data>
+  <data name="PublisherTimeout" xml:space="preserve"><value>Mwenyeji hakujibu. Jaribu tena.</value></data>
+  <data name="ApprovalWarning" xml:space="preserve"><value>Idhini hazikupakiwa. Idhinisha vifaa tena.</value></data>
+  <data name="PlaylistWarning" xml:space="preserve"><value>Haiwezi kusoma playlists.json. Orodha zimezimwa kulinda faili.</value></data>
+  <data name="HistoryWarning" xml:space="preserve"><value>Haiwezi kusoma play-history.json. Kurekodi kumesitishwa ili kulinda historia.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Imeshindikana kurejesha orodha. Maktaba bado inapatikana.</value></data>
+  <data name="SkippedChartFormat" xml:space="preserve"><value>Wimbo usiosomeka umerukwa – {0}</value></data>
+  <data name="ImportSummaryFormat" xml:space="preserve"><value>Nyimbo {0} zimeingizwa. Zilizorukwa – {1}. Angalia import-skipped.txt.</value></data>
+  <data name="PlaylistChanged" xml:space="preserve"><value>Orodha imebadilika. Fungua tena au badili jina.</value></data>
+  <data name="SyncBeforeSaving" xml:space="preserve"><value>Sawazisha nyimbo kabla ya kuhifadhi.</value></data>
+  <data name="EditorPermissions" xml:space="preserve"><value>URL ya SAS ya mhariri • Soma, orodhesha, andika</value></data>
+  <data name="ReaderPermissions" xml:space="preserve"><value>URL ya SAS ya mwanamuziki • Soma na orodhesha tu</value></data>
+  <data name="DisconnectFirst" xml:space="preserve"><value>Tenganisha kabla ya kubadili kontena.</value></data>
+  <data name="PrivateSong" xml:space="preserve"><value>Hapa tu. Usisawazishe au kushiriki.</value></data>
+  <data name="PrivateCopy" xml:space="preserve"><value>Tumia kichwa tofauti. Nakala hii ni binafsi hapa tu.</value></data>
+  <data name="PlaylistUnavailable" xml:space="preserve"><value>Orodha haipatikani.</value></data>
+  <data name="SyncThenRetry" xml:space="preserve"><value>Sawazisha na ufungue tena ukurasa huu kwa toleo jipya.</value></data>
+  <data name="ShareablePlaylist" xml:space="preserve"><value>Chagua orodha ya ndani inayoweza kushirikiwa.</value></data>
+  <data name="ConnectPlaylistLibrary" xml:space="preserve"><value>Unganisha kwanza maktaba ya orodha hii.</value></data>
+  <data name="RemoveUnsharedSongs" xml:space="preserve"><value>Ondoa nyimbo binafsi, zinazokosekana au zilizohifadhiwa kwenye kumbukumbu kabla ya kushiriki.</value></data>
+  <data name="ReaderUnavailable" xml:space="preserve"><value>Hifadhidata ya zamani inahitaji programu ya Windows na faili zake za uingizaji.</value></data>
+  <data name="NoReadableSongs" xml:space="preserve"><value>Hakuna nyimbo zinazosomeka.</value></data>
+  <data name="PlaylistTooLarge" xml:space="preserve"><value>Orodha iliyoshirikiwa inazidi MB 8.</value></data>
+  <data name="JoinFirst" xml:space="preserve"><value>Jiunge na mwenyeji kwanza.</value></data>
+  <data name="NoLocalSync" xml:space="preserve"><value>Usawazishaji wa ndani haujawashwa kwa kipindi hiki.</value></data>
+  <data name="KeychainErrorFormat" xml:space="preserve"><value>Ufikiaji wa Keychain umeshindwa ({0}).</value></data>
+</root>
