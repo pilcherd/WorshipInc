@@ -323,7 +323,8 @@ public sealed partial class Stage
 
     private void Settings()
     {
-        var panel = new StackPanel { Spacing = 5 };
+        // Leave room for the overlay scrollbar even when its thumb expands on hover.
+        var panel = new StackPanel { Spacing = 5, Margin = new(0,0,16,0) };
         void Section(string name)
         {
             var label=Text(name,12,"#536C84",true);
@@ -411,12 +412,7 @@ public sealed partial class Stage
             { Pending: >0 } => Ui.T("Pending")+" • "+cloud.Pending,
             _ => Ui.T("Sync, share and review songs")
         },CloudDialog);
-        if (list.Current is {} entry && (peer==null || songsOnly) && CanEdit)
-        {
-            Section(Ui.T("CURRENT SONG"));
-            Link("pencil-simple",Ui.T("Edit song"),entry.Song.Chart.Title,()=>Editor(entry.Song));
-        }
-        Dialog(Ui.T("Settings"),panel,maxWidth:590);
+        Dialog(Ui.T("Settings"),panel,maxWidth:606);
     }
 
     private void SheetSettings()

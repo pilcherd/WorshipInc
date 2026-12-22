@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -23,6 +24,10 @@ internal static partial class Program
         {
             var selector=window.GetVisualDescendants().OfType<ComboBox>().Single(c=>
                 c.IsEffectivelyVisible && AutomationProperties.GetName(c)==Ui.T("Language"));
+            var scroll=selector.GetVisualAncestors().OfType<ScrollViewer>().First();
+            var right=selector.TranslatePoint(new Point(selector.Bounds.Width,0),scroll);
+            Check(right.HasValue && right.Value.X<=scroll.Bounds.Width-15 &&
+                !shows(Ui.T("CURRENT SONG")), "settings reserve scrollbar space and omit duplicate song editing");
             selector.SelectedIndex=Array.IndexOf(Ui.Codes,code);
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
