@@ -120,12 +120,57 @@ internal sealed class WindowsDiscovery : Discovery
         finally { Marshal.FreeHGlobal(ptr); }
     }
 
+    // WinDNS can return a complete browse answer even when DnsServiceResolve
+    // never completes for the remote Windows publisher. Match within one reply.
+    internal sealed class BrowseAnswer(LanAddress? lan = null)
+    {
+        private readonly Dictionary<string,(string Host,int Port)> services = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string,string> addresses = new(StringComparer.OrdinalIgnoreCase);
+
+        internal void ServiceRecord(string name, string host, int port) =>
+            services[name.TrimEnd('.')] = (host.TrimEnd('.'),port);
+        internal void AddressRecord(string host, System.Net.IPAddress ip)
+        {
+            host = host.TrimEnd('.');
+            if (lan?.Contains(ip) == true || !addresses.ContainsKey(host)) addresses[host] = ip.ToString();
+        }
+        internal Room? Find(string instance)
+        {
+            if (!services.TryGetValue(instance.TrimEnd('.'),out var service) || service.Port == 0 ||
+                !addresses.TryGetValue(service.Host,out var ip)) return null;
+            return new Room(instance.Split('.')[0].Replace(@"\032"," "),ip,service.Port);
+        }
+    }
+
+    private BrowseAnswer ReadAnswer(nint result)
+    {
+        var answer = new BrowseAnswer(lan);
+        for (var p = result; p != 0;)
+        {
+            var rr = Marshal.PtrToStructure<Record>(p);
+            if (rr.Ttl != 0 && rr.Kind is 1 or 33 && Marshal.PtrToStringUni(rr.Name) is {} owner)
+            {
+                if (rr.Kind == 1 && rr.Size >= 4)
+                    answer.AddressRecord(owner,new System.Net.IPAddress((uint)rr.Target));
+                else if (rr.Kind == 33 && rr.Size >= IntPtr.Size + 6 && Marshal.PtrToStringUni(rr.Target) is {} host)
+                {
+                    // DNS_SRV_DATAW is a target pointer, priority, weight, then port.
+                    int offset = Marshal.SizeOf<Record>() + 2 * sizeof(ushort);
+                    answer.ServiceRecord(owner,host,unchecked((ushort)Marshal.ReadInt16(p,offset)));
+                }
+            }
+            p = rr.Next;
+        }
+        return answer;
+    }
+
     private static void OnBrowse(int status, nint context, nint result)
     {
         try
         {
             if (!Active.TryGetValue(context, out var browser)) return;
             if (status != 0) { browser.Error(status); return; }
+            var answer = browser.ReadAnswer(result);
             for (var p = result; p != 0;)
             {
                 var rr = Marshal.PtrToStructure<Record>(p);
@@ -135,6 +180,11 @@ internal sealed class WindowsDiscovery : Discovery
                 {
                     browser.lastResolve.TryRemove(name, out _);
                     browser.Withdraw(name.Split('.')[0].Replace(@"\032"," "));
+                    continue;
+                }
+                if (answer.Find(name) is {} room)
+                {
+                    browser.Report(room);
                     continue;
                 }
                 // Suppress duplicate replies briefly. A publisher moving to another Wi-Fi

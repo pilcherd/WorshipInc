@@ -118,8 +118,24 @@ internal static partial class Program
         finally { window.Close(); }
     }
 
+    private static void CheckWindowsBrowseAnswer()
+    {
+        var service=new Room("Worship Inc MUSIC-PC-0123456789ABCDEF","",61945);
+        var answer=new WindowsDiscovery.BrowseAnswer(new LanAddress("Wi-Fi",IPAddress.Parse("192.0.2.11"),24));
+        var instance=service.Name+"."+Discovery.Type+".local";
+        answer.AddressRecord("Other.local",IPAddress.Parse("192.0.2.99"));
+        answer.ServiceRecord(instance,"MUSIC-PC.local",service.Port);
+        Check(answer.Find(instance)==null,"unrelated addresses leave WinDNS resolution enabled");
+        answer.AddressRecord("Music-PC.local.",IPAddress.Parse("192.0.2.118"));
+        answer.AddressRecord("music-pc.local",IPAddress.Parse("198.51.100.2"));
+        Check(answer.Find(instance+".")==service with { Host="192.0.2.118" },
+            "Windows browse matches SRV and A despite case, preserving the LAN address, high port and pin");
+        Check(answer.Find("Other."+Discovery.Type+".local")==null,"never reuse another instance's endpoint");
+    }
+
     private static void CheckAdvertisementRecovery()
     {
+        CheckWindowsBrowseAnswer();
         var time=new ManualClock();
         var wifi=new LanAddress("Wi-Fi",IPAddress.Parse("192.168.10.20"),24,6);
         LanAddress[] network=[wifi];
