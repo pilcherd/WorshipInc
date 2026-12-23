@@ -138,7 +138,7 @@ public sealed partial class Stage
     }
     private enum NavigationAction { None, Song, Verse }
 
-    private void Change(Playlist next, NavigationAction action = NavigationAction.None)
+    private void Change(Playlist next, NavigationAction action = NavigationAction.None, int lineStart=0)
     {
         var before=list;
         bool navigation=action!=NavigationAction.None;
@@ -148,7 +148,11 @@ public sealed partial class Stage
             // A playlist row has a starting section for navigation. Only an
             // explicit verse action may send that section to the audience.
             if (action==NavigationAction.Verse || next!=before || projectionSelection==null)
+            {
                 projectionSelection=ProjectionCue.From(next,wholeSong:action==NavigationAction.Song);
+                if (action==NavigationAction.Verse && projectionSelection!=null)
+                    projectionSelection=projectionSelection with { LineStart=lineStart,LineCount=display.LinesPerSlide };
+            }
             showLogo=false;
         }
         else if (projectionSelection?.Resolve(next)==null) projectionSelection=null;
@@ -217,7 +221,7 @@ public sealed partial class Stage
         {
             if (request.ControlProjector==true && FollowingLeader) PrepareFollowedSong();
             if (request.ControlProjector == true || projectorState?.Mine == true)
-                request = request with { Cue=OutputCue };
+                request = request with { Cue=request.ControlProjector==false ? null : OutputCue };
             Reply result;
             if (publisher != null) result = publisher.Local(request with { Live=true });
             else if (connection != null) result = await connection.Exchange(request);

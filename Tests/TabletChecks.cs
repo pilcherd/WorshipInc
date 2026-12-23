@@ -147,10 +147,10 @@ internal static partial class Program
         Check(ScreenChoice().ItemCount==3 && !display.Visible,"connection updates the selector and respects None");
         Click("Cancel");
         Monitor(1);
-        Check(display.Blank,"iPad automatic output starts black");
+        Check(!display.Visible,"iPad waits for control before using the screen");
         Click("Control projector");
         Click("Enable verse selection");
-        Check(display.Blank,"claiming the iPad projector alone leaves it blank");
+        Check(display.Blank,"verse mode waits for a selection");
         Swipe(150,5);
         Check(display.Blank && new Library(profile).Last.Index==0,"a swipe before the first song cannot select or project a verse");
         Click("1. Chorus");
@@ -164,12 +164,16 @@ internal static partial class Program
         display.Connect(true);
         Check(display.Lyrics==selected.Section.Lyrics,"reconnecting restores the active selection");
         Click("Release projector");
-        Check(display.Blank,"releasing tablet projection returns to black");
+        Check(!display.Visible,"releasing projection closes the external view");
+        Click("Control projector");
+        Check(display.Lyrics==new DisplaySettings().Slide(selected,null,null,true).Lyrics,
+            "retaking control immediately restores the whole song");
+        Click("Release projector");
         Monitor(0);
         Check(!display.Visible,"None closes tablet output");
         Monitor(2);
-        Check(display.Blank && DisplaySettings.Load(profile).Monitor==display.Screen!.Id,
-            "explicit tablet screen persists and starts in standby");
+        Check(!display.Visible && DisplaySettings.Load(profile).Monitor==display.Screen!.Id,
+            "explicit tablet screen persists without taking the screen");
         Click("Settings");
         Click("Song sheet");
         Click("Close");

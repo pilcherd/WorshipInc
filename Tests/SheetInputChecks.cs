@@ -11,6 +11,87 @@ using Worship;
 
 internal static partial class Program
 {
+    private static void CheckVerseGroups(string path)
+    {
+        var library=new Library(path);
+        var song=new Song(Guid.NewGuid(),"{title: Morning Light}\n{sov: Verse 1}\n[C]Morning light*\n[G]\nAcross the water\n[Am]Quiet streets\nBegin to sing\nA new day\n{eov}\n{soc: Chorus}\n[G]We sing\nTogether\nForever\n{eoc}");
+        library.Store(song);
+        library.Save(new Playlist([new(song)]),true);
+        var screen=new TestDisplay();
+        screen.Connect(true);
+        new DisplaySettings("").Save(path);
+        using var stage=new Stage(path,library) { TabletDisplay=screen };
+        var window=new Window { Content=stage, Width=1440,Height=850 };
+        window.Show();
+        void Click(string name)
+        {
+            var button=stage.GetVisualDescendants().OfType<Button>().First(b=>b.IsEffectivelyVisible && AutomationProperties.GetName(b)==name);
+            Check(button.IsEffectivelyEnabled,"enabled "+name);
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+        }
+        void Capture(string name)
+        {
+            window.UpdateLayout();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(2);
+            Dispatcher.UIThread.RunJobs();
+            using var frame=window.CaptureRenderedFrame();
+            frame!.Save(Path.Combine(AppContext.BaseDirectory,name+".png"));
+        }
+        Border[] Groups()=>stage.GetVisualDescendants().OfType<Border>().Where(b=>b.Tag is Stage.LyricGroup).ToArray();
+        try
+        {
+            Click("Settings"); Click("External display"); Click("Output & CCLI");
+            var picker=stage.GetVisualDescendants().OfType<ComboBox>().Single(b=>AutomationProperties.GetName(b)=="Lines per slide");
+            Check(picker.ItemCount==6 && picker.SelectedIndex==0,"six options default to whole verse");
+            for (int limit=1;limit<=5;limit++)
+            {
+                picker.SelectedIndex=limit;
+                var preview=stage.GetVisualDescendants().OfType<ProjectionSlide>().Single();
+                Check(((TextBlock)preview.Children[0]).Text!.Replace("   ","\n").Split('\n').Length==limit,
+                    $"preview uses {limit} lyric lines");
+            }
+            picker.SelectedIndex=2;
+            var uniform=stage.GetVisualDescendants().OfType<CheckBox>().Single(b=>AutomationProperties.GetName(b)=="Keep the same verse font size throughout each song");
+            Check(uniform.IsChecked==false,"uniform sizing is opt-in");
+            uniform.IsChecked=true;
+            Capture("line-settings");
+            Click("Save settings");
+            Click("Control projector");
+            Check(Groups().Length==0 && screen.Lyrics!.Contains("Forever"),"whole song ignores group limit");
+            Click("Enable verse selection");
+            Check(DisplaySettings.Load(path).UniformVerseSize,"uniform verse size persists across sessions");
+            Check(Groups().Length==5 && screen.Blank && DisplaySettings.Load(path).LinesPerSlide==2,
+                "split each section separately and ignore chord-only rows");
+            Click("Next section");
+            Check(screen.Lyrics=="Morning light\nAcross the water","first group contains two lyrics");
+            Click("Next section");
+            Check(screen.Lyrics=="Quiet streets\nBegin to sing","advance within the same verse");
+            Check(Groups()[0].Background==Avalonia.Media.Brushes.Transparent &&
+                Groups()[1].Background!=Avalonia.Media.Brushes.Transparent,"highlight follows the current group");
+            Capture("line-groups");
+            Click("Next section");
+            Check(screen.Lyrics=="A new day","short final group does not borrow chorus lyrics");
+            Click("Next section");
+            Check(screen.Lyrics=="We sing\nTogether","next section starts at the first group");
+            Click("Previous section");
+            Check(screen.Lyrics=="A new day","previous returns to final group");
+            var target=Groups()[1];
+            var point=target.TranslatePoint(new Point(12,12),window)!.Value;
+            window.MouseDown(point,MouseButton.Left);
+            window.MouseUp(point,MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+            Check(screen.Lyrics=="Quiet streets\nBegin to sing","direct group tap projects only its lyrics");
+            var cue=ProjectionCue.From(library.Last)! with { LineStart=2,LineCount=2 };
+            Check(new DisplaySettings().Slide(library.Last,library.Last,new("Leader",false,cue)).Lyrics==screen.Lyrics,
+                "receiver uses the controller's range");
+            Click("Project whole song");
+            Check(Groups().Length==0 && screen.Lyrics!.Contains("Forever") && new Library(path).Songs[song.Id].Source==song.Source,
+                "whole song restores the normal chart and leaves source untouched");
+        }
+        finally { window.Close(); }
+    }
+
     private static void CheckSheetInput(string path)
     {
         var library=new Library(path);
@@ -79,8 +160,10 @@ internal static partial class Program
                 Touch(RawPointerEventType.TouchEnd,point);
             }
             TapVerse();
-            Check(library.Last.Part==0 && display.Blank,"a lyric tap without control cannot select or project a verse");
+            Check(library.Last.Part==0 && !display.Visible,"a lyric tap without control cannot select or project a verse");
             Click("Control projector");
+            Check(display.Lyrics==new DisplaySettings().Slide(library.Last,null,null,true).Lyrics,
+                "projector shows current whole song before any tap");
             TapVerse();
             Check(library.Last.Part==0 && display.Lyrics==new DisplaySettings().Slide(library.Last,null,null,true).Lyrics,
                 "a chart tap in whole-song mode projects all lyrics without selecting the tapped verse");

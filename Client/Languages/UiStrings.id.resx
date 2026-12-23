@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Hanya pemimpin yang dapat mengubah nada dasar.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Lagu tidak dapat ditambahkan ke daftar putar bersama.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Lagu sudah tidak ada di daftar putar.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Baris per slide</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Seluruh bait</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Saat pemilihan bait aktif, setiap bagian memulai grup baru.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Gunakan ukuran huruf yang sama untuk semua bait lagu</value></data>
 </root>

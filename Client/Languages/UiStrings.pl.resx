@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Tylko lider może zmienić tonację utworu.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Nie można dodać utworu do udostępnionej playlisty.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Tego utworu nie ma już na playliście.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Wiersze na slajdzie</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Cała zwrotka</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>W trybie wyboru zwrotek każda sekcja zaczyna nową grupę.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Jednakowy rozmiar tekstu we wszystkich zwrotkach utworu</value></data>
 </root>

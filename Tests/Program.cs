@@ -73,9 +73,9 @@ internal static partial class Program
             "skip elevation for existing permissions, explicit blocks and managed or unknown firewall policy");
         CheckTuning();
         var section = new Section("Verse",["[C]First * ", "[G]", "[Am]second* [F]", "third", "Next line*"]);
-        Check(section.Lyrics=="First second third\nNext line" &&
-            section.DisplayLines().First()=="[C]First[G] [Am]second[F] third" &&
-            section.Lines[0]=="[C]First * ","join lyric continuations, retain chord order and preserve the source");
+        Check(section.Lyrics=="First\nsecond\nthird\nNext line" &&
+            section.DisplayLines().SequenceEqual(["[C]First","[G]","[Am]second[F]","third","Next line"]) &&
+            section.Lines[0]=="[C]First * ","ignore legacy join markers, retain chord order and preserve the source");
         Check(new Section("Verse",["a*b", "c"]).Lyrics=="a*b\nc","keep asterisks inside words");
         var split = Chart.Parse("{title: Test}\n{sov: Verse}\n[A]End*\n{eov}\n{soc: Chorus}\n[B]Start\n{eoc}");
         Check(split.Sections[0].Lyrics=="End" && split.Sections[1].Lyrics=="Start","never join across sections");
@@ -322,6 +322,7 @@ internal static partial class Program
             startup.Close();
         }
         CheckAdvertisementRecovery();
+        CheckVerseGroups(Path.Combine(path,"verse-groups"));
         CheckSheetInput(Path.Combine(path,"sheet-input"));
         CheckChordWrapping(Path.Combine(path,"word-wrap"));
         if (chartFile!=null) CheckSongFile(Path.Combine(path,"song-file"),chartFile);
@@ -447,6 +448,8 @@ internal static partial class Program
         Click("Control projector");
         Find<ComboBox>("Projection screen").SelectedIndex=1;
         Click("Save settings");
+        Check(screen.Lyrics==new DisplaySettings().Slide(new Library(path).Last,null,null,true).Lyrics,
+            "first projector setup immediately shows the current song");
         Click("Enable verse selection");
         Click("Edit sequence");
         Click("Append Chorus");
@@ -654,7 +657,7 @@ internal static partial class Program
         PressKey(Key.Down);
         Check(unselected.Children.Cast<Border>().All(t=>t.BorderBrush is not Avalonia.Media.ISolidColorBrush { Color.A:255 }) &&
             !Buttons().Any(b=>AutomationProperties.GetName(b)=="Next section") &&
-            new Library(path).Last.Part==originalPart && screen.Blank,
+            new Library(path).Last.Part==originalPart && !screen.Visible,
             "after projector release neither taps nor arrow keys select a verse");
         Click("Control projector");
         Click("Enable verse selection");

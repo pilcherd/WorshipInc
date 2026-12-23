@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Seul le responsable peut changer la tonalité du chant.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Impossible d’ajouter ce chant à la liste partagée.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Ce chant ne figure plus dans la liste.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Lignes par diapositive</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Couplet entier</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>En mode sélection de couplets, chaque section commence un nouveau groupe.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Garder la même taille de texte pour tous les couplets</value></data>
 </root>

@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
@@ -26,27 +25,10 @@ public record Song(Guid Id, string Source)
 
 public record Section(string Label, string[] Lines)
 {
-    // Keep the ChordPro rows intact for editing. A continuation belongs to this section only.
+    // Hide old continuation markers but keep the original rows and chord order.
     private static readonly Regex Continuation = new(@"\s*\*\s*(?=(?:\s|\[[^\]]+\])*$)");
-    public IEnumerable<string> DisplayLines()
-    {
-        StringBuilder? pending = null;
-        foreach (var line in Lines)
-        {
-            var marker = line.Contains('*') ? Continuation.Match(line) : null;
-            bool join = marker?.Success == true;
-            if (!join && pending == null) { yield return line; continue; }
-            var part = join ? line.Remove(marker!.Index,marker.Length).TrimEnd() : line;
-            pending ??= new StringBuilder();
-            bool hasWords = Chart.Words(part).Length > 0;
-            if (hasWords && pending.Length > 0) pending.Append(' ');
-            pending.Append(part.TrimStart());
-            if (join || !hasWords) continue;
-            yield return pending.ToString();
-            pending = null;
-        }
-        if (pending is { Length: >0 }) yield return pending.ToString();
-    }
+    public IEnumerable<string> DisplayLines() =>
+        Lines.Select(line => line.Contains('*') ? Continuation.Replace(line,"",1) : line);
 
     public string Lyrics => string.Join('\n', DisplayLines().Select(Chart.Words).Where(s => s.Length > 0));
 }

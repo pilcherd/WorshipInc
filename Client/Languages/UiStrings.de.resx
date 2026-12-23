@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Nur die Leitung kann die Tonart ändern.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Lied kann nicht zur geteilten Liste hinzugefügt werden.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Das Lied ist nicht mehr in der Liste.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Zeilen pro Folie</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Ganze Strophe</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Bei aktiver Strophenauswahl beginnt jeder Abschnitt eine neue Gruppe.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Gleiche Schriftgröße für alle Strophen eines Liedes</value></data>
 </root>

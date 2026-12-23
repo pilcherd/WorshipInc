@@ -417,7 +417,7 @@
   <data name="PublicPlaylistHint" xml:space="preserve"><value>This playlist will be available to publish and sync with a local group.</value></data>
   <data name="DeleteAzurePlaylistNotice" xml:space="preserve"><value>This removes it from the Azure library for everyone.</value></data>
   <data name="ThisRemovesTheSavedCopyOnThisDevice" xml:space="preserve"><value>This removes the saved copy on this device.</value></data>
-  <data name="BlankDisplayHint" xml:space="preserve"><value>This screen stays full-screen black until someone takes control with the projector icon and selects a song or section. Choose None to turn off this output.</value></data>
+  <data name="BlankDisplayHint" xml:space="preserve"><value>The projector button shows the current song. Release control to free the screen.</value></data>
   <data name="TimedOut" xml:space="preserve"><value>Timed out</value></data>
   <data name="Top" xml:space="preserve"><value>Top</value></data>
   <data name="AutomaticFontSizeHint" xml:space="preserve"><value>Turn off Auto to choose a size. Long sections still shrink to fit.</value></data>
@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Only the leader can change the current song’s key.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Cannot add this song to the shared playlist.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>That song is no longer in the playlist.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Lines per slide</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Whole verse</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Applies when verse selection is enabled. Each section starts a new group.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Keep the same verse font size throughout each song</value></data>
 </root>

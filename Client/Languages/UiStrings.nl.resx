@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Alleen de leider kan de toonsoort wijzigen.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Kan dit lied niet toevoegen aan de gedeelde lijst.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Dit lied staat niet meer in de lijst.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Regels per dia</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Hele couplet</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Bij coupletselectie begint elke sectie een nieuwe groep.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Houd de tekstgrootte per lied gelijk voor alle coupletten</value></data>
 </root>
