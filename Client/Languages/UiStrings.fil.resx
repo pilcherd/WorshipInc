@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Lider lang ang makakapagpalit ng tono ng kanta.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Hindi maidagdag ang kanta sa ibinahaging playlist.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Wala na ang kanta sa playlist.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Mga linya bawat slide</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Buong saknong</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Kapag pinagana ang pagpili ng saknong, bawat seksyon ay nagsisimula ng bagong grupo.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Panatilihin ang laki ng teksto sa lahat ng saknong ng awit</value></data>
 </root>

@@ -40,10 +40,16 @@ public record ProjectionStyle
         new[]{TextColor,EdgeColor,BackgroundColor}.All(c=>c is { Length:7 } && c[0]=='#' && c.Skip(1).All(char.IsAsciiHexDigit));
 }
 
-public record SlideContent(string Lyrics, string Credit, Guid? SongId = null);
+public record SlideContent(string Lyrics, string Credit, Guid? SongId = null, bool WholeSong = false)
+{
+    internal Chart? SizingChart { get; init; }
+    internal int GroupSize { get; init; }
+}
 
 public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string Ccli = "")
 {
+    public bool UniformVerseSize { get; init; }
+    public int LinesPerSlide { get; init; }
     public const string NoMonitor = "none";
     public ProjectionStyle Style { get; init; } = new();
     public Dictionary<Guid,ProjectionStyle> SongStyles { get; init; } = [];
@@ -63,6 +69,7 @@ public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string
             if (saved is { Monitor:not null, Ccli:not null })
                 return saved with
                 {
+                    LinesPerSlide = saved.LinesPerSlide is >=1 and <=5 ? saved.LinesPerSlide : 0,
                     Style = saved.Style is { Valid:true } ? saved.Style : new(),
                     SongStyles = (saved.SongStyles ?? []).Where(p=>p.Value is { Valid:true }).ToDictionary(),
                     LogoFit = Enum.IsDefined(saved.LogoFit) ? saved.LogoFit : PictureFit.Contain
@@ -75,21 +82,30 @@ public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string
     public void Save(string profile) =>
         Library.Write(FilePath(profile),JsonSerializer.Serialize(this,WireJson.Default.DisplaySettings));
 
-    public SlideContent Slide(Playlist local, Playlist? group, ProjectorState? state, bool wholeSong=false)
+    public SlideContent Slide(Playlist local, Playlist? group, ProjectorState? state, bool wholeSong=false, int lineStart=0)
     {
+        int count=LinesPerSlide;
         Playlist? target = local;
         if (group!=null)
         {
             if (state is not { Controller:not null,Cue:{} cue }) return new("","");
             target=cue.Resolve(group);
             wholeSong=cue.WholeSong;
+            count=cue.LineCount;
+            lineStart=cue.LineStart;
         }
         if (target?.Current?.Song is not { IsPrivate:false } song || target.Section is not {} section)
             return new("","");
         var lyrics=wholeSong
             ? string.Join("\n\n",song.Chart.Sections.Select(s=>s.Lyrics).Where(s=>!string.IsNullOrWhiteSpace(s)))
             : section.Lyrics;
-        return new(lyrics,Credit(song),song.Id);
+        if (!wholeSong && count is >=1 and <=5)
+            lyrics=string.Join('\n',lyrics.Split('\n').Skip(Math.Max(0,lineStart)).Take(count));
+        return new(lyrics,Credit(song),song.Id,wholeSong)
+        {
+            SizingChart=UniformVerseSize && !wholeSong ? song.Chart : null,
+            GroupSize=UniformVerseSize && !wholeSong && count is >=1 and <=5 ? count : 0
+        };
     }
 
     public string Credit(Song song) =>

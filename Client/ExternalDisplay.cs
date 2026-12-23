@@ -73,7 +73,8 @@ public sealed partial class Stage
         {
             var target=screenList.FirstOrDefault(s=>draft.Monitor=="" || s.Id==draft.Monitor);
             slide.Width=target==null ? 1920 : 1080d*target.Aspect;
-            var content=tab==3 ? draft.Slide(list,shared,projectorState,wholeSong) : example;
+            // Preview the verse grouping without sending a cue or changing the live output.
+            var content=tab==3 ? draft.Slide(list,null,null,false) : example;
             if (tab!=3 && selected!=null) content=content with { Credit=draft.Credit(selected) };
             var look=tab==3 ? draft.StyleFor(content.SongId) : style;
             if (content.SongId==null)
@@ -202,6 +203,12 @@ public sealed partial class Stage
                     ? UiStrings.ConnectDisplayHint
                     : UiStrings.NoExtendedDisplayDetected));
             }
+            fields.Children.Add(Labeled(UiStrings.LinesPerSlide,Choice(UiStrings.LinesPerSlide,
+                [UiStrings.WholeVerse,"1","2","3","4","5"],draft.LinesPerSlide,
+                n=>{ draft=draft with { LinesPerSlide=n }; Refresh(); })));
+            fields.Children.Add(Explanation(UiStrings.VerseLinesHint));
+            fields.Children.Add(Toggle(UiStrings.UniformVerseSize,draft.UniformVerseSize,
+                on=>{ draft=draft with { UniformVerseSize=on }; Refresh(); }));
             fields.Children.Add(help);
             if (Online) fields.Children.Add(Text(ProjectorStatus,14,"#08786E",true));
             var number=new TextBox { Text=draft.Ccli, Watermark=UiStrings.LeaveBlankToHideCredits,MaxLength=32 };
@@ -269,12 +276,19 @@ public sealed partial class Stage
             }
             try { pictures.Save(draft); draft.Save(profile); }
             catch (Exception ex) { Fail(ex); return; }
+            bool regroup=display.LinesPerSlide!=draft.LinesPerSlide && Driving;
+            if (regroup && projectionSelection is { WholeSong:false } verse)
+            {
+                int count=draft.LinesPerSlide;
+                projectionSelection=verse with { LineCount=count,LineStart=count==0 ? 0 : verse.LineStart/count*count };
+            }
             display=draft;
             if (display.Monitor==DisplaySettings.NoMonitor) localProjecting=false;
             else if (startOnSave && !Online) localProjecting=true;
             if (display.Logo==null) showLogo=false;
             CloseDialog();
             Draw();
+            if (regroup && Online) RefreshLive();
         }
 
         var scopeBox=Scroll(new StackPanel { Spacing=6,Children={caption,active,scope,reset} });

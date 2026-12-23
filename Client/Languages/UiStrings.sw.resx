@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Kiongozi pekee anaweza kubadili toni ya wimbo.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Wimbo hauwezi kuongezwa kwenye orodha iliyoshirikiwa.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>Wimbo haupo tena kwenye orodha.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Mistari kwa slaidi</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Beti nzima</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Uteuzi wa beti ukiwashwa, kila sehemu huanza kikundi kipya.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Tumia ukubwa sawa wa maandishi kwa beti zote za wimbo</value></data>
 </root>

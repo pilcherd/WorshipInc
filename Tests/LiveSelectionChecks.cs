@@ -127,7 +127,8 @@ internal static partial class Program
                 "taking the lead alone cannot enable verse selection");
             Click("Control projector");
             Check(WaitUntil(()=>Find("Enable verse selection").IsEffectivelyEnabled && stage.ExchangeIdle,3) &&
-                NoHighlight(),"projector control alone leaves the chart unselected");
+                NoHighlight() && screen.Lyrics==projected && host.Local(new(null,0)).Projector?.Cue?.WholeSong==true,
+                "leader immediately projects the current song without highlighting a verse");
             Click("Enable verse selection");
             Click("Previous section");
             Check(WaitUntil(()=>stage.ExchangeIdle && host.Local(new(null,0)).List?.Part==0,3),

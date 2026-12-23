@@ -47,12 +47,9 @@ public sealed partial class Stage
     // A song-only selection has no verse to show. Switching output modes
     // never picks a verse, and preserves one the operator already chose.
     private ProjectionCue? projectionSelection;
-    private ProjectionCue? OutputCue => projectionSelection switch
-    {
-        { WholeSong:true } when !wholeSong => null,
-        { WholeSong:false } verse when wholeSong => verse with { WholeSong=true },
-        _ => projectionSelection
-    };
+    private ProjectionCue? OutputCue => wholeSong
+        ? ProjectionCue.From(list,true)
+        : projectionSelection is { WholeSong:false } verse ? verse : null;
     private bool HighlightSection => CanSelectVerse && OutputCue is {} cue &&
         cue.SongId==list.Current?.Song.Id && cue.Part==list.Part;
     private bool RemoteDriver => projectorState is { Controller:not null, Mine:false };
@@ -107,8 +104,9 @@ public sealed partial class Stage
         {
             if (!Driving) return;
             wholeSong=!wholeSong;
-            UpdateMode();
-            RefreshSelection(list);
+            if (wholeSong) showLogo=false;
+            if (display.LinesPerSlide>0) Draw();
+            else { UpdateMode(); RefreshSelection(list); }
             if (Online) RefreshLive();
         };
         UpdateMode();
@@ -158,8 +156,29 @@ public sealed partial class Stage
                 Background=Brush.Parse("#D6E3EB")
             };
             block.Children.Add(Layout("Auto","Auto,*",(caption,0,0),(rule,0,1)));
+            var groups=new List<Border>();
+            StackPanel rows=block;
+            int lyricIndex=0;
             foreach (var line in section.DisplayLines())
-                if (chords || Chart.Words(line).Length > 0) block.Children.Add(Line(line, tune, chart.Key));
+            {
+                bool lyric=Chart.Words(line).Length>0;
+                if (!chords && !lyric) continue;
+                if (CanSelectVerse && display.LinesPerSlide>0 &&
+                    (groups.Count==0 || (lyric && lyricIndex==groups.Count*display.LinesPerSlide)))
+                {
+                    rows=new StackPanel { Spacing=3 };
+                    var group=new Border
+                    {
+                        Child=rows,Tag=new LyricGroup(lyricIndex),Background=Brushes.Transparent,
+                        BorderBrush=Brush.Parse("#D6E3EB"),BorderThickness=new(0,groups.Count==0 ? 0 : 1,0,0),
+                        Padding=new(5,3),CornerRadius=new(3)
+                    };
+                    groups.Add(group);
+                    block.Children.Add(group);
+                }
+                rows.Children.Add(Line(line,tune,chart.Key));
+                if (lyric) lyricIndex++;
+            }
             var tile = new Border
             {
                 Background=Brushes.Transparent, BorderBrush=Brushes.Transparent,
@@ -171,7 +190,10 @@ public sealed partial class Stage
             {
                 caption.Foreground=Brush.Parse(active ? "#08786E" : "#192C41");
                 rule.Opacity=active ? 0 : 1;
-                tile.Background=active ? Brush.Parse("#E2F7F2") : Brushes.Transparent;
+                tile.Background=active && groups.Count==0 ? Brush.Parse("#E2F7F2") : Brushes.Transparent;
+                foreach (var group in groups)
+                    group.Background=active && group.Tag is LyricGroup range && range.Start==OutputCue?.LineStart
+                        ? Brush.Parse("#BDEFE4") : Brushes.Transparent;
                 tile.BorderBrush=active ? Brush.Parse("#10B69F") : Brushes.Transparent;
             });
         }
@@ -192,7 +214,7 @@ public sealed partial class Stage
                 HoverHint.SetTip(logoButton,tip);
             }
             int active=HighlightSection ? list.Part : -1;
-            if (selected==active || active>=highlight.Count) return;
+            if (active>=highlight.Count || (selected==active && display.LinesPerSlide==0)) return;
             if (selected>=0) highlight[selected](false);
             selected=active;
             if (selected>=0) highlight[selected](true);
@@ -228,11 +250,13 @@ public sealed partial class Stage
         return Layout("76,*,Auto","*",(header,0,0),(body,1,0),(bottom,2,0));
     }
 
+    internal sealed record LyricGroup(int Start);
+
     private void BindSheetGestures(FittedChart page)
     {
         IPointer? pointer=null;
         Point start=default;
-        int section=-1;
+        int section=-1,lineStart=0;
         bool dragged=false;
         static bool IsDrag(Point offset)=>offset.X*offset.X+offset.Y*offset.Y>12*12;
 
@@ -243,6 +267,8 @@ public sealed partial class Stage
             start=e.GetPosition(page);
             var tile=(e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Control>()
                 .FirstOrDefault(c=>c.Parent==page);
+            lineStart=(e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Border>()
+                .Select(b=>b.Tag).OfType<LyricGroup>().FirstOrDefault()?.Start ?? 0;
             section=tile==null ? -1 : page.Children.IndexOf(tile);
             dragged=false;
             e.Pointer.Capture(page);
@@ -270,7 +296,8 @@ public sealed partial class Stage
             if (swipe) Step(delta.X<0 ? 1 : -1);
             else if (!dragged && section>=0 && Driving)
             {
-                if (CanSelectVerse) Change(list.AtSection(section),NavigationAction.Verse);
+                if (CanSelectVerse) Change(display.LinesPerSlide>0 && section==list.Part ? list : list.AtSection(section),
+                    NavigationAction.Verse,lineStart);
                 else Change(list,NavigationAction.Song);
             }
         }
@@ -371,6 +398,8 @@ public sealed partial class Stage
     private void RefreshProjection()
     {
         if (disposed) return;
+        // Remember the monitor preference, but only occupy it during active control.
+        if (!Driving && !RemoteDriver) { StopOutput(); return; }
         if (TabletDisplay is {} tablet)
         {
             if (!tablet.Selected(display.Monitor)) { StopOutput(); return; }
@@ -381,7 +410,6 @@ public sealed partial class Stage
             return;
         }
         if (Main is not {} main) return;
-        // Monitor configuration owns the window. Control and selection only change its contents.
         var screen=TargetScreen(main,display.Monitor);
         if (screen==null) { StopOutput(); return; }
         if (projection?.Target is {} previous &&
@@ -402,7 +430,7 @@ public sealed partial class Stage
             content=display.Slide(list,shared,projectorState is { Mine:true } mine
                 ? mine with { Cue=OutputCue } : projectorState);
         else if (!Online && localProjecting && OutputCue is {} cue && cue.Resolve(list) is {} selected)
-            content=display.Slide(selected,null,null,cue.WholeSong);
+            content=display.Slide(selected,null,null,cue.WholeSong,cue.LineStart);
         projectedSong=null;
         if (showLogo && display.Logo is Guid logo)
         {

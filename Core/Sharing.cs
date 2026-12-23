@@ -61,6 +61,9 @@ public record ProjectorState(string? Controller, bool Mine, ProjectionCue? Cue);
 // Only reference a section in the shared playlist. Never send local lyrics or display settings.
 public record ProjectionCue(Guid SongId, int Part, bool WholeSong=false)
 {
+    // A display-only lyric range, independent of the song and playlist position.
+    public int LineStart { get; init; }
+    public int LineCount { get; init; }
     public static ProjectionCue? From(Playlist list,bool wholeSong=false) => list.Current?.Song is { IsPrivate:false } song
         ? new(song.Id,list.Part,wholeSong) : null;
 

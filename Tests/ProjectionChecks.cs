@@ -127,7 +127,8 @@ internal static partial class Program
         {
             main.Show();
             Pump(750);
-            var first=output;
+            bool WholeSongVisible()=>Lyrics()?.Replace("   "," ").Replace("\n"," ").Split(' ',StringSplitOptions.RemoveEmptyEntries)
+                .SequenceEqual(new DisplaySettings().Slide(list,null,null,true).Lyrics.Split([' ','\n'],StringSplitOptions.RemoveEmptyEntries))==true;
             string? Lyrics()=>((TextBlock)((ProjectionSlide)output!.Content!).Children[0]).Text;
             bool Blank()
             {
@@ -145,13 +146,16 @@ internal static partial class Program
                 Click("Save settings");
                 Pump(650);
             }
-            Check(Blank(),"automatic output opens full-screen black with no background image, lyrics or credit");
+            Check(output==null,"automatic output leaves the desktop available until control starts");
             clock.Advance(90);
             Click("Control projector");
+            Pump(500);
+            var first=output;
+            Check(first is { IsPresenting:true } && WholeSongVisible(),"project the current song immediately");
             Click("Enable verse selection");
-            Check(Blank(),"taking local control keeps the output black until an explicit selection");
+            Check(Blank(),"verse mode waits for a selection");
             Click("Next section");
-            Check(Lyrics()==list.Current!.Song.Chart.Sections[1].Lyrics,"explicit section selection starts local projection");
+            Check(Lyrics()?.Replace("   ","\n")==list.Current!.Song.Chart.Sections[1].Lyrics,"explicit section selection starts local projection");
             Check(new PlayHistory(folder).For(list.Current.Song.Id)==null,"black standby does not count a play");
             clock.Advance(35);
             Click("Previous section");
@@ -163,42 +167,42 @@ internal static partial class Program
                 "the open song editor shows the new play and date");
             Click("Cancel edit");
             Click("Release projector");
-            Check(output==first && Blank(),"release clears the same local window without exposing the desktop");
+            Check(first is { IsVisible:false },"release closes the topmost projector window");
             Check(!stage.GetVisualDescendants().OfType<Button>().Any(b=>b.IsEffectivelyVisible &&
-                AutomationProperties.GetName(b)=="Previous section") && Blank(),"idle screen has no verse controls");
+                AutomationProperties.GetName(b)=="Previous section"),"idle screen has no verse controls");
             Click("Join"); Click("Enter address");
             var input=stage.GetVisualDescendants().OfType<TextBox>().Where(b=>b.IsEffectivelyVisible).ToArray();
             input[0].Text=$"127.0.0.1:{host.Port}";
             Click("Request to join");
             Pump(500);
-            Check(output==first && Blank(),"joining an idle group preserves the black window");
+            Check(output==first && !output!.IsVisible,"joining an idle group leaves the desktop available");
             host.Local(new(null,1,ControlProjector:true));
             Pump(650);
             Check(Blank(),"a remote controller must select content before it is displayed");
             host.Local(new(null,1,Cue:ProjectionCue.From(list)));
             Pump(1100);
-            Check(output==first && output is { IsPresenting:true, Opacity:0 } &&
-                main.Screens.ScreenFromWindow(output)?.IsPrimary==false && Lyrics()==list.Section!.Lyrics,
+            Check(output!=first && output is { IsPresenting:true, Opacity:0 } &&
+                main.Screens.ScreenFromWindow(output)?.IsPrimary==false && Lyrics()?.Replace("   ","\n")==list.Section!.Lyrics,
                 "a remote cue shows the selected section on the already open screen");
             clock.Advance(40);
             host.Local(new(null,1,Cue:ProjectionCue.From(list,true)));
             Pump(750);
-            Check(Lyrics()==new DisplaySettings().Slide(list,null,null,true).Lyrics,
+            Check(WholeSongVisible(),
                 "the native receiver switches to the complete song on a mode-only change");
             clock.Advance(21);
             host.Local(new(null,1,ControlProjector:false));
             Pump(550);
             Check(new PlayHistory(folder).For(list.Current.Song.Id)?.Count==2,"remote cues and whole-song mode count once on the actual output");
-            Check(output==first && Blank(),"remote release clears lyrics, credit and custom background without closing");
+            Check(output is { IsVisible:false },"remote release closes the output");
             host.Local(new(null,1,ControlProjector:true,Cue:ProjectionCue.From(list)));
             Pump(650);
             Click("Leave");
-            Check(output==first && Blank(),"leaving an active group keeps the same display black");
+            Check(output is { IsVisible:false },"leaving an active group releases the screen");
             Monitor(0);
             Check(!output!.IsVisible && host.Local(new(null,1)).Projector?.Mine==true,
                 "None closes the native output without affecting the controller");
             Monitor(2);
-            Check(output!=first && Blank(),"choosing a named screen immediately opens it full-screen black");
+            Check(output is { IsVisible:false },"choosing a named screen waits for control");
         }
         finally { main.Close(); }
     }
@@ -225,9 +229,78 @@ internal static partial class Program
         }
         window.Show();
         Verify(new Section("Verse",["[G]Morning light*","across the [D]water","[C]Quiet streets*","begin to sing"]).Lyrics,
-            "joined lyrics fill the slide and stay centered");
+            "original verse rows fill the slide and stay centered");
         using (var frame = window.CaptureRenderedFrame())
             frame!.Save(Path.Combine(AppContext.BaseDirectory,"projection.png"));
+        const string blocks="Morning light\nOver the hill\nBy the stream\nWe are still\n\nWe sing\nTogether\nWe sing\nForever\n\nA new day\nA new way\nWe go on\nWe go home";
+        Verify(blocks,"original song fits");
+        double FontPixels()=>((Avalonia.Media.ScaleTransform)text.RenderTransform!).ScaleY*text.FontSize;
+        var before=FontPixels();
+        using (var frame=window.CaptureRenderedFrame())
+            frame!.Save(Path.Combine(AppContext.BaseDirectory,"projection-before.png"));
+        window.Present(new(blocks,"",WholeSong:true));
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick(2);
+        Dispatcher.UIThread.RunJobs();
+        var fitted=text.Text!;
+        Console.WriteLine($"Projection {before:F1} -> {FontPixels():F1} px");
+        Check(FontPixels()>before && fitted.Contains("   ") && fitted.Replace("   ","\n")==blocks &&
+            fitted.Split("\n\n").Length==3,"whole song grows without mixing verse, chorus and bridge");
+        Check(fitted.Contains("We sing   Together\nWe sing   Forever"),"balance chorus lines without a stranded word");
+        using (var frame=window.CaptureRenderedFrame())
+            frame!.Save(Path.Combine(AppContext.BaseDirectory,"projection-whole.png"));
+        const string verse="We sing\nWe rise\nWe hope\nWe shine\nWe live\nWe love\nWe stand\nTogether";
+        var testSong=new Song(Guid.NewGuid(),"{title: Test}\n{sov: Verse}\n"+verse+"\n{eov}\n{soc: Chorus}\nNext section\n{eoc}");
+        var testList=new Playlist([new(testSong)]);
+        foreach (int count in new[]{0,5,1})
+        {
+            var data=new DisplaySettings { LinesPerSlide=count }.Slide(testList,null,null,false,count==5 ? 2 : 0);
+            Verify(data.Lyrics,"baseline before verse fitting");
+            var original=FontPixels();
+            if (count==0)
+                using (var frame=window.CaptureRenderedFrame())
+                    frame!.Save(Path.Combine(AppContext.BaseDirectory,"verse-before.png"));
+            window.Present(data);
+            Dispatcher.UIThread.RunJobs();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(2);
+            Dispatcher.UIThread.RunJobs();
+            Console.WriteLine($"Verse limit {count}: {original:F1} -> {FontPixels():F1} px");
+            Check(text.Text!.Replace("   ","\n")==data.Lyrics && !text.Text.Contains("Next section") &&
+                (count==1 ? text.Text==data.Lyrics : FontPixels()>original && text.Text.Contains("   ")),
+                $"fit only the selected verse lyrics for limit {count}");
+            if (count==0)
+                using (var frame=window.CaptureRenderedFrame())
+                    frame!.Save(Path.Combine(AppContext.BaseDirectory,"verse-after.png"));
+        }
+        double RenderSize(SlideContent data, ProjectionStyle? options=null)
+        {
+            window.Present(data,options);
+            Dispatcher.UIThread.RunJobs();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(2);
+            Dispatcher.UIThread.RunJobs();
+            return FontPixels();
+        }
+        var same=new DisplaySettings(Ccli:"123") { UniformVerseSize=true };
+        var chorus=testList.AtSection(1);
+        var verseSize=RenderSize(same.Slide(testList,null,null));
+        var chorusSize=RenderSize(same.Slide(chorus,null,null));
+        Console.WriteLine($"Uniform verse {verseSize:F2}, chorus {chorusSize:F2}");
+        Check(verseSize>0 && Math.Abs(verseSize-chorusSize)<.01 && text.Text=="Next section",
+            "verse and chorus share the fitted size despite different lengths");
+        var groups=same with { LinesPerSlide=5 };
+        var firstGroup=RenderSize(groups.Slide(testList,null,null));
+        var lastGroup=RenderSize(groups.Slide(testList,null,null,false,5));
+        Check(Math.Abs(firstGroup-lastGroup)<.01 && firstGroup>verseSize,
+            "recalculate for groups and keep a short final group at the same size");
+        var regular=same with { UniformVerseSize=false };
+        Check(RenderSize(regular.Slide(chorus,null,null))>chorusSize,"turning off uniform size restores slide fitting");
+        Check(RenderSize(same.Slide(testList,null,null,true))==RenderSize(regular.Slide(testList,null,null,true)),
+            "whole-song display ignores the verse size option");
+        var smallSong=new Playlist([new(new Song(Guid.NewGuid(),"{title: Short}\nHello"))]);
+        Check(RenderSize(same.Slide(smallSong,null,null))>verseSize,"next song gets its own size");
+        var capped=new ProjectionStyle { AutoSize=false,FontSize=40,Outline=true };
+        Check(Math.Abs(RenderSize(same.Slide(chorus,null,null),capped)-RenderSize(same.Slide(testList,null,null),capped))<.01 &&
+            FontPixels()<=40,"uniform sizing respects the manual font cap");
         Verify("One short line","short lines grow to fit");
         var chart = new Song(Guid.NewGuid(),"{title: Morning Light}\n{artist: Group}\n{author: A. Writer}\n{ccli: 123456}\nMorning light across the water\nQuiet streets begin to sing");
         var list = new Playlist([new(chart)]);

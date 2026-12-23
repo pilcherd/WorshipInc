@@ -142,8 +142,8 @@ public sealed partial class Stage : UserControl, IDisposable
                 case Key.Escape when SingleView && full: Fullscreen(); break;
                 case Key.Left: Step(-1); break;
                 case Key.Right: Step(1); break;
-                case Key.Up when CanSelectVerse: ChooseStep(list.Position-1); break;
-                case Key.Down when CanSelectVerse: ChooseStep(list.Position+1); break;
+                case Key.Up when CanSelectVerse: MoveSlide(-1); break;
+                case Key.Down when CanSelectVerse: MoveSlide(1); break;
                 default: return;
             }
             e.Handled = true;
@@ -400,6 +400,42 @@ public sealed partial class Stage : UserControl, IDisposable
         if (index >= 0 && index < list.Items.Length)
             Change(list.Held==null && index==list.Index ? list : list.Select(index), NavigationAction.Song);
     }
+    private int LastLineStart(Playlist selection)
+    {
+        int count=display.LinesPerSlide;
+        if (count==0 || selection.Section is not {} section) return 0;
+        return section.Lyrics.Count(c=>c=='\n')/count*count;
+    }
+
+    private bool HasSlide(int direction)
+    {
+        if (display.LinesPerSlide>0 && list.Section!=null)
+        {
+            if (!HighlightSection) return direction>0 || list.Position>0;
+            int start=OutputCue!.LineStart;
+            if (direction<0 ? start>0 : start<LastLineStart(list)) return true;
+        }
+        return direction<0 ? list.Position>0 : list.Position+1<list.Current?.Song.Chart.Sequence.Length;
+    }
+
+    private void MoveSlide(int direction)
+    {
+        if (!CanSelectVerse || !HasSlide(direction)) return;
+        if (display.LinesPerSlide>0)
+        {
+            int start=HighlightSection ? OutputCue!.LineStart+direction*display.LinesPerSlide : direction>0 ? 0 : -1;
+            if (start>=0 && start<=LastLineStart(list))
+            {
+                Change(list,NavigationAction.Verse,start);
+                return;
+            }
+            var next=list.AtStep(list.Position+direction);
+            Change(next,NavigationAction.Verse,direction<0 ? LastLineStart(next) : 0);
+            return;
+        }
+        ChooseStep(list.Position+direction);
+    }
+
     private void ChooseStep(int step)
     {
         if (CanSelectVerse && step>=0 && step<list.Current?.Song.Chart.Sequence.Length) Change(list.AtStep(step),NavigationAction.Verse);

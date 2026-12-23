@@ -25,8 +25,8 @@ public sealed partial class Stage
             if (shortName.Length>3) jump.FontSize=11;
             buttons.Children.Add(jump);
         }
-        var prev=Icon("caret-up",UiStrings.PreviousSection,()=>ChooseStep(list.Position-1));
-        var next=Icon("caret-down",UiStrings.NextSection,()=>ChooseStep(list.Position+1));
+        var prev=Icon("caret-up",UiStrings.PreviousSection,()=>MoveSlide(-1));
+        var next=Icon("caret-down",UiStrings.NextSection,()=>MoveSlide(1));
         var edit=Icon("pencil-simple",UiStrings.EditSequence,()=>EditSequence(song));
         edit.IsVisible=CanSetSequence(song);
         edit.Margin=new(0,0,0,5);
@@ -38,8 +38,8 @@ public sealed partial class Stage
         updateSequence=()=>
         {
             panel.IsVisible=CanSelectVerse;
-            prev.IsEnabled=list.Position>0;
-            next.IsEnabled=list.Position+1<chart.Sequence.Length;
+            prev.IsEnabled=HasSlide(-1);
+            next.IsEnabled=HasSlide(1);
             int active=HighlightSection ? list.Position : -1;
             if (current==active) return;
             if (current>=0) buttons.Children[current].Classes.Add("light");

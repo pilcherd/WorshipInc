@@ -506,4 +506,8 @@
   <data name="LeaderKeyOnly" xml:space="preserve"><value>Só o líder pode mudar o tom da música.</value></data>
   <data name="CannotShareSong" xml:space="preserve"><value>Não foi possível adicionar esta música à lista compartilhada.</value></data>
   <data name="SongRemoved" xml:space="preserve"><value>A música não está mais na lista.</value></data>
+  <data name="LinesPerSlide" xml:space="preserve"><value>Linhas por slide</value></data>
+  <data name="WholeVerse" xml:space="preserve"><value>Estrofe inteira</value></data>
+  <data name="VerseLinesHint" xml:space="preserve"><value>Com a seleção de estrofes ativada, cada seção inicia um novo grupo.</value></data>
+  <data name="UniformVerseSize" xml:space="preserve"><value>Manter o mesmo tamanho de fonte em todas as estrofes da música</value></data>
 </root>
