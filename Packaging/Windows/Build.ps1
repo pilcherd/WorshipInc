@@ -40,10 +40,8 @@ try {
     $payload = "artifacts/publish/$Architecture-$([guid]::NewGuid())"
     dotnet tool restore
     if ($LASTEXITCODE) { throw 'WiX restore failed' }
-    if ($Architecture -eq 'x64') {
-        dotnet tool run wix extension add WixToolset.BootstrapperApplications.wixext/5.0.2
-        if ($LASTEXITCODE) { throw 'WiX bootstrapper extension restore failed' }
-    }
+    dotnet tool run wix extension add WixToolset.BootstrapperApplications.wixext/5.0.2
+    if ($LASTEXITCODE) { throw 'WiX bootstrapper extension restore failed' }
     dotnet publish Desktop/Desktop.csproj -c Release "-p:PublishProfile=$profile" "-p:Version=$Version" -o $payload
     if ($LASTEXITCODE) { throw 'Windows publish failed' }
     Copy-Item -LiteralPath LICENSE.md -Destination $payload
@@ -65,13 +63,10 @@ try {
     dotnet tool run wix build Packaging/Windows/WorshipInc.wxs -arch $Architecture -d "Version=$Version" -d "Payload=$source" -pdbtype none -out $installer
     if ($LASTEXITCODE) { throw 'Windows Installer packaging failed' }
     if ($Sign) { Invoke-WorshipSigning $installer }
-    # The ARM64 MSI embeds the full payload. Avoid Burn's failing elevation handshake.
-    if ($Architecture -eq 'arm64') {
-        $msiOutput = "artifacts/WorshipInc-$Version-arm64.msi"
-        Copy-Item -LiteralPath $installer -Destination $msiOutput -Force
-        Get-FileHash -LiteralPath $msiOutput -Algorithm SHA256
-        return
-    }
+    # Offer the same MSI directly and inside the matching EXE.
+    $msiOutput = "artifacts/WorshipInc-$Version-$Architecture.msi"
+    Copy-Item -LiteralPath $installer -Destination $msiOutput -Force
+    Get-FileHash -LiteralPath $msiOutput -Algorithm SHA256
     $bundle = if ($Sign) { "$source.bundle.exe" } else { $output }
     dotnet tool run wix build Packaging/Windows/Bundle.wxs -arch $Architecture -ext WixToolset.BootstrapperApplications.wixext/5.0.2 -d "Version=$Version" -d "Installer=$installer" -pdbtype none -out $bundle
     if ($LASTEXITCODE) { throw 'EXE packaging failed' }
