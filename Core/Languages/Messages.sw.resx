@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Tumia URL tofauti za kontena lilelile.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Kamilisha usawazishaji au shughulikia mabadiliko kabla ya kutenganisha.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Maktaba ya kusoma tu. Hifadhi nakala binafsi ili uhariri.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Weka anwani ya HTTPS ya Central au localhost kwa majaribio.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Imeshindikana kuingia. Kagua tovuti na vitambulisho.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Wimbo haupatikani.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>Mwenyeji hakujibu. Jaribu tena.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Idhini hazikupakiwa. Idhinisha vifaa tena.</value></data>

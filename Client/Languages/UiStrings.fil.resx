@@ -50,7 +50,6 @@
   <data name="Cancel" xml:space="preserve"><value>Kanselahin</value></data>
   <data name="CancelEdit" xml:space="preserve"><value>Kanselahin ang pag-edit</value></data>
   <data name="Capo" xml:space="preserve"><value>Capo</value></data>
-  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Address ng Central (https://…)</value></data>
   <data name="Centre" xml:space="preserve"><value>Gitna</value></data>
   <data name="ChangeImage" xml:space="preserve"><value>Palitan ang larawan</value></data>
   <data name="ChangeLogo" xml:space="preserve"><value>Palitan ang logo</value></data>
@@ -151,10 +150,7 @@
   <data name="AzurePolicyVerified" xml:space="preserve"><value>Nasuri ko ang mga pahintulot sa Azure.</value></data>
   <data name="ConflictResolutionNotice" xml:space="preserve"><value>Sa salungatan, bersyon ng host ang susundin. Pribadong kopya ang draft mo.</value></data>
   <data name="ImageFit" xml:space="preserve"><value>Ayos ng larawan</value></data>
-  <data name="Import" xml:space="preserve"><value>Mag-import</value></data>
   <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Mag-import ng ChordPro o Worship Inc XML</value></data>
-  <data name="ImportFromCentral" xml:space="preserve"><value>Mag-import mula sa Central</value></data>
-  <data name="ImportPersonalCopy" xml:space="preserve"><value>Mag-import ng sariling kopya</value></data>
   <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Ini-import ang mga awit at listahan…</value></data>
   <data name="Intro" xml:space="preserve"><value>Panimula</value></data>
   <data name="Join" xml:space="preserve"><value>Sumali</value></data>
@@ -217,7 +213,6 @@
   <data name="NextSection" xml:space="preserve"><value>Susunod na bahagi</value></data>
   <data name="NextSong" xml:space="preserve"><value>Susunod na awit</value></data>
   <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Walang aprubadong device.</value></data>
-  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Walang aprubadong awit.</value></data>
   <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Walang ibang screen.</value></data>
   <data name="NoMatchingSongs" xml:space="preserve"><value>Walang resulta.</value></data>
   <data name="TakeLeadHint" xml:space="preserve"><value>Walang lider. Mamuno sa listahan.</value></data>
@@ -247,7 +242,6 @@
   <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Output ng device na ito.</value></data>
   <data name="Outro" xml:space="preserve"><value>Wakas</value></data>
   <data name="PlaylistHeading" xml:space="preserve"><value>LISTAHAN</value></data>
-  <data name="Password" xml:space="preserve"><value>Password</value></data>
   <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Idikit ang buong SAS URL ng Azure container. Dalawang magkaibang URL para sa dalawang tungkulin. Pribado ang sariling awit hanggang ibahagi.</value></data>
   <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Idikit ang liriko, chord o ChordPro</value></data>
   <data name="PasteSong" xml:space="preserve"><value>Idikit ang awit</value></data>
@@ -307,7 +301,6 @@
   <data name="RemoveChord" xml:space="preserve"><value>Alisin ang chord</value></data>
   <data name="RemoveSong" xml:space="preserve"><value>Alisin ang awit</value></data>
   <data name="ReplaceCredentials" xml:space="preserve"><value>Palitan ang kredensyal</value></data>
-  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Palitan ang lokal na kopya</value></data>
   <data name="ReplaceShared" xml:space="preserve"><value>Palitan ang ibinahagi</value></data>
   <data name="RequestToJoin" xml:space="preserve"><value>Humiling sumali</value></data>
   <data name="ResetStyle" xml:space="preserve"><value>I-reset ang estilo</value></data>
@@ -338,7 +331,6 @@
   <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Ise-save ang ayos, tono at bahagi.</value></data>
   <data name="SharedPlaylistNotice" xml:space="preserve"><value>Ibabahagi ang bagong awit sa lahat sa Azure library.</value></data>
   <data name="ScreenMargins" xml:space="preserve"><value>Margin ng screen</value></data>
-  <data name="Search" xml:space="preserve"><value>Hanapin</value></data>
   <data name="SearchSongs" xml:space="preserve"><value>Maghanap ng awit</value></data>
   <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Hanapin ang pamagat, liriko o may-akda</value></data>
   <data name="Section" xml:space="preserve"><value>Bahagi</value></data>
@@ -377,7 +369,6 @@
   <data name="ShowOrHideChords" xml:space="preserve"><value>Ipakita/itago ang mga chord</value></data>
   <data name="ShowSequencePanel" xml:space="preserve"><value>Ipakita ang ayos ng lahat ng awit</value></data>
   <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Ipakita ang ayos ng lahat ng awit</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Mag-sign in</value></data>
   <data name="SizeLayout" xml:space="preserve"><value>Laki at ayos</value></data>
   <data name="SmallerText" xml:space="preserve"><value>Paliitin ang teksto</value></data>
   <data name="SolidColour" xml:space="preserve"><value>Iisang kulay</value></data>
@@ -420,7 +411,6 @@
   <data name="ReopenSequenceNotice" xml:space="preserve"><value>Nagbago ang awit o pahintulot. Buksan muli ang ayos.</value></data>
   <data name="JoinSettingsHint" xml:space="preserve"><value>Sa susunod na pagsali na may lokal na sync.</value></data>
   <data name="ForgetDeviceHint" xml:space="preserve"><value>Awtomatikong access. Ang paglimot ay hihingi ng pahintulot sa susunod nang hindi dinidiskonekta.</value></data>
-  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Walang grupo ang account.</value></data>
   <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Lilinisin ang listahan ng lahat. Mananatili ang awit hanggang palitan ng lider.</value></data>
   <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Mabubura rin sa lokal na grupo.</value></data>
   <data name="PlaylistChangedNotice" xml:space="preserve"><value>Nagbago ang listahan. Buksan muli o palitan ang pangalan.</value></data>
@@ -446,7 +436,6 @@
   <data name="UseSongSheetBackground" xml:space="preserve"><value>Background ng pahina</value></data>
   <data name="ProjectionPictureHint" xml:space="preserve"><value>Gamitin ang pindutan ng larawan para magpalit ng liriko at logo.</value></data>
   <data name="UseWrittenOrder" xml:space="preserve"><value>Nakasulat na ayos</value></data>
-  <data name="Username" xml:space="preserve"><value>Username</value></data>
   <data name="Verse" xml:space="preserve"><value>Saknong</value></data>
   <data name="VersionHistory" xml:space="preserve"><value>Kasaysayan ng bersyon</value></data>
   <data name="Vertical" xml:space="preserve"><value>Patayo</value></data>

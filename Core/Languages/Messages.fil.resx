@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Gumamit ng magkaibang URL para sa iisang container.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Tapusin ang pag-sync o ayusin ang mga nakabinbing pagbabago bago magdiskonekta.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Basahin lang ang library. Mag-save ng personal na kopya para mag-edit.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Ilagay ang HTTPS address ng Central o localhost para sa development.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Hindi makapag-sign in. Suriin ang site at mga kredensyal.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Hindi available ang kanta.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>Hindi tumugon ang host. Subukang muli.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Hindi ma-load ang mga pahintulot. Aprubahan muli ang mga device.</value></data>

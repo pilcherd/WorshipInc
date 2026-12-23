@@ -1,15 +1,9 @@
-using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
 
 namespace Worship;
 
-public record Group(Guid GroupID, string GroupName)
-{
-    public override string ToString() => GroupName;
-}
-public record Hit(Guid SongID, string SongName, string? OriginalKey);
 public record LegacySong(Guid SongID, string SongName, string? SongArtist, string? OriginalKey,
     LegacySong.LegacySection[] Sections, string? Copyright = null, JsonElement CCLI = default)
 {
@@ -82,40 +76,4 @@ public record LegacySong(Guid SongID, string SongName, string? SongArtist, strin
     }
     public record LegacyLine(string? Lyrics, Mark[]? Chords);
     public record Mark(int Position, string Value);
-}
-
-// The MVC login issues a temporary forms-auth cookie. Never follow redirects to another site.
-public sealed class Central : IDisposable
-{
-    private readonly HttpClient http;
-    public Central(string address, HttpMessageHandler? handler = null)
-    {
-        if (!Uri.TryCreate(address.Trim().TrimEnd('/') + "/", UriKind.Absolute, out var uri)
-            || !(uri.Scheme == "https" || (uri.Scheme == "http" && uri.IsLoopback)) || uri.UserInfo != "")
-            throw new ArgumentException(Messages.CentralAddress);
-        http = new(handler ?? new HttpClientHandler { AllowAutoRedirect = false })
-        {
-            BaseAddress = uri, Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = 8_000_000
-        };
-        http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-    }
-    public async Task<Group[]> Login(string user, string password)
-    {
-        using var form = new FormUrlEncodedContent(new Dictionary<string,string>
-        {
-            ["UserName"] = user, ["Password"] = password, ["RememberMe"] = "false"
-        });
-        using var response = await http.PostAsync("Account/Login", form);
-        if ((int)response.StatusCode is not (302 or 303))
-            throw new InvalidDataException(Messages.SignInFailed);
-        return JsonSerializer.Deserialize(await http.GetStringAsync("api/Search/GetMyGroups"), WireJson.Default.GroupArray) ?? [];
-    }
-    public async Task<Hit[]> Search(Guid group, string query) =>
-        JsonSerializer.Deserialize(await http.GetStringAsync($"api/Search/Search?groupID={group}&e={Uri.EscapeDataString(query)}&isApproved=true"),
-            WireJson.Default.HitArray) ?? [];
-
-    public async Task<Song> Import(Guid id) =>
-        JsonSerializer.Deserialize(await http.GetStringAsync($"api/Song/SongByID?songID={id}"), WireJson.Default.LegacySong)?.Convert()
-            ?? throw new InvalidDataException(Messages.SongUnavailable);
-    public void Dispose() => http.Dispose();
 }
