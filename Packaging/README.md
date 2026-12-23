@@ -4,9 +4,9 @@
 
 ## Windows
 
-To prepare a release, open [Windows release](https://github.com/pilcherd/WorshipInc/actions/workflows/windows-release.yml), select **Run workflow** on **main**, and enter a version such as `1.0.0` without a leading `v`. The workflow tests the selected commit and builds both Windows installers with that exact version.
+To prepare a release, open [Windows release](https://github.com/pilcherd/WorshipInc/actions/workflows/windows-release.yml), select **Run workflow** on **main**, and enter a version such as `1.0.0` without a leading `v`. The workflow tests the selected commit and builds all four Windows installers with that exact version.
 
-Open **Releases** to review the draft for the selected version. It includes a signed x64 EXE and a signed ARM64 MSI. The release notes include their SHA-256 checksums. The workflow stops before signing if the tag or release already exists. Publishing is a separate manual step.
+Open **Releases** to review the draft for the selected version. It includes signed EXE and MSI installers for both x64 and ARM64. The release notes include their SHA-256 checksums. The workflow stops before signing if the tag or release already exists. Publishing is a separate manual step.
 
 ### Configure Windows release signing once
 
@@ -31,7 +31,7 @@ Open **Releases** to review the draft for the selected version. It includes a si
    | Variable | `AZURE_SIGNING_ACCOUNT` | Artifact Signing account name |
    | Variable | `AZURE_SIGNING_PROFILE` | Certificate profile name |
 
-The manual workflow uses Microsoft's ArtifactSigning PowerShell module to sign the published Worship Inc binaries and language assemblies, the MSI and, for x64 only, the detached WiX Burn engine and the reassembled installer. It checks the Authenticode signature and timestamp at every stage. A missing setting or failed check stops the release. Allow for 28 x64 and 26 ARM64 signatures with ten translations.
+The manual workflow uses Microsoft's ArtifactSigning PowerShell module to sign the published Worship Inc binaries and language assemblies, the MSI and the detached WiX Burn engine and the reassembled installer. It checks the Authenticode signature and timestamp at every stage. A missing setting or failed check stops the release. Allow for 28 x64 and 28 ARM64 signatures with ten translations.
 
 See [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc), [Azure federation](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect), [Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/how-to-signing-integrations) and [WiX bundle signing](https://docs.firegiant.com/wix/tools/signing/).
 
@@ -44,7 +44,7 @@ Use PowerShell 7 on Windows with the .NET 10 SDK and the .NET Framework 4.8 targ
 ./Packaging/Windows/Build.ps1 -Architecture arm64 -Version 1.0.0
 ```
 
-The script writes a self-contained ARM64 MSI and an x64 Burn EXE to `artifacts/`. Running the ARM64 MSI directly lets Windows Installer request elevation without the Burn handoff that failed with 0x80070006. GitHub Actions uploads each installer directly. The CI build uses `1.0.<run number>`. Both architectures share an upgrade code and install one copy under Program Files. The app stores each user's data separately. The optional SQL Server Compact importer runs as an x64 helper, including under emulation on Windows 11 Arm.
+The script writes a self-contained MSI and a Burn EXE for each architecture to `artifacts/`. Running the ARM64 MSI directly lets Windows Installer request elevation without the Burn handoff that failed with 0x80070006. GitHub Actions uploads each installer directly. The CI build uses `1.0.<run number>`. Both architectures share an upgrade code and install one copy under Program Files. The app stores each user's data separately. The optional SQL Server Compact importer runs as an x64 helper, including under emulation on Windows 11 Arm.
 
 ## iPad App Store Connect
 
