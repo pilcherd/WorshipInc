@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Gunakan URL berbeda untuk kontainer yang sama.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Selesaikan sinkronisasi atau perubahan tertunda sebelum memutus koneksi.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Pustaka hanya baca. Simpan salinan pribadi untuk mengedit.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Masukkan alamat HTTPS Central atau localhost untuk pengembangan.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Gagal masuk. Periksa situs dan kredensial.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Lagu tidak tersedia.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>Host tidak merespons. Coba lagi.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Gagal memuat persetujuan. Setujui kembali perangkat.</value></data>

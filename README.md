@@ -39,7 +39,7 @@ Translate the interface in [Client/Languages](Client/Languages) and validation m
 ## Play and edit
 
 - On Windows and iPad, enable **Keep screen awake** in the **Display** section of **Settings**. It defaults to off and is remembered locally for each profile. While the operator window is active, Windows uses the same display and system requests as PowerToys Awake. PowerToys does not need to be installed. On iPad, the active operator scene temporarily disables the idle timer. Switching apps, minimizing or closing Worship Inc restores normal idle behavior. You can still lock the device or put it to sleep manually.
-- Use the **+** at the top of the playlist to search, create or edit songs. **Open file** accepts ChordPro and Worship Inc version 2 XML. Select **Import from Central** to sign in, select a group and search for approved songs. The old site returns up to 100 matches, so narrow the title search when needed. Importing an existing Central ID offers to replace a personal copy. If it matches a shared song, the import creates a separate personal copy. Edits never go back to Central.
+- Use the **+** at the top of the playlist to search, create or edit songs. **Open file** accepts ChordPro and Worship Inc version 2 XML.
 - Swipe one finger left across the lyrics for the next song or right for the previous song. Each swipe moves one song, including in full screen. Swiping works whether or not you control projection.
 - Local search lists title matches first, then songs containing the words in their lyrics, then author matches. An excerpt shows where the words occur. Chords and line breaks don't interrupt a phrase.
 - Search results scroll continuously. Double-click a song row or select **Add** to append it. The library stays open and the search box clears and regains focus. Close the dialog when you're finished.
@@ -150,7 +150,7 @@ One organiser sets up a private Azure container for the group. Each app connects
 ### Share and edit songs
 
 - Personal songs, including first-run imports, stay out of Azure until you select **Settings → Manage library → Share songs**. Use **Share** on one row or search and choose **Share matching songs**. This includes matches outside the visible rows and excludes songs marked **Private**.
-- Shared charts are UTF-8 ChordPro files named `songs/<guid>.cho`. Blob metadata records title, artist, original key, optional editor name and archive state. The name is self-reported. Shared playlists use `playlists/<guid>.json` with references to shared charts and the saved key changes. Deleting a playlist writes a deletion marker using existing write access. The working playlist, capo, backgrounds and Central credentials stay local.
+- Shared charts are UTF-8 ChordPro files named `songs/<guid>.cho`. Blob metadata records title, artist, original key, optional editor name and archive state. The name is self-reported. Shared playlists use `playlists/<guid>.json` with references to shared charts and the saved key changes. Deleting a playlist writes a deletion marker using existing write access. The working playlist, capo and backgrounds stay local.
 - **Save shared** queues the edit locally. Sync runs after edits, on opening the app and about every five minutes while the main screen is open. Use **Sync now** to check immediately. Incoming library revisions are held out of a live playlist until the session ends.
 - Each save [checks the file revision](https://learn.microsoft.com/en-us/azure/storage/blobs/concurrency-manage). If two members edit the same song, choose **Review changes**. **Keep both** saves your draft as a personal song and uses the shared revision. **Use shared** discards your draft. **Replace shared** attempts to publish your draft against the revision you reviewed.
 - **History & options** offers a private copy, version previews and, for editors, restore and archive. Restoring creates a new revision. Archiving hides a song without deleting the blob. Use **Archived songs** to bring it back.
@@ -224,7 +224,7 @@ Compress-Archive -Path Desktop/bin/WindowsArm64 -DestinationPath Desktop/bin/Wor
 Compress-Archive -Path Desktop/bin/WindowsX64 -DestinationPath Desktop/bin/WorshipInc-WindowsX64.zip -Force
 ```
 
-Normal tests use demo charts, simulated Central and Azure responses, loopback TCP and TLS, and Avalonia headless rendering. The optional Windows checks use a temporary copy of the local library and a short-lived native discovery advertisement. The separate `--projector` check requires an extended display and measures a transparent full-screen window without opening the song library. No cloud account is needed for tests.
+Normal tests use demo charts, simulated Azure responses, loopback TCP and TLS, and Avalonia headless rendering. The optional Windows checks use a temporary copy of the local library and a short-lived native discovery advertisement. The separate `--projector` check requires an extended display and measures a transparent full-screen window without opening the song library. No cloud account is needed for tests.
 
 For macOS, run `dotnet run --project Desktop` on a Mac with the .NET 10 SDK. These development builds are unsigned and have not been notarized.
 
@@ -240,4 +240,4 @@ The separate `iPad/iPad.csproj` targets .NET 10 and iPadOS 15 or later. Use a Ma
 
 The headless checks in `Tests/TabletChecks.cs` use the single-view startup path and disposable local data. They run without Apple tools. A Windows build can compile the iOS assemblies with the workload installed. Use the Mac check to verify native linking and startup.
 
-Windows was tested locally, including full-screen bounds on a secondary display with different scaling. Mac and iPad execution, real Azure and Central access, visible projector output and joining between separate devices still need hardware or service verification.
+Windows was tested locally, including full-screen bounds on a secondary display with different scaling. Mac and iPad execution, real Azure access, visible projector output and joining between separate devices still need hardware or service verification.

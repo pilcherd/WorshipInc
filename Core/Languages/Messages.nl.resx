@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Gebruik verschillende URL’s voor dezelfde container.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Rond de synchronisatie af of verwerk wijzigingen voordat je ontkoppelt.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Bibliotheek alleen-lezen. Bewaar een eigen kopie om te bewerken.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Voer een HTTPS-adres van Central of localhost voor ontwikkeling in.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Aanmelden mislukt. Controleer website en aanmeldgegevens.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Lied niet beschikbaar.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>De host reageerde niet. Probeer opnieuw.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Kan goedkeuringen niet laden. Keur apparaten opnieuw goed.</value></data>

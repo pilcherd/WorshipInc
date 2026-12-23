@@ -50,7 +50,6 @@
   <data name="Cancel" xml:space="preserve"><value>Ghairi</value></data>
   <data name="CancelEdit" xml:space="preserve"><value>Ghairi uhariri</value></data>
   <data name="Capo" xml:space="preserve"><value>Kapo</value></data>
-  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Anwani ya Central (https://…)</value></data>
   <data name="Centre" xml:space="preserve"><value>Katikati</value></data>
   <data name="ChangeImage" xml:space="preserve"><value>Badili picha</value></data>
   <data name="ChangeLogo" xml:space="preserve"><value>Badili nembo</value></data>
@@ -151,10 +150,7 @@
   <data name="AzurePolicyVerified" xml:space="preserve"><value>Nimehakiki ruhusa katika Azure.</value></data>
   <data name="ConflictResolutionNotice" xml:space="preserve"><value>Kukitokea mgongano, toleo la mwenyeji hutumika. Rasimu yako hubaki binafsi.</value></data>
   <data name="ImageFit" xml:space="preserve"><value>Ukubwa wa picha</value></data>
-  <data name="Import" xml:space="preserve"><value>Leta</value></data>
   <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Leta ChordPro au XML ya Worship Inc</value></data>
-  <data name="ImportFromCentral" xml:space="preserve"><value>Leta kutoka Central</value></data>
-  <data name="ImportPersonalCopy" xml:space="preserve"><value>Leta nakala binafsi</value></data>
   <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Inaleta nyimbo na orodha…</value></data>
   <data name="Intro" xml:space="preserve"><value>Utangulizi</value></data>
   <data name="Join" xml:space="preserve"><value>Jiunge</value></data>
@@ -217,7 +213,6 @@
   <data name="NextSection" xml:space="preserve"><value>Sehemu inayofuata</value></data>
   <data name="NextSong" xml:space="preserve"><value>Wimbo unaofuata</value></data>
   <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Hakuna vifaa vilivyoidhinishwa.</value></data>
-  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Hakuna nyimbo zilizoidhinishwa.</value></data>
   <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Hakuna skrini ya ziada.</value></data>
   <data name="NoMatchingSongs" xml:space="preserve"><value>Hakuna matokeo.</value></data>
   <data name="TakeLeadHint" xml:space="preserve"><value>Hakuna kiongozi. Chukua uongozi.</value></data>
@@ -247,7 +242,6 @@
   <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Pato la kifaa hiki.</value></data>
   <data name="Outro" xml:space="preserve"><value>Mwisho</value></data>
   <data name="PlaylistHeading" xml:space="preserve"><value>ORODHA</value></data>
-  <data name="Password" xml:space="preserve"><value>Nenosiri</value></data>
   <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Bandika URL kamili ya SAS ya kontena la Azure. Tumia URL tofauti kwa majukumu mawili. Nyimbo binafsi hubaki binafsi hadi uzishiriki.</value></data>
   <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Bandika maneno, kodi au ChordPro</value></data>
   <data name="PasteSong" xml:space="preserve"><value>Bandika wimbo</value></data>
@@ -307,7 +301,6 @@
   <data name="RemoveChord" xml:space="preserve"><value>Ondoa kodi</value></data>
   <data name="RemoveSong" xml:space="preserve"><value>Ondoa wimbo</value></data>
   <data name="ReplaceCredentials" xml:space="preserve"><value>Badili vitambulisho</value></data>
-  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Badilisha nakala ya hapa</value></data>
   <data name="ReplaceShared" xml:space="preserve"><value>Badilisha ya pamoja</value></data>
   <data name="RequestToJoin" xml:space="preserve"><value>Omba kujiunga</value></data>
   <data name="ResetStyle" xml:space="preserve"><value>Rejesha mtindo</value></data>
@@ -338,7 +331,6 @@
   <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Hifadhi mpangilio, toni na sehemu.</value></data>
   <data name="SharedPlaylistNotice" xml:space="preserve"><value>Nyimbo mpya zitashirikiwa na wote kwenye maktaba ya Azure.</value></data>
   <data name="ScreenMargins" xml:space="preserve"><value>Pambizo</value></data>
-  <data name="Search" xml:space="preserve"><value>Tafuta</value></data>
   <data name="SearchSongs" xml:space="preserve"><value>Tafuta nyimbo</value></data>
   <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Tafuta kichwa, maneno au mwandishi</value></data>
   <data name="Section" xml:space="preserve"><value>Sehemu</value></data>
@@ -377,7 +369,6 @@
   <data name="ShowOrHideChords" xml:space="preserve"><value>Onyesha au ficha kodi</value></data>
   <data name="ShowSequencePanel" xml:space="preserve"><value>Onyesha mpangilio wa nyimbo zote</value></data>
   <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Onyesha mpangilio wa nyimbo zote</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Ingia</value></data>
   <data name="SizeLayout" xml:space="preserve"><value>Ukubwa na mpangilio</value></data>
   <data name="SmallerText" xml:space="preserve"><value>Punguza maandishi</value></data>
   <data name="SolidColour" xml:space="preserve"><value>Rangi moja</value></data>
@@ -420,7 +411,6 @@
   <data name="ReopenSequenceNotice" xml:space="preserve"><value>Wimbo au ruhusa zimebadilika. Fungua mpangilio tena.</value></data>
   <data name="JoinSettingsHint" xml:space="preserve"><value>Itatumika unapojiunga tena na usawazishaji wa ndani.</value></data>
   <data name="ForgetDeviceHint" xml:space="preserve"><value>Ruhusa otomatiki. Ukisahau, idhini itahitajika wakati ujao bila kukata muunganisho.</value></data>
-  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Akaunti haina vikundi.</value></data>
   <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Orodha itafutwa kwa wote. Wimbo utabaki hadi kiongozi aubadilishe.</value></data>
   <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Itafutwa pia kwenye kikundi cha ndani.</value></data>
   <data name="PlaylistChangedNotice" xml:space="preserve"><value>Orodha imebadilika. Fungua tena au badili jina.</value></data>
@@ -446,7 +436,6 @@
   <data name="UseSongSheetBackground" xml:space="preserve"><value>Mandharinyuma ya wimbo</value></data>
   <data name="ProjectionPictureHint" xml:space="preserve"><value>Tumia kitufe cha picha kubadili kati ya maneno na nembo.</value></data>
   <data name="UseWrittenOrder" xml:space="preserve"><value>Mpangilio ulioandikwa</value></data>
-  <data name="Username" xml:space="preserve"><value>Jina la mtumiaji</value></data>
   <data name="Verse" xml:space="preserve"><value>Ubeti</value></data>
   <data name="VersionHistory" xml:space="preserve"><value>Historia ya matoleo</value></data>
   <data name="Vertical" xml:space="preserve"><value>Wima</value></data>

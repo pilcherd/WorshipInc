@@ -193,7 +193,7 @@ public sealed partial class Stage
         var tools = personalOnly ? Actions(shareMatches,Btn(UiStrings.Back,CloudDialog,light:true)) :
             sharedOnly ? Actions(Btn(UiStrings.Back,CloudDialog,light:true)) :
             Actions(Btn(UiStrings.NewSong,()=>Editor(null),icon:"file-plus"),TaskButton(UiStrings.PasteSong,PasteSong,"clipboard-plus"),
-                TaskButton(UiStrings.OpenFile,ImportFile,"folder-open"),Btn("Central",CentralDialog,UiStrings.ImportFromCentral,light:true,icon:"cloud-arrow-down"),
+                TaskButton(UiStrings.OpenFile,ImportFile,"folder-open"),
                 Btn(UiStrings.SharedLibrary,CloudDialog,light:true,icon:"cloud"));
         foreach (var b in tools.Children.OfType<Button>()) b.Padding=new(8,6);
         var localInfo = Explanation("");
@@ -256,7 +256,7 @@ public sealed partial class Stage
 
     private void SaveChart(Song song,bool fromEditor=false)
     {
-        // File and Central imports are personal even when the source reuses a shared ID.
+        // File imports are personal even when the source reuses a shared ID.
         if (!fromEditor && (cloud?.Find(song.Id)!=null || library.Songs.GetValueOrDefault(song.Id)?.IsPrivate==true))
             song = new Song(Guid.NewGuid(),song.Source) { IsPrivate=song.IsPrivate };
         if (cloud?.Find(song.Id)!=null)
@@ -268,59 +268,6 @@ public sealed partial class Stage
         if (localSync!=null && !song.IsPrivate && LocalEligible(song.Id)) { Poll(); if (Online) return; }
         if (CanEdit && (!Online || !song.IsPrivate) && list.Items.Any(e=>e.Song.Id == song.Id))
             Change(list.Replace(song));
-    }
-
-    private void CentralDialog()
-    {
-        Central? api = null;
-        var url = new TextBox { Text = "https://central.worshipinc.com/", Watermark = UiStrings.CentralWebsiteAddressHttps };
-        var user = new TextBox { Watermark = UiStrings.Username };
-        var password = new TextBox { Watermark = UiStrings.Password, PasswordChar = '●' };
-        var panel = new StackPanel { Spacing = 12 };
-        var group = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
-        var query = new TextBox { Watermark = UiStrings.SongTitle };
-        var results = new StackPanel { Spacing = 6 };
-        bool closed = false;
-
-        async Task Search()
-        {
-            if (api == null || group.SelectedItem is not Group selected) return;
-            var hits = await api.Search(selected.GroupID, query.Text ?? "");
-            if (closed) return;
-            results.Children.Clear();
-            if (hits.Length == 0) results.Children.Add(Text(UiStrings.NoApprovedSongsFound));
-            foreach (var hit in hits)
-            {
-                var row = Text(hit.SongName+"   "+hit.OriginalKey,16);
-                var import = TaskButton(cloud?.Find(hit.SongID)!=null ? UiStrings.ImportPersonalCopy :
-                    library.Songs.ContainsKey(hit.SongID) ? UiStrings.ReplaceLocalCopy : UiStrings.Import, async () =>
-                {
-                    var song = await api.Import(hit.SongID);
-                    if (closed) return;
-                    SaveChart(song);
-                    LibraryDialog();
-                });
-                results.Children.Add(Layout("48","*,Auto",(row,0,0),(import,0,1)));
-            }
-        }
-        async Task Login()
-        {
-            api?.Dispose();
-            api = new Central(url.Text ?? "");
-            var groups = await api.Login(user.Text ?? "",password.Text ?? "");
-            password.Text = "";
-            if (closed) return;
-            if (groups.Length == 0) throw new InvalidDataException(UiStrings.ThisAccountHasNoGroups);
-            group.ItemsSource = groups;
-            group.SelectedIndex = 0;
-            panel.Children.Clear();
-            panel.Children.Add(group);
-            panel.Children.Add(Layout("Auto","*,Auto",(query,0,0),(TaskButton(UiStrings.Search, Search),0,1)));
-            panel.Children.Add(results);
-            await Search();
-        }
-        panel.Children.AddRange([url,user,password,TaskButton(UiStrings.SignIn,Login)]);
-        Dialog(UiStrings.ImportFromCentral,panel,()=>{ closed = true; api?.Dispose(); });
     }
 
     private void Settings()

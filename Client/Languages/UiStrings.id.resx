@@ -50,7 +50,6 @@
   <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
   <data name="CancelEdit" xml:space="preserve"><value>Batalkan edit</value></data>
   <data name="Capo" xml:space="preserve"><value>Kapo</value></data>
-  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Alamat Central (https://…)</value></data>
   <data name="Centre" xml:space="preserve"><value>Tengah</value></data>
   <data name="ChangeImage" xml:space="preserve"><value>Ganti gambar</value></data>
   <data name="ChangeLogo" xml:space="preserve"><value>Ganti logo</value></data>
@@ -151,10 +150,7 @@
   <data name="AzurePolicyVerified" xml:space="preserve"><value>Saya telah memeriksa izin di Azure.</value></data>
   <data name="ConflictResolutionNotice" xml:space="preserve"><value>Jika konflik, versi host dipakai. Draf Anda disimpan pribadi.</value></data>
   <data name="ImageFit" xml:space="preserve"><value>Penyesuaian gambar</value></data>
-  <data name="Import" xml:space="preserve"><value>Impor</value></data>
   <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Impor ChordPro atau XML Worship Inc</value></data>
-  <data name="ImportFromCentral" xml:space="preserve"><value>Impor dari Central</value></data>
-  <data name="ImportPersonalCopy" xml:space="preserve"><value>Impor salinan pribadi</value></data>
   <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Mengimpor lagu dan daftar…</value></data>
   <data name="Intro" xml:space="preserve"><value>Intro</value></data>
   <data name="Join" xml:space="preserve"><value>Gabung</value></data>
@@ -217,7 +213,6 @@
   <data name="NextSection" xml:space="preserve"><value>Bagian berikutnya</value></data>
   <data name="NextSong" xml:space="preserve"><value>Lagu berikutnya</value></data>
   <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Belum ada perangkat disetujui.</value></data>
-  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Tidak ada lagu yang disetujui.</value></data>
   <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>Layar tambahan tidak ditemukan.</value></data>
   <data name="NoMatchingSongs" xml:space="preserve"><value>Tidak ada hasil.</value></data>
   <data name="TakeLeadHint" xml:space="preserve"><value>Belum ada pemimpin. Ambil alih daftar.</value></data>
@@ -247,7 +242,6 @@
   <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Keluaran perangkat ini.</value></data>
   <data name="Outro" xml:space="preserve"><value>Penutup</value></data>
   <data name="PlaylistHeading" xml:space="preserve"><value>DAFTAR</value></data>
-  <data name="Password" xml:space="preserve"><value>Kata sandi</value></data>
   <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Tempel URL SAS kontainer Azure lengkap. Gunakan dua URL berbeda untuk kedua peran. Lagu pribadi tetap privat hingga dibagikan.</value></data>
   <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Tempel lirik, akor atau ChordPro</value></data>
   <data name="PasteSong" xml:space="preserve"><value>Tempel lagu</value></data>
@@ -307,7 +301,6 @@
   <data name="RemoveChord" xml:space="preserve"><value>Hapus akor</value></data>
   <data name="RemoveSong" xml:space="preserve"><value>Hapus lagu</value></data>
   <data name="ReplaceCredentials" xml:space="preserve"><value>Ganti kredensial</value></data>
-  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Ganti salinan lokal</value></data>
   <data name="ReplaceShared" xml:space="preserve"><value>Ganti salinan bersama</value></data>
   <data name="RequestToJoin" xml:space="preserve"><value>Minta bergabung</value></data>
   <data name="ResetStyle" xml:space="preserve"><value>Atur ulang gaya</value></data>
@@ -338,7 +331,6 @@
   <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Simpan urutan, nada dan bagian.</value></data>
   <data name="SharedPlaylistNotice" xml:space="preserve"><value>Lagu baru dibagikan ke semua pengguna pustaka Azure.</value></data>
   <data name="ScreenMargins" xml:space="preserve"><value>Margin layar</value></data>
-  <data name="Search" xml:space="preserve"><value>Cari</value></data>
   <data name="SearchSongs" xml:space="preserve"><value>Cari lagu</value></data>
   <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Cari judul, lirik atau penulis</value></data>
   <data name="Section" xml:space="preserve"><value>Bagian</value></data>
@@ -377,7 +369,6 @@
   <data name="ShowOrHideChords" xml:space="preserve"><value>Tampilkan/sembunyikan akor</value></data>
   <data name="ShowSequencePanel" xml:space="preserve"><value>Tampilkan urutan untuk semua lagu</value></data>
   <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Tampilkan urutan untuk semua lagu</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Masuk</value></data>
   <data name="SizeLayout" xml:space="preserve"><value>Ukuran dan tata letak</value></data>
   <data name="SmallerText" xml:space="preserve"><value>Perkecil teks</value></data>
   <data name="SolidColour" xml:space="preserve"><value>Warna polos</value></data>
@@ -420,7 +411,6 @@
   <data name="ReopenSequenceNotice" xml:space="preserve"><value>Lagu atau izin berubah. Buka ulang urutan.</value></data>
   <data name="JoinSettingsHint" xml:space="preserve"><value>Berlaku saat bergabung lagi dengan sinkronisasi lokal.</value></data>
   <data name="ForgetDeviceHint" xml:space="preserve"><value>Akses otomatis. Lupakan meminta izin berikutnya tanpa memutus koneksi.</value></data>
-  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Akun tanpa grup.</value></data>
   <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Daftar dikosongkan untuk semua. Lagu tetap sampai pemimpin menggantinya.</value></data>
   <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Juga dihapus dari grup lokal.</value></data>
   <data name="PlaylistChangedNotice" xml:space="preserve"><value>Daftar berubah. Buka ulang atau ganti nama.</value></data>
@@ -446,7 +436,6 @@
   <data name="UseSongSheetBackground" xml:space="preserve"><value>Latar lembar lagu</value></data>
   <data name="ProjectionPictureHint" xml:space="preserve"><value>Gunakan tombol gambar untuk beralih lirik dan logo.</value></data>
   <data name="UseWrittenOrder" xml:space="preserve"><value>Urutan tertulis</value></data>
-  <data name="Username" xml:space="preserve"><value>Nama pengguna</value></data>
   <data name="Verse" xml:space="preserve"><value>Bait</value></data>
   <data name="VersionHistory" xml:space="preserve"><value>Riwayat versi</value></data>
   <data name="Vertical" xml:space="preserve"><value>Vertikal</value></data>

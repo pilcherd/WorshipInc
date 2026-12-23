@@ -124,14 +124,19 @@ internal static partial class Program
             </Sections></Song>
             """);
         Check(xml.Chart.Sections.Length == 4 && xml.Chart.Sections[2].Label == "Verse 2" &&
-            xml.Chart.Sections[0].Lines[0] == "Day[D]light","Central XML conversion");
-        using var api = new Central("https://central.example/", new FakeCentral());
-        var group = (await api.Login("demo","demo")).Single();
-        var hit = (await api.Search(group.GroupID, "A & B")).Single();
-        var imported = await api.Import(hit.SongID);
+            xml.Chart.Sections[0].Lines[0] == "Day[D]light","Legacy XML conversion");
+        var imported = LegacySong.FromXml("""
+            <Song><SongName>Example</SongName><SongArtist>Writer</SongArtist><OriginalKey>G</OriginalKey>
+              <SongSection><Header>3</Header><SongLine><Lyrics>Hi all</Lyrics>
+                <Chord><Position>3</Position><Value>D</Value></Chord>
+                <Chord><Position>0</Position><Value>G</Value></Chord>
+                <Chord><Position>8</Position><Value>C</Value></Chord>
+              </SongLine></SongSection>
+            </Song>
+            """);
         Check(imported.Source.Contains("{author: Writer}") && imported.Chart.Sections.Single().Label == "Chorus" &&
             imported.Chart.Sections[0].Lines.Single() == "[G]Hi [D]all  [C]" &&
-            imported.Chart.Sections[0].Lyrics == "Hi all","Central login, search, unsorted and trailing chords, projection");
+            imported.Chart.Sections[0].Lyrics == "Hi all","Legacy conversion, unsorted and trailing chords, projection");
 
         var wifi = new LanAddress("Wi-Fi",IPAddress.Parse("192.168.10.20"),24);
         Check(Stage.NetworkHint("192.168.20.200:50001",[wifi]).Contains("outside") &&
@@ -1075,28 +1080,4 @@ internal static partial class Program
         window.Close();
     }
 
-    private sealed class FakeCentral : HttpMessageHandler
-    {
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
-        {
-            var uri = request.RequestUri!;
-            if (uri.AbsolutePath == "/Account/Login" && request.Method == HttpMethod.Post &&
-                (await request.Content!.ReadAsStringAsync(token)).Contains("UserName=demo"))
-                return new(HttpStatusCode.Redirect);
-            if (request.Method != HttpMethod.Get) throw new Exception("Unexpected Central write.");
-            var body = uri.AbsolutePath switch
-            {
-                "/api/Search/GetMyGroups" => """[{"GroupID":"00000000-0000-0000-0000-000000000001","GroupName":"Group"}]""",
-                "/api/Search/Search" when uri.Query.Contains("A%20%26%20B") =>
-                    """[{"SongID":"00000000-0000-0000-0000-000000000002","SongName":"A & B","OriginalKey":"G"}]""",
-                "/api/Song/SongByID" => """
-                    {"SongID":"00000000-0000-0000-0000-000000000002","SongName":"A & B","OriginalKey":"G","SongArtist":"Writer",
-                    "Sections":[{"Header":3,"Lines":[{"Lyrics":"Hi all","Chords":[{"Value":"D","Position":3},
-                    {"Value":"G","Position":0},{"Value":"C","Position":8}]}]}]}
-                    """,
-                _ => throw new InvalidOperationException(uri.ToString())
-            };
-            return new(HttpStatusCode.OK) { Content = new StringContent(body,Encoding.UTF8,"application/json") };
-        }
-    }
 }

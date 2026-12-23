@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Podaj różne adresy URL tego samego kontenera.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Dokończ synchronizację lub rozwiąż oczekujące zmiany przed rozłączeniem.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Biblioteka tylko do odczytu. Zapisz własną kopię do edycji.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Podaj adres HTTPS Central lub lokalny adres testowy localhost.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Logowanie nie powiodło się. Sprawdź witrynę i dane logowania.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Utwór niedostępny.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>Gospodarz nie odpowiedział. Spróbuj ponownie.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Nie wczytano zatwierdzeń. Ponownie zatwierdź urządzenia.</value></data>

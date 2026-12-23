@@ -26,8 +26,6 @@
   <data name="DistinctUrls" xml:space="preserve"><value>Provide distinct URLs for the same container.</value></data>
   <data name="FinishSync" xml:space="preserve"><value>Finish syncing or resolve pending edits before disconnecting.</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Read-only library. Save a personal copy to edit.</value></data>
-  <data name="CentralAddress" xml:space="preserve"><value>Enter an HTTPS Central address or localhost development address.</value></data>
-  <data name="SignInFailed" xml:space="preserve"><value>Sign-in failed. Check the site and credentials.</value></data>
   <data name="SongUnavailable" xml:space="preserve"><value>Song unavailable.</value></data>
   <data name="PublisherTimeout" xml:space="preserve"><value>The publisher did not respond. Try again.</value></data>
   <data name="ApprovalWarning" xml:space="preserve"><value>Could not load saved approvals. Devices will need approval again.</value></data>

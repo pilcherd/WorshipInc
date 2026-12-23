@@ -50,7 +50,6 @@
   <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="CancelEdit" xml:space="preserve"><value>Cancelar edición</value></data>
   <data name="Capo" xml:space="preserve"><value>Cejilla</value></data>
-  <data name="CentralWebsiteAddressHttps" xml:space="preserve"><value>Dirección de Central (https://…)</value></data>
   <data name="Centre" xml:space="preserve"><value>Centro</value></data>
   <data name="ChangeImage" xml:space="preserve"><value>Cambiar imagen</value></data>
   <data name="ChangeLogo" xml:space="preserve"><value>Cambiar logo</value></data>
@@ -151,10 +150,7 @@
   <data name="AzurePolicyVerified" xml:space="preserve"><value>Verifiqué los permisos en Azure.</value></data>
   <data name="ConflictResolutionNotice" xml:space="preserve"><value>En un conflicto prevalece la versión del anfitrión. Tu borrador queda como copia privada.</value></data>
   <data name="ImageFit" xml:space="preserve"><value>Ajuste de imagen</value></data>
-  <data name="Import" xml:space="preserve"><value>Importar</value></data>
   <data name="ImportChordProOrWorshipIncXML" xml:space="preserve"><value>Importar ChordPro o XML de Worship Inc</value></data>
-  <data name="ImportFromCentral" xml:space="preserve"><value>Importar de Central</value></data>
-  <data name="ImportPersonalCopy" xml:space="preserve"><value>Importar copia personal</value></data>
   <data name="ImportingSongsAndPlaylist" xml:space="preserve"><value>Importando canciones y lista…</value></data>
   <data name="Intro" xml:space="preserve"><value>Intro</value></data>
   <data name="Join" xml:space="preserve"><value>Unirse</value></data>
@@ -217,7 +213,6 @@
   <data name="NextSection" xml:space="preserve"><value>Sección siguiente</value></data>
   <data name="NextSong" xml:space="preserve"><value>Canción siguiente</value></data>
   <data name="NoApprovedDevicesYet" xml:space="preserve"><value>Sin dispositivos aprobados.</value></data>
-  <data name="NoApprovedSongsFound" xml:space="preserve"><value>Sin canciones aprobadas.</value></data>
   <data name="NoExtendedDisplayDetected" xml:space="preserve"><value>No se detectó otra pantalla.</value></data>
   <data name="NoMatchingSongs" xml:space="preserve"><value>Sin resultados.</value></data>
   <data name="TakeLeadHint" xml:space="preserve"><value>Sin líder. Toma el mando para dirigir la lista.</value></data>
@@ -247,7 +242,6 @@
   <data name="OutputSettingsApplyToThisDevice" xml:space="preserve"><value>Salida de este dispositivo.</value></data>
   <data name="Outro" xml:space="preserve"><value>Final</value></data>
   <data name="PlaylistHeading" xml:space="preserve"><value>LISTA</value></data>
-  <data name="Password" xml:space="preserve"><value>Contraseña</value></data>
   <data name="PasteAFullAzureContainerSASURLInEitherFieldUseTwoDistinctURLsToOfferBothRolesExistingPersonalSongsStayPrivateUntilYouShareThem" xml:space="preserve"><value>Pega la URL SAS completa del contenedor Azure. Usa dos URL distintas para ambos roles. Tus canciones permanecen privadas hasta compartirlas.</value></data>
   <data name="PasteLyricsChordsOrChordPro" xml:space="preserve"><value>Pegar letra, acordes o ChordPro</value></data>
   <data name="PasteSong" xml:space="preserve"><value>Pegar canción</value></data>
@@ -307,7 +301,6 @@
   <data name="RemoveChord" xml:space="preserve"><value>Quitar acorde</value></data>
   <data name="RemoveSong" xml:space="preserve"><value>Quitar canción</value></data>
   <data name="ReplaceCredentials" xml:space="preserve"><value>Cambiar credenciales</value></data>
-  <data name="ReplaceLocalCopy" xml:space="preserve"><value>Reemplazar copia local</value></data>
   <data name="ReplaceShared" xml:space="preserve"><value>Reemplazar compartida</value></data>
   <data name="RequestToJoin" xml:space="preserve"><value>Solicitar acceso</value></data>
   <data name="ResetStyle" xml:space="preserve"><value>Restablecer estilo</value></data>
@@ -338,7 +331,6 @@
   <data name="SavesTheOrderKeysAndSelectedSection" xml:space="preserve"><value>Guarda orden, tonos y sección.</value></data>
   <data name="SharedPlaylistNotice" xml:space="preserve"><value>Las nuevas canciones se compartirán con todos en Azure.</value></data>
   <data name="ScreenMargins" xml:space="preserve"><value>Márgenes</value></data>
-  <data name="Search" xml:space="preserve"><value>Buscar</value></data>
   <data name="SearchSongs" xml:space="preserve"><value>Buscar canciones</value></data>
   <data name="SearchTitlesLyricsOrAuthors" xml:space="preserve"><value>Buscar título, letra o autor</value></data>
   <data name="Section" xml:space="preserve"><value>Sección</value></data>
@@ -377,7 +369,6 @@
   <data name="ShowOrHideChords" xml:space="preserve"><value>Mostrar u ocultar acordes</value></data>
   <data name="ShowSequencePanel" xml:space="preserve"><value>Mostrar secuencia en todas las canciones</value></data>
   <data name="ShowSequencePanelForAllSongs" xml:space="preserve"><value>Mostrar secuencia en todas las canciones</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
   <data name="SizeLayout" xml:space="preserve"><value>Tamaño y diseño</value></data>
   <data name="SmallerText" xml:space="preserve"><value>Reducir texto</value></data>
   <data name="SolidColour" xml:space="preserve"><value>Color sólido</value></data>
@@ -420,7 +411,6 @@
   <data name="ReopenSequenceNotice" xml:space="preserve"><value>La canción o los permisos cambiaron. Vuelve a abrir la secuencia.</value></data>
   <data name="JoinSettingsHint" xml:space="preserve"><value>Se aplicará al volver a unirte con sincronización local.</value></data>
   <data name="ForgetDeviceHint" xml:space="preserve"><value>Acceso automático. Olvidar pedirá autorización la próxima vez sin cerrar conexiones actuales.</value></data>
-  <data name="ThisAccountHasNoGroups" xml:space="preserve"><value>Cuenta sin grupos.</value></data>
   <data name="ClearGroupPlaylistNotice" xml:space="preserve"><value>Se vacía la lista para todos. La canción actual sigue hasta que el líder la cambie.</value></data>
   <data name="DeleteLocalPlaylistNotice" xml:space="preserve"><value>Se borrará también en el grupo local.</value></data>
   <data name="PlaylistChangedNotice" xml:space="preserve"><value>Lista modificada. Ábrela de nuevo o cambia el nombre.</value></data>
@@ -446,7 +436,6 @@
   <data name="UseSongSheetBackground" xml:space="preserve"><value>Fondo de la hoja</value></data>
   <data name="ProjectionPictureHint" xml:space="preserve"><value>Usa el botón de imagen para alternar entre letra y logo.</value></data>
   <data name="UseWrittenOrder" xml:space="preserve"><value>Orden escrito</value></data>
-  <data name="Username" xml:space="preserve"><value>Usuario</value></data>
   <data name="Verse" xml:space="preserve"><value>Estrofa</value></data>
   <data name="VersionHistory" xml:space="preserve"><value>Historial de versiones</value></data>
   <data name="Vertical" xml:space="preserve"><value>Vertical</value></data>
