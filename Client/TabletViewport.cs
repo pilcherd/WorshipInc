@@ -19,6 +19,7 @@ internal sealed class TabletViewport : Grid
         VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
         BringIntoViewOnFocusChange = false
     };
+
     private readonly Control page;
     private Rect keyboard;
     private bool pending;
@@ -29,15 +30,21 @@ internal sealed class TabletViewport : Grid
         this.page = page;
         scroll.Content = page;
         Children.Add(scroll);
-        SizeChanged += (_,_) => UpdateSpace();
-        AddHandler(GotFocusEvent, (_,e) =>
+        SizeChanged += (_, _) => UpdateSpace();
+        AddHandler(GotFocusEvent, (_, e) =>
         {
-            if (e.Source is TextBox) RevealAfterLayout();
+            if (e.Source is TextBox)
+            {
+                RevealAfterLayout();
+            }
         }, RoutingStrategies.Bubble, true);
         // Includes caret movement in long, multiline ChordPro and paste fields.
-        AddHandler(RequestBringIntoViewEvent, (_,e) =>
+        AddHandler(RequestBringIntoViewEvent, (_, e) =>
         {
-            if (e.TargetObject is TextPresenter) RevealAfterLayout();
+            if (e.TargetObject is TextPresenter)
+            {
+                RevealAfterLayout();
+            }
         }, RoutingStrategies.Bubble, true);
     }
 
@@ -50,9 +57,12 @@ internal sealed class TabletViewport : Grid
 
     private void UpdateSpace()
     {
-        if (TopLevel.GetTopLevel(this) is not {} root || this.TranslatePoint(default,root) is not {} origin)
+        if (TopLevel.GetTopLevel(this) is not { } root || this.TranslatePoint(default, root) is not { } origin)
+        {
             return;
-        var covered = new Rect(origin,Bounds.Size).Intersect(keyboard);
+        }
+
+        var covered = new Rect(origin, Bounds.Size).Intersect(keyboard);
         if (covered.Width <= 0 || covered.Height <= 0)
         {
             offsetChange = 0;
@@ -68,48 +78,68 @@ internal sealed class TabletViewport : Grid
         double before = bottom < Bounds.Height - 1 ? bottom + Gap : 0;
         offsetChange += before - page.Margin.Top;
         page.Height = Bounds.Height;
-        page.Margin = new Thickness(0,before,0,Bounds.Height - top + Gap);
+        page.Margin = new Thickness(0, before, 0, Bounds.Height - top + Gap);
         scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
         RevealAfterLayout();
     }
 
     private static Rect? EditingBounds(TopLevel root)
     {
-        if (root.FocusManager?.GetFocusedElement() is not TextBox { IsEffectivelyVisible:true } box)
+        if (root.FocusManager?.GetFocusedElement() is not TextBox { IsEffectivelyVisible: true } box)
+        {
             return null;
-        if (box.AcceptsReturn && box.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is {} target)
+        }
+
+        if (box.AcceptsReturn && box.GetVisualDescendants().OfType<TextPresenter>().FirstOrDefault() is { } target)
         {
             var cursor = target.TextLayout.HitTestTextPosition(target.CaretIndex);
-            if (target.TranslatePoint(cursor.Position,root) is {} point) return new Rect(point,cursor.Size);
+            if (target.TranslatePoint(cursor.Position, root) is { } point)
+            {
+                return new Rect(point, cursor.Size);
+            }
         }
-        return box.TranslatePoint(default,root) is {} field ? new Rect(field,box.Bounds.Size) : null;
+
+        return box.TranslatePoint(default, root) is { } field ? new Rect(field, box.Bounds.Size) : null;
     }
 
     private void RevealAfterLayout()
     {
-        if (pending || scroll.VerticalScrollBarVisibility == ScrollBarVisibility.Disabled) return;
+        if (pending || scroll.VerticalScrollBarVisibility == ScrollBarVisibility.Disabled)
+        {
+            return;
+        }
+
         pending = true;
         Dispatcher.UIThread.Post(() =>
         {
             pending = false;
             var root = TopLevel.GetTopLevel(this);
-            if (root == null || scroll.VerticalScrollBarVisibility == ScrollBarVisibility.Disabled) return;
+            if (root == null || scroll.VerticalScrollBarVisibility == ScrollBarVisibility.Disabled)
+            {
+                return;
+            }
+
             double delta = offsetChange;
             offsetChange = 0;
-            if (EditingBounds(root) is {} rect && this.TranslatePoint(default,root) is {} origin)
+            if (EditingBounds(root) is { } rect && this.TranslatePoint(default, root) is { } origin)
             {
                 double y = rect.Y - delta;
                 double min = origin.Y + Gap, max = origin.Y + Bounds.Height - Gap - rect.Height;
-                double desired = Math.Clamp(y,min,Math.Max(min,max));
+                double desired = Math.Clamp(y, min, Math.Max(min, max));
                 if (rect.Right >= keyboard.Left && rect.Left <= keyboard.Right &&
                     desired + rect.Height + Gap > keyboard.Top && desired - Gap < keyboard.Bottom)
                 {
                     double above = keyboard.Top - Gap - rect.Height, below = keyboard.Bottom + Gap;
                     desired = below <= max && (above < min || below - desired < desired - above) ? below : above;
                 }
+
                 delta += y - desired;
             }
-            if (Math.Abs(delta) > 0.5) scroll.Offset = new Vector(0,scroll.Offset.Y + delta);
-        },DispatcherPriority.Loaded);
+
+            if (Math.Abs(delta) > 0.5)
+            {
+                scroll.Offset = new Vector(0, scroll.Offset.Y + delta);
+            }
+        }, DispatcherPriority.Loaded);
     }
 }

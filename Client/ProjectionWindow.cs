@@ -9,16 +9,27 @@ namespace Worship;
 internal sealed class ProjectionWindow : Window
 {
     internal ProjectionSlide Slide { get; } = new();
+
     private bool fillsMacScreen;
-    internal bool IsPresenting => IsVisible && (fillsMacScreen || WindowState==WindowState.FullScreen);
-    internal PixelRect? TargetBounds { get; private set; }
-    public Screen? Target { get; private set; }
-    public void Present(SlideContent content, ProjectionStyle? style=null, IImage? picture=null) =>
-        Slide.Present(content,style,picture);
+
+    internal bool IsPresenting => IsVisible && (fillsMacScreen || WindowState == WindowState.FullScreen);
+
+    internal PixelRect? TargetBounds
+    {
+        get; private set;
+    }
+
+    public Screen? Target
+    {
+        get; private set;
+    }
+
+    public void Present(SlideContent content, ProjectionStyle? style = null, IImage? picture = null) =>
+        Slide.Present(content, style, picture);
 
     public ProjectionWindow()
     {
-        Title = "Worship Inc • "+UiStrings.Lyrics;
+        Title = "Worship Inc • " + UiStrings.Lyrics;
         Background = Brushes.Black;
         SystemDecorations = SystemDecorations.None;
         ShowActivated = false;
@@ -30,8 +41,8 @@ internal sealed class ProjectionWindow : Window
 
     public void ShowOn(Screen screen)
     {
-        Target=screen;
-        TargetBounds=screen.Bounds;
+        Target = screen;
+        TargetBounds = screen.Bounds;
         // Start small and invisible inside the target monitor. Starting at full size can
         // leave Avalonia with the primary monitor's DPI even when the OS frame is correct.
         Width = 320;
@@ -44,13 +55,24 @@ internal sealed class ProjectionWindow : Window
         // screen after it has settled so that resize cannot override our bounds.
         Dispatcher.UIThread.Post(() =>
         {
-            if (!IsVisible) return;
+            if (!IsVisible)
+            {
+                return;
+            }
+
             // A normal, borderless window avoids moving the projector into a
             // separate macOS Space when the operator enters or leaves full screen.
-            if (OperatingSystem.IsMacOS() && Screens.ScreenFromWindow(this)?.Bounds==screen.Bounds)
-                fillsMacScreen=MacProjection.Fill(this);
-            if (!fillsMacScreen) WindowState = WindowState.FullScreen;
+            if (OperatingSystem.IsMacOS() && Screens.ScreenFromWindow(this)?.Bounds == screen.Bounds)
+            {
+                fillsMacScreen = MacProjection.Fill(this);
+            }
+
+            if (!fillsMacScreen)
+            {
+                WindowState = WindowState.FullScreen;
+            }
+
             Opacity = opacity;
-        },DispatcherPriority.Background);
+        }, DispatcherPriority.Background);
     }
 }

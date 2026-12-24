@@ -27,6 +27,7 @@ internal sealed class ScreenAwake : IDisposable
     private bool locked;
     private bool enabled;
     private bool disposed;
+
     internal ExecutionState Applied => applied;
 
     public ScreenAwake(Window window, bool enabled, Action<Exception> report)
@@ -43,11 +44,19 @@ internal sealed class ScreenAwake : IDisposable
         enabled = value;
         if (enabled)
         {
-            if (sessionWindow == 0 && window.TryGetPlatformHandle() is { HandleDescriptor:"HWND", Handle:var hwnd } &&
-                WTSRegisterSessionNotification(hwnd, 0)) sessionWindow = hwnd;
+            if (sessionWindow == 0 && window.TryGetPlatformHandle() is { HandleDescriptor: "HWND", Handle: var hwnd } &&
+                WTSRegisterSessionNotification(hwnd, 0))
+            {
+                sessionWindow = hwnd;
+            }
+
             locked = IsLocked();
         }
-        else StopSessionNotifications();
+        else
+        {
+            StopSessionNotifications();
+        }
+
         Refresh();
     }
 
@@ -55,7 +64,9 @@ internal sealed class ScreenAwake : IDisposable
     {
         if (e.Property == WindowBase.IsActiveProperty || e.Property == Window.WindowStateProperty ||
             e.Property == Visual.IsVisibleProperty)
+        {
             Refresh();
+        }
     }
 
     public void SessionChanged(bool isLocked)
@@ -66,20 +77,33 @@ internal sealed class ScreenAwake : IDisposable
 
     public void Refresh(bool powerChanged = false)
     {
-        if (disposed) return;
+        if (disposed)
+        {
+            return;
+        }
+
         var next = Passive;
         if (enabled && window.IsActive && window.IsVisible && window.WindowState != WindowState.Minimized)
         {
             next |= ExecutionState.SystemRequired;
-            if (!locked) next |= ExecutionState.DisplayRequired;
+            if (!locked)
+            {
+                next |= ExecutionState.DisplayRequired;
+            }
         }
-        if (next == requested && !(powerChanged && next != Passive)) return;
+
+        if (next == requested && !(powerChanged && next != Passive))
+        {
+            return;
+        }
+
         requested = next;
         if (worker == null)
         {
-            worker = new Thread(Run) { Name="Worship Inc Awake", IsBackground=true };
+            worker = new Thread(Run) { Name = "Worship Inc Awake", IsBackground = true };
             worker.Start();
         }
+
         requests.Add(next);
     }
 
@@ -94,11 +118,16 @@ internal sealed class ScreenAwake : IDisposable
                     applied = state;
                     continue;
                 }
+
                 SetThreadExecutionState(Passive);
                 applied = Passive;
                 Dispatcher.UIThread.Post(() =>
                 {
-                    if (disposed || requested != state) return;
+                    if (disposed || requested != state)
+                    {
+                        return;
+                    }
+
                     requested = Passive;
                     report(new InvalidOperationException(UiStrings.KeepAwakeFailed));
                 });
@@ -115,14 +144,25 @@ internal sealed class ScreenAwake : IDisposable
     {
         // Current session, WTSSessionInfoEx. In WTSINFOEXW the level-one
         // structure starts at byte 8, followed by ID, connection state and flags.
-        if (!WTSQuerySessionInformationW(0,-1,25,out var buffer,out var length)) return false;
-        try { return length >= 20 && Marshal.ReadInt32(buffer) == 1 && Marshal.ReadInt32(buffer,16) == 0; }
+        if (!WTSQuerySessionInformationW(0, -1, 25, out var buffer, out var length))
+        {
+            return false;
+        }
+
+        try
+        {
+            return length >= 20 && Marshal.ReadInt32(buffer) == 1 && Marshal.ReadInt32(buffer, 16) == 0;
+        }
         finally { WTSFreeMemory(buffer); }
     }
 
     private void StopSessionNotifications()
     {
-        if (sessionWindow == 0) return;
+        if (sessionWindow == 0)
+        {
+            return;
+        }
+
         WTSUnRegisterSessionNotification(sessionWindow);
         sessionWindow = 0;
     }
@@ -131,7 +171,11 @@ internal sealed class ScreenAwake : IDisposable
 
     public void Dispose()
     {
-        if (disposed) return;
+        if (disposed)
+        {
+            return;
+        }
+
         disposed = true;
         window.PropertyChanged -= WindowChanged;
         window.Closed -= Closed;
@@ -143,12 +187,16 @@ internal sealed class ScreenAwake : IDisposable
 
     [DllImport("kernel32.dll", ExactSpelling = true)]
     private static extern ExecutionState SetThreadExecutionState(ExecutionState flags);
+
     [DllImport("wtsapi32.dll", ExactSpelling = true)]
     private static extern bool WTSRegisterSessionNotification(nint window, uint flags);
+
     [DllImport("wtsapi32.dll", ExactSpelling = true)]
     private static extern bool WTSUnRegisterSessionNotification(nint window);
+
     [DllImport("wtsapi32.dll", ExactSpelling = true)]
-    private static extern bool WTSQuerySessionInformationW(nint server,int session,int kind,out nint buffer,out int length);
+    private static extern bool WTSQuerySessionInformationW(nint server, int session, int kind, out nint buffer, out int length);
+
     [DllImport("wtsapi32.dll", ExactSpelling = true)]
     private static extern void WTSFreeMemory(nint buffer);
 }

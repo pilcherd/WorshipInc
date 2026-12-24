@@ -1,0 +1,42 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+tab_width = 4
+insert_final_newline = true
+
+# Keep blocks and individual statements on separate lines.
+csharp_prefer_braces = true:suggestion
+csharp_preserve_single_line_blocks = false
+csharp_preserve_single_line_statements = false
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+
+# Indent block contents and switch cases, keeping braces aligned.
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+csharp_indent_switch_labels = true
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = true
+
+# Use spaces around operators, after keywords and after commas.
+csharp_space_around_binary_operators = before_and_after
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+csharp_space_between_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+
+# Leave one blank line after a block and between adjacent members.
+csharp_allow_statement_immediately_after_block_experimental = false
+dotnet_diagnostic.IDE2003.severity = suggestion
+# StyleCop separates adjacent members. Let Roslyn handle block spacing
+# so with-expressions stay together across binary operators.
+dotnet_diagnostic.SA1516.severity = suggestion
+dotnet_diagnostic.SA1513.severity = none

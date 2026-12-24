@@ -8,7 +8,9 @@ namespace Worship;
 public sealed record LanAddress(string Adapter, IPAddress Address, int Prefix, int InterfaceIndex = 0)
 {
     private static uint Bits(IPAddress ip) => BinaryPrimitives.ReadUInt32BigEndian(ip.GetAddressBytes());
+
     private uint Mask => uint.MaxValue << (32 - Prefix);
+
     public bool Contains(IPAddress other) => other.AddressFamily == AddressFamily.InterNetwork &&
         (Bits(Address) & Mask) == (Bits(other) & Mask);
 
@@ -21,12 +23,20 @@ public sealed record LanAddress(string Adapter, IPAddress Address, int Prefix, i
             {
                 if (nic.OperationalStatus != OperationalStatus.Up || nic.NetworkInterfaceType is not
                     (NetworkInterfaceType.Wireless80211 or NetworkInterfaceType.Ethernet or
-                     NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.FastEthernetT)) continue;
+                     NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.FastEthernetT))
+                {
+                    continue;
+                }
+
                 var ip = nic.GetIPProperties();
                 foreach (var item in ip.UnicastAddresses)
                 {
                     if (item.Address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(item.Address)
-                        || item.PrefixLength is < 8 or > 30 || item.Address.ToString().StartsWith("169.254.")) continue;
+                        || item.PrefixLength is < 8 or > 30 || item.Address.ToString().StartsWith("169.254."))
+                    {
+                        continue;
+                    }
+
                     var preferred = nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 ||
                         OperatingSystem.IsIOS() || ip.GatewayAddresses.Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork);
                     var index = OperatingSystem.IsWindows() ? ip.GetIPv4Properties()?.Index ?? 0 : 0;

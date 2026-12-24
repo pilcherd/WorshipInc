@@ -7,12 +7,23 @@ namespace Worship;
 internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider clock,
     Func<Discovery> create, Func<LanAddress[]> addresses) : IDisposable
 {
+    private const int InitialRetrySeconds = 2;
+    private const int MaxRetrySeconds = 30;
+    private const int WakeGapSeconds = 8;
+    private const int NetworkCheckSeconds = 5;
+    private const int RegistrationTimeoutSeconds = 12;
+
     private Discovery? active;
     private LanAddress[] networks = [];
     private DateTimeOffset lastTick, checkNetwork, attempt, deadline;
     private bool disposed, registered, wakePending;
-    private int retrySeconds = 2;
-    public string? Status { get; private set; }
+    private int retrySeconds = InitialRetrySeconds;
+
+    public string? Status
+    {
+        get; private set;
+    }
+
     public event Action? Changed;
 
     public void Start()
@@ -28,34 +39,51 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
 
     public void Tick()
     {
-        if (disposed) return;
+        if (disposed)
+        {
+            return;
+        }
+
         var now = clock.GetUtcNow();
         var elapsed = now - lastTick;
         lastTick = now;
         // Also cover suspended mobile apps and machines that miss the power event.
-        if (wakePending || elapsed > TimeSpan.FromSeconds(8) || elapsed < TimeSpan.Zero)
+        if (wakePending || elapsed > TimeSpan.FromSeconds(WakeGapSeconds) || elapsed < TimeSpan.Zero)
         {
             wakePending = false;
-            retrySeconds = 2;
+            retrySeconds = InitialRetrySeconds;
             Reset(now, UiStrings.Reconnecting);
             return;
         }
+
         if (active == null)
         {
-            if (now < attempt) return;
+            if (now < attempt)
+            {
+                return;
+            }
+
             networks = addresses();
             Announce(now);
             return;
         }
+
         if (!registered && now >= deadline)
         {
             Retry(now);
             return;
         }
-        if (now < checkNetwork) return;
-        checkNetwork = now.AddSeconds(5);
+
+        if (now < checkNetwork)
+        {
+            return;
+        }
+
+        checkNetwork = now.AddSeconds(NetworkCheckSeconds);
         if (!networks.ToHashSet().SetEquals(addresses()))
+        {
             Reset(now, UiStrings.Reconnecting);
+        }
     }
 
     private void Announce(DateTimeOffset now)
@@ -65,22 +93,33 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
             Reset(now, UiStrings.WaitingForLAN);
             return;
         }
+
         var service = active = create();
-        deadline = now.AddSeconds(12);
-        checkNetwork = now.AddSeconds(5);
+        deadline = now.AddSeconds(RegistrationTimeoutSeconds);
+        checkNetwork = now.AddSeconds(NetworkCheckSeconds);
         service.Registered += () => Dispatcher.UIThread.Post(() =>
         {
-            if (active != service) return;
+            if (active != service)
+            {
+                return;
+            }
+
             registered = true;
-            retrySeconds = 2;
+            retrySeconds = InitialRetrySeconds;
             Status = null;
             Changed?.Invoke();
         });
         service.Failed += _ => Dispatcher.UIThread.Post(() =>
         {
-            if (active == service) Retry(clock.GetUtcNow());
+            if (active == service)
+            {
+                Retry(clock.GetUtcNow());
+            }
         });
-        try { service.Publish(name, port); }
+        try
+        {
+            service.Publish(name, port);
+        }
         catch (Exception ex) when (ex is System.Net.Sockets.SocketException or
             System.Net.NetworkInformation.NetworkInformationException or DllNotFoundException or EntryPointNotFoundException)
         {
@@ -91,14 +130,18 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
     private void Retry(DateTimeOffset now)
     {
         Reset(now, UiStrings.RetryingBonjour);
-        retrySeconds = Math.Min(30, retrySeconds * 2);
+        retrySeconds = Math.Min(MaxRetrySeconds, retrySeconds * 2);
     }
 
     private void Reset(DateTimeOffset now, string status)
     {
         Clear();
         attempt = now.AddSeconds(retrySeconds);
-        if (Status == status) return;
+        if (Status == status)
+        {
+            return;
+        }
+
         Status = status;
         Changed?.Invoke();
     }
