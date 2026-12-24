@@ -42,7 +42,8 @@ internal static partial class Program
         try
         {
             Click("Settings"); Click("External display"); Click("Output & CCLI");
-            var picker=stage.GetVisualDescendants().OfType<ComboBox>().Single(b=>AutomationProperties.GetName(b)=="Lines per slide");
+            ComboBox? Picker()=>stage.GetVisualDescendants().OfType<ComboBox>().SingleOrDefault(b=>b.IsEffectivelyVisible && AutomationProperties.GetName(b)=="Lines per slide");
+            var picker=Picker()!;
             Check(picker.ItemCount==6 && picker.SelectedIndex==0,"six options default to whole verse");
             for (int limit=1;limit<=5;limit++)
             {
@@ -85,7 +86,17 @@ internal static partial class Program
             var cue=ProjectionCue.From(library.Last)! with { LineStart=2,LineCount=2 };
             Check(new DisplaySettings().Slide(library.Last,library.Last,new("Leader",false,cue)).Lyrics==screen.Lyrics,
                 "receiver uses the controller's range");
+            Check(Picker() is { ItemCount:6,SelectedIndex:2 },"toolbar reflects saved line count");
+            Picker()!.SelectedIndex=3;
+            Dispatcher.UIThread.RunJobs();
+            Check(screen.Lyrics=="Morning light\nAcross the water\nQuiet streets" &&
+                DisplaySettings.Load(path).LinesPerSlide==3,"toolbar regroups around the current line and saves");
+            Capture("verse-toolbar");
+            Picker()!.SelectedIndex=0;
+            Dispatcher.UIThread.RunJobs();
+            Check(screen.Lyrics==song.Chart.Sections[0].Lyrics && Groups().Length==0,"restore whole verse from toolbar");
             Click("Project whole song");
+            Check(Picker()==null,"hide line picker for whole song");
             Check(Groups().Length==0 && screen.Lyrics!.Contains("Forever") && new Library(path).Songs[song.Id].Source==song.Source,
                 "whole song restores the normal chart and leaves source untouched");
         }

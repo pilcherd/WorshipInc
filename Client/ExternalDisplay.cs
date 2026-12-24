@@ -41,6 +41,15 @@ public sealed partial class Stage
             (double)s.Bounds.Width/Math.Max(1,s.Bounds.Height))).ToArray();
     }
 
+    private static ComboBox LinePicker(int count,Action<int> changed) =>
+        Choice(UiStrings.LinesPerSlide,[UiStrings.WholeVerse,"1","2","3","4","5"],count,changed);
+
+    private void RegroupVerse(int count)
+    {
+        if (projectionSelection is { WholeSong:false } verse)
+            projectionSelection=verse with { LineCount=count,LineStart=count==0 ? 0 : verse.LineStart/count*count };
+    }
+
     private void ExternalDisplay() => ExternalDisplay(false);
 
     private void ExternalDisplay(bool startOnSave)
@@ -203,8 +212,7 @@ public sealed partial class Stage
                     ? UiStrings.ConnectDisplayHint
                     : UiStrings.NoExtendedDisplayDetected));
             }
-            fields.Children.Add(Labeled(UiStrings.LinesPerSlide,Choice(UiStrings.LinesPerSlide,
-                [UiStrings.WholeVerse,"1","2","3","4","5"],draft.LinesPerSlide,
+            fields.Children.Add(Labeled(UiStrings.LinesPerSlide,LinePicker(draft.LinesPerSlide,
                 n=>{ draft=draft with { LinesPerSlide=n }; Refresh(); })));
             fields.Children.Add(Explanation(UiStrings.VerseLinesHint));
             fields.Children.Add(Toggle(UiStrings.UniformVerseSize,draft.UniformVerseSize,
@@ -277,11 +285,7 @@ public sealed partial class Stage
             try { pictures.Save(draft); draft.Save(profile); }
             catch (Exception ex) { Fail(ex); return; }
             bool regroup=display.LinesPerSlide!=draft.LinesPerSlide && Driving;
-            if (regroup && projectionSelection is { WholeSong:false } verse)
-            {
-                int count=draft.LinesPerSlide;
-                projectionSelection=verse with { LineCount=count,LineStart=count==0 ? 0 : verse.LineStart/count*count };
-            }
+            if (regroup) RegroupVerse(draft.LinesPerSlide);
             display=draft;
             if (display.Monitor==DisplaySettings.NoMonitor) localProjecting=false;
             else if (startOnSave && !Online) localProjecting=true;
