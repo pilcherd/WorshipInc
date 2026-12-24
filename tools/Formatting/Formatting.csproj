@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Load all C# sources for dotnet format without requiring the iOS workload. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="all" />
+    <Compile Include="../../Client/**/*.cs;../../Core/**/*.cs;../../Desktop/**/*.cs;../../iPad/**/*.cs;../../LegacyReader/**/*.cs;../../Tests/**/*.cs"
+             Exclude="../../**/bin/**;../../**/obj/**;../../**/*.g.cs;../../**/*.Designer.cs" />
+  </ItemGroup>
+</Project>

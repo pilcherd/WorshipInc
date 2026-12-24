@@ -12,7 +12,12 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
     private DateTimeOffset lastTick, checkNetwork, attempt, deadline;
     private bool disposed, registered, wakePending;
     private int retrySeconds = 2;
-    public string? Status { get; private set; }
+
+    public string? Status
+    {
+        get; private set;
+    }
+
     public event Action? Changed;
 
     public void Start()
@@ -28,7 +33,11 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
 
     public void Tick()
     {
-        if (disposed) return;
+        if (disposed)
+        {
+            return;
+        }
+
         var now = clock.GetUtcNow();
         var elapsed = now - lastTick;
         lastTick = now;
@@ -40,22 +49,35 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
             Reset(now, UiStrings.Reconnecting);
             return;
         }
+
         if (active == null)
         {
-            if (now < attempt) return;
+            if (now < attempt)
+            {
+                return;
+            }
+
             networks = addresses();
             Announce(now);
             return;
         }
+
         if (!registered && now >= deadline)
         {
             Retry(now);
             return;
         }
-        if (now < checkNetwork) return;
+
+        if (now < checkNetwork)
+        {
+            return;
+        }
+
         checkNetwork = now.AddSeconds(5);
         if (!networks.ToHashSet().SetEquals(addresses()))
+        {
             Reset(now, UiStrings.Reconnecting);
+        }
     }
 
     private void Announce(DateTimeOffset now)
@@ -65,12 +87,17 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
             Reset(now, UiStrings.WaitingForLAN);
             return;
         }
+
         var service = active = create();
         deadline = now.AddSeconds(12);
         checkNetwork = now.AddSeconds(5);
         service.Registered += () => Dispatcher.UIThread.Post(() =>
         {
-            if (active != service) return;
+            if (active != service)
+            {
+                return;
+            }
+
             registered = true;
             retrySeconds = 2;
             Status = null;
@@ -78,9 +105,15 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
         });
         service.Failed += _ => Dispatcher.UIThread.Post(() =>
         {
-            if (active == service) Retry(clock.GetUtcNow());
+            if (active == service)
+            {
+                Retry(clock.GetUtcNow());
+            }
         });
-        try { service.Publish(name, port); }
+        try
+        {
+            service.Publish(name, port);
+        }
         catch (Exception ex) when (ex is System.Net.Sockets.SocketException or
             System.Net.NetworkInformation.NetworkInformationException or DllNotFoundException or EntryPointNotFoundException)
         {
@@ -98,7 +131,11 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
     {
         Clear();
         attempt = now.AddSeconds(retrySeconds);
-        if (Status == status) return;
+        if (Status == status)
+        {
+            return;
+        }
+
         Status = status;
         Changed?.Invoke();
     }

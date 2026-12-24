@@ -7,21 +7,25 @@ internal sealed class TabletAwake(Action<bool> setIdleTimerDisabled)
 
     public void SetActive(bool value)
     {
-        active=value;
+        active = value;
         Update();
     }
 
     public void SetEnabled(bool value)
     {
-        enabled=value;
+        enabled = value;
         Update();
     }
 
     private void Update()
     {
-        bool required=active && enabled;
-        if (required==applied) return;
+        bool required = active && enabled;
+        if (required == applied)
+        {
+            return;
+        }
+
         setIdleTimerDisabled(required);
-        applied=required;
+        applied = required;
     }
 }

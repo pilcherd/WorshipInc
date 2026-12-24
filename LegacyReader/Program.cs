@@ -28,20 +28,30 @@ internal static class Program
                 xml.WriteStartElement("Song");
                 for (int i = 0; i < rows.FieldCount; i++)
                 {
-                    if (rows.IsDBNull(i)) continue;
+                    if (rows.IsDBNull(i))
+                    {
+                        continue;
+                    }
+
                     var value = rows.GetValue(i).ToString();
                     if (rows.GetName(i) == "SongMusic" && rows.GetDecimal(5) == 1)
                     {
-                        try { value = Upgrade(value); }
+                        try
+                        {
+                            value = Upgrade(value);
+                        }
                         catch (Exception ex) when (ex is XmlException or FormatException or OverflowException)
                         {
                             // Leave the invalid row for the importer to report by ID.
                         }
                     }
-                    xml.WriteElementString(rows.GetName(i),value);
+
+                    xml.WriteElementString(rows.GetName(i), value);
                 }
+
                 xml.WriteEndElement();
             }
+
             xml.WriteEndElement();
             return 0;
         }
@@ -54,6 +64,7 @@ internal static class Program
 
     // V1 stored horizontal offsets in WPF units, measured in 20-unit Verdana.
     private static readonly Typeface Face = new Typeface("Verdana");
+
     private static double Width(string text) =>
         new FormattedText(text, CultureInfo.GetCultureInfo("en-US"), FlowDirection.LeftToRight,
             Face, 20, Brushes.Black, 1).WidthIncludingTrailingWhitespace;
@@ -69,30 +80,50 @@ internal static class Program
             {
                 var name = (string?)item.Element("DividerHeader");
                 lines = new XElement("Lines");
-                sections.Add(new XElement("SongSection",new XElement("Header",
+                sections.Add(new XElement("SongSection", new XElement("Header",
                     string.IsNullOrWhiteSpace(name) ? "Verse" : name), lines));
-                if (heading) continue;
+                if (heading)
+                {
+                    continue;
+                }
             }
+
             var lyrics = (string?)item.Element("Lyrics") ?? "";
             var chords = new XElement("Chords");
             foreach (var mark in item.Descendants("ChordData"))
             {
                 double offset = (double?)mark.Element("Position") ?? 0;
-                if (offset > 100000) throw new FormatException();
+                if (offset > 100000)
+                {
+                    throw new FormatException();
+                }
+
                 int start = 0, end = lyrics.Length;
                 while (start < end)
                 {
                     int mid = (start + end + 1) / 2;
-                    if (Width(lyrics.Substring(0,mid)) <= offset) start = mid;
-                    else end = mid - 1;
+                    if (Width(lyrics.Substring(0, mid)) <= offset)
+                    {
+                        start = mid;
+                    }
+                    else
+                    {
+                        end = mid - 1;
+                    }
                 }
+
                 if (start == lyrics.Length)
+                {
                     start += (int)((offset - Width(lyrics)) / Width(" "));
-                chords.Add(new XElement("Chord",new XElement("Value",(string?)mark.Element("ChordValue")),
-                    new XElement("Position",Math.Max(0,start))));
+                }
+
+                chords.Add(new XElement("Chord", new XElement("Value", (string?)mark.Element("ChordValue")),
+                    new XElement("Position", Math.Max(0, start))));
             }
-            lines.Add(new XElement("SongLine",new XElement("Lyrics",lyrics),chords));
+
+            lines.Add(new XElement("SongLine", new XElement("Lyrics", lyrics), chords));
         }
-        return new XElement("Song",sections).ToString(SaveOptions.DisableFormatting);
+
+        return new XElement("Song", sections).ToString(SaveOptions.DisableFormatting);
     }
 }
