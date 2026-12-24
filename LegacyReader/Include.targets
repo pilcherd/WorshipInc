@@ -1,8 +1,4 @@
 <Project>
-  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
-    <!-- The Windows-only reader is outside the cross-platform solution. Keep its build configuration. -->
-    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
-  </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and !$(RuntimeIdentifier.StartsWith('osx'))">
     <ProjectReference Include="$(MSBuildThisFileDirectory)LegacyReader.csproj" ReferenceOutputAssembly="false"
                       SkipGetTargetFrameworkProperties="true" Private="false" GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained" />

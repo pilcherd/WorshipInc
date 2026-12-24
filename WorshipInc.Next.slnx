@@ -2,5 +2,6 @@
   <Project Path="Core/Core.csproj" />
   <Project Path="Client/Client.csproj" />
   <Project Path="Desktop/Desktop.csproj" />
+  <Project Path="LegacyReader/LegacyReader.csproj" />
   <Project Path="Tests/Tests.csproj" />
 </Solution>
