@@ -92,8 +92,24 @@ public sealed partial class Stage
             tools.Children.Add(control);
         }
         var mode=Icon("whole-song",UiStrings.EnableVerseSelection,null,Driving);
+        var lines=LinePicker(display.LinesPerSlide,count=>
+        {
+            if (!CanSelectVerse || count==display.LinesPerSlide) return;
+            var next=display with { LinesPerSlide=count };
+            try { next.Save(profile); }
+            catch (Exception ex) { Draw(); Fail(ex); return; }
+            display=next;
+            RegroupVerse(count);
+            Draw();
+            if (Online) RefreshLive();
+        });
+        lines.MinWidth=60;
+        lines.MaxWidth=160;
+        lines.VerticalAlignment=VerticalAlignment.Center;
+        HoverHint.SetTip(lines,UiStrings.LinesPerSlide);
         void UpdateMode()
         {
+            lines.IsVisible=CanSelectVerse;
             mode.Classes.Set("light",!CanSelectVerse);
             mode.Content=Glyph(CanSelectVerse ? "verse-only" : "whole-song",22);
             var action=CanSelectVerse ? UiStrings.ProjectWholeSong : UiStrings.EnableVerseSelection;
@@ -111,6 +127,7 @@ public sealed partial class Stage
         };
         UpdateMode();
         tools.Children.Add(mode);
+        tools.Children.Add(lines);
         tools.Children.Add(Icon(full ? "arrows-in" : "arrows-out",full ? UiStrings.ExitFullScreen : UiStrings.FullScreen,Fullscreen));
         if (full) tools.Children.Add(Icon("gear-six",UiStrings.Settings, Settings));
         if (list.Current is not {} entry)
