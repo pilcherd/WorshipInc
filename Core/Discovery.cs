@@ -5,17 +5,20 @@ namespace Worship;
 
 public record Room(string Name, string Host, int Port)
 {
+    internal const int PinHexLength = 16;
+    private const int PinSuffixLength = PinHexLength + 1;
+
     public override string ToString() => Name;
 
-    public string? Fingerprint => Name.Length > 17 && Name[^17] == '-' && Name[^16..].All(char.IsAsciiHexDigit)
-        ? Name[^16..] : null;
+    public string? Fingerprint => Name.Length > PinSuffixLength && Name[^PinSuffixLength] == '-' && Name[^PinHexLength..].All(char.IsAsciiHexDigit)
+        ? Name[^PinHexLength..] : null;
 
     public string Device
     {
         get
         {
             const string prefix = "Worship Inc ";
-            var label = Fingerprint == null ? Name : Name[..^17];
+            var label = Fingerprint == null ? Name : Name[..^PinSuffixLength];
             return (label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? label[prefix.Length..] : label).Trim();
         }
     }
@@ -55,6 +58,11 @@ public abstract class Discovery : IDisposable
 // WinDNS callbacks can arrive after cancellation. Opaque numeric contexts never dereference freed handles.
 internal sealed class WindowsDiscovery : Discovery
 {
+    private const int AddressRecordType = 1;
+    private const int PointerRecordType = 12;
+    private const int ServiceRecordType = 33;
+    private const int ResolveCooldownMilliseconds = 3_000;
+
     private static readonly string Service = Type + ".local";
     private const int Pending = 9506;
     private static int serial;
@@ -190,13 +198,13 @@ internal sealed class WindowsDiscovery : Discovery
         for (var p = result; p != 0;)
         {
             var rr = Marshal.PtrToStructure<Record>(p);
-            if (rr.Ttl != 0 && rr.Kind is 1 or 33 && Marshal.PtrToStringUni(rr.Name) is { } owner)
+            if (rr.Ttl != 0 && rr.Kind is AddressRecordType or ServiceRecordType && Marshal.PtrToStringUni(rr.Name) is { } owner)
             {
-                if (rr.Kind == 1 && rr.Size >= 4)
+                if (rr.Kind == AddressRecordType && rr.Size >= 4)
                 {
                     answer.AddressRecord(owner, new System.Net.IPAddress((uint)rr.Target));
                 }
-                else if (rr.Kind == 33 && rr.Size >= IntPtr.Size + 6 && Marshal.PtrToStringUni(rr.Target) is { } host)
+                else if (rr.Kind == ServiceRecordType && rr.Size >= IntPtr.Size + 6 && Marshal.PtrToStringUni(rr.Target) is { } host)
                 {
                     // DNS_SRV_DATAW is a target pointer, priority, weight, then port.
                     int offset = Marshal.SizeOf<Record>() + 2 * sizeof(ushort);
@@ -230,7 +238,7 @@ internal sealed class WindowsDiscovery : Discovery
             {
                 var rr = Marshal.PtrToStructure<Record>(p);
                 p = rr.Next;
-                if (rr.Kind != 12 || Marshal.PtrToStringUni(rr.Target) is not { } name)
+                if (rr.Kind != PointerRecordType || Marshal.PtrToStringUni(rr.Target) is not { } name)
                 {
                     continue;
                 }
@@ -251,7 +259,7 @@ internal sealed class WindowsDiscovery : Discovery
                 // Suppress duplicate replies briefly. A publisher moving to another Wi-Fi
                 // network can announce the same instance again with a different address.
                 long now = Environment.TickCount64;
-                if (browser.lastResolve.TryGetValue(name, out var last) && now - last < 3000)
+                if (browser.lastResolve.TryGetValue(name, out var last) && now - last < ResolveCooldownMilliseconds)
                 {
                     continue;
                 }

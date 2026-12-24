@@ -18,7 +18,7 @@ public sealed partial class Stage
         }
 
         var current = book.Active(named);
-        var name = new TextBox { Watermark = UiStrings.PlaylistName, MaxLength = 100, Text = current?.List.Name ?? "" };
+        var name = new TextBox { Watermark = UiStrings.PlaylistName, MaxLength = NamedPlaylist.MaxNameLength, Text = current?.List.Name ?? "" };
         AutomationProperties.SetName(name, UiStrings.PlaylistName);
         var privacy = new CheckBox { Content = UiStrings.Private, IsChecked = current?.LocalOnly == true };
         AutomationProperties.SetName(privacy, UiStrings.PrivatePlaylist);

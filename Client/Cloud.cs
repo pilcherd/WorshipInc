@@ -7,6 +7,8 @@ namespace Worship;
 
 public sealed partial class Stage
 {
+    private const int MaxEditorNameLength = 60;
+
     private readonly string profile;
     private readonly LibrarySecrets vault;
     private readonly Func<LibraryAccess, ICloudSongs> storageFor;
@@ -127,7 +129,7 @@ public sealed partial class Stage
     {
         Watermark = label,
         PasswordChar = '●',
-        MaxLength = 8192,
+        MaxLength = LibraryAccess.MaxUrlLength,
         IsUndoEnabled = false
     };
 
@@ -147,7 +149,7 @@ public sealed partial class Stage
 
         var editor = TokenEntry(UiStrings.EditorSASURLReadListWrite);
         var reader = TokenEntry(UiStrings.MusicianSASURLReadAndListOnly);
-        var name = new TextBox { Watermark = UiStrings.YourNameInVersionHistory, Text = cloud?.EditorName ?? "", MaxLength = 60 };
+        var name = new TextBox { Watermark = UiStrings.YourNameInVersionHistory, Text = cloud?.EditorName ?? "", MaxLength = MaxEditorNameLength };
         var result = Explanation(credentialProblem ? cloudStatus : "");
         var policy = new CheckBox { Content = UiStrings.AzurePolicyVerified, IsVisible = false };
         bool closed = false;
@@ -306,7 +308,7 @@ public sealed partial class Stage
 
             if (sync.CanWrite)
             {
-                var author = new TextBox { Text = sync.EditorName, Watermark = UiStrings.YourNameInSongHistoryOptional, MaxLength = 60 };
+                var author = new TextBox { Text = sync.EditorName, Watermark = UiStrings.YourNameInSongHistoryOptional, MaxLength = MaxEditorNameLength };
                 panel.Children.Add(Layout("Auto", "*,Auto", (author, 0, 0),
                     (Btn(UiStrings.SaveName, () => { try { sync.SetName(author.Text ?? ""); CloudDialog(); } catch (Exception ex) { Fail(ex); } }, light: true), 0, 1)));
             }

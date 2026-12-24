@@ -691,7 +691,7 @@ public sealed partial class Stage
                 current = approvals.TabletName();
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Fail(ex); return; }
-            var name = new TextBox { Text = current, MaxLength = 34, Watermark = UiStrings.EGDavidsIPad };
+            var name = new TextBox { Text = current, MaxLength = ApprovedDevices.MaxPublisherNameBytes, Watermark = UiStrings.EGDavidsIPad };
             Avalonia.Automation.AutomationProperties.SetName(name, UiStrings.DeviceName);
             var save = Btn(UiStrings.SaveName, () =>
             {
@@ -1123,7 +1123,7 @@ public sealed partial class Stage
             var join = Btn(UiStrings.Join, JoinDialog, light: true, icon: "sign-in");
             publish.HorizontalAlignment = join.HorizontalAlignment = HorizontalAlignment.Stretch;
             publish.Padding = join.Padding = new(4, 5);
-            panel.Children.Add(sidebar < 290 && Ui.Language != "en"
+            panel.Children.Add(sidebar < MinFullToolbarWidth && Ui.Language != "en"
                 ? Layout("Auto,6,Auto", "*", (publish, 0, 0), (join, 2, 0))
                 : Layout("Auto", "1.2*,6,*", (publish, 0, 0), (join, 0, 2)));
         }
@@ -1371,7 +1371,7 @@ public sealed partial class Stage
         {
             var input=address.Text?.Trim() ?? "";
             int split=input.LastIndexOf(':');
-            if (split<1 || !int.TryParse(input[(split+1)..],out int port) || port is < 1 or > 65535) { throw new ArgumentException(UiStrings.EnterTheAddressAndPortShownInSharing); } var pin=nearby.Rooms.FirstOrDefault(r=>$"{r.Host}:{r.Port}".Equals(input,StringComparison.OrdinalIgnoreCase))?.Fingerprint;
+            if (split<1 || !int.TryParse(input[(split+1)..],out int port) || port is < 1 or > System.Net.IPEndPoint.MaxPort) { throw new ArgumentException(UiStrings.EnterTheAddressAndPortShownInSharing); } var pin=nearby.Rooms.FirstOrDefault(r=>$"{r.Host}:{r.Port}".Equals(input,StringComparison.OrdinalIgnoreCase))?.Fingerprint;
             await Join(input[..split],port,pin);
         })]);
         Dialog(UiStrings.JoinAPlaylist, new StackPanel { Spacing = 12, Children = { status, found, toggle, manual } }, () =>

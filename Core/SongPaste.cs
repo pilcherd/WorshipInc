@@ -19,7 +19,7 @@ public static class SongPaste
 
     public static Song Parse(string text)
     {
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 250_000)
+        if (string.IsNullOrWhiteSpace(text) || text.Length > Chart.MaxSourceLength)
         {
             throw new InvalidDataException(Messages.SongLength);
         }
@@ -52,7 +52,7 @@ public static class SongPaste
             source = source.Insert(end + 1, directive + newline);
         }
 
-        return source.Length > 250_000 ? draft : new Song(draft.Id, source) { IsPrivate = draft.IsPrivate };
+        return source.Length > Chart.MaxSourceLength ? draft : new Song(draft.Id, source) { IsPrivate = draft.IsPrivate };
     }
 
     private enum Quality
@@ -107,7 +107,7 @@ public static class SongPaste
             int score = 0, previous = -1;
             foreach (var chord in chords)
             {
-                int degree = (chord.Pitch - tonic.Pitch + 12) % 12;
+                int degree = (chord.Pitch - tonic.Pitch + Tuning.SemitonesPerOctave) % Tuning.SemitonesPerOctave;
                 bool fits = degree switch
                 {
                     0 => chord.Quality == tonic.Quality,

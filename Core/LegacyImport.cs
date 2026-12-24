@@ -137,7 +137,7 @@ internal static class LegacyImport
                 }
 
                 var shift = Tuning.Distance(song.Chart.Key, (string?)cached.Element("OriginalKey") ?? "")
-                    ?? ((int?)cached.Element("CurrentKey") ?? 0) % 12;
+                    ?? ((int?)cached.Element("CurrentKey") ?? 0) % Tuning.SemitonesPerOctave;
                 if ((bool?)item.Element("Selected") == true)
                 {
                     index = entries.Count;

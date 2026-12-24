@@ -7,6 +7,8 @@ namespace Worship;
 public record LegacySong(Guid SongID, string SongName, string? SongArtist, string? OriginalKey,
     LegacySong.LegacySection[] Sections, string? Copyright = null, JsonElement CCLI = default)
 {
+    private const int MaxChordPosition = 16_384;
+
     private static readonly string[] Headers = ["Intro", "Verse", "Pre-Chorus", "Chorus", "Bridge", "Tag", "Other"];
 
     public Song Convert()
@@ -64,7 +66,7 @@ public record LegacySong(Guid SongID, string SongName, string? SongArtist, strin
                         continue;
                     }
 
-                    if (chord.Position is < 0 or > 16384)
+                    if (chord.Position is < 0 or > MaxChordPosition)
                     {
                         throw new InvalidDataException("Invalid chord position.");
                     }

@@ -5,6 +5,10 @@ namespace Worship;
 // Shift is the band's concert transposition. Capo only changes this musician's shapes.
 public record Tuning(int Shift = 0, int Capo = 0)
 {
+    public const int SemitonesPerOctave = 12;
+    public const int MaxShift = SemitonesPerOctave - 1;
+    public const int MaxCapo = SemitonesPerOctave - 1;
+
     private const string Letters = "CDEFGAB";
     private static readonly int[] Naturals = [0, 2, 4, 5, 7, 9, 11];
     private static readonly string[] Sharps = "C C# D D# E F F# G G# A A# B".Split();
@@ -22,7 +26,7 @@ public record Tuning(int Shift = 0, int Capo = 0)
         @"(?:(?i:maj|min|dim|aug|sus|add|alt|omit|no|dom)|[mMo0-9b#♭♯+°øΔ])*(?![\p{L}\d#♯♭])",
         RegexOptions.CultureInvariant);
 
-    private static int Mod12(int value) => (value % 12 + 12) % 12;
+    private static int Mod12(int value) => (value % SemitonesPerOctave + SemitonesPerOctave) % SemitonesPerOctave;
 
     private static int Letter(string note) => Letters.IndexOf(char.ToUpperInvariant(note[0]));
 
@@ -107,7 +111,7 @@ public record Tuning(int Shift = 0, int Capo = 0)
             return $"{amount:+0;-0;0}";
         }
 
-        if (amount % 12 == 0)
+        if (amount % SemitonesPerOctave == 0)
         {
             return key;
         }
@@ -125,7 +129,7 @@ public record Tuning(int Shift = 0, int Capo = 0)
     public string Shape(string chord, string key)
     {
         int amount = Shift - Capo;
-        if (amount % 12 == 0 || chord.Length == 0 || chord.TrimStart().StartsWith('*'))
+        if (amount % SemitonesPerOctave == 0 || chord.Length == 0 || chord.TrimStart().StartsWith('*'))
         {
             return chord;
         }

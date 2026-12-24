@@ -14,6 +14,17 @@ public enum PictureFit
 
 public record ProjectionStyle
 {
+    public const int MinFontSize = 1;
+    public const int MaxFontSize = 180;
+    public const int MinCreditSize = 10;
+    public const int MaxCreditSize = 64;
+    public const int MaxLineSpacingPercent = 60;
+    public const int MaxMarginPercent = 35;
+    public const int MaxShadowDepth = 10;
+    public const int MaxShadowDegrees = 360;
+    public const int MaxDarkenPercent = 100;
+    public const int HexColorLength = 7;
+
     public bool AutoSize { get; init; } = true;
 
     public int FontSize { get; init; } = 72;
@@ -80,12 +91,14 @@ public record ProjectionStyle
 
     public int Darken { get; init; } = 35;
 
-    internal bool Valid => FontSize is >= 1 and <= 180 && CreditSize is >= 10 and <= 64 &&
-        Horizontal is >= 0 and <= 2 && Vertical is >= 0 and <= 2 && LineSpacing is >= 0 and <= 60 &&
-        new[] { Left, Right, Top, Bottom }.All(m => m is >= 0 and <= 35) &&
-        ShadowDepth is >= 0 and <= 10 && ShadowDirection is >= 0 and <= 360 && Darken is >= 0 and <= 100 &&
+    internal bool Valid => FontSize is >= MinFontSize and <= MaxFontSize &&
+        CreditSize is >= MinCreditSize and <= MaxCreditSize &&
+        Horizontal is >= 0 and <= 2 && Vertical is >= 0 and <= 2 && LineSpacing is >= 0 and <= MaxLineSpacingPercent &&
+        new[] { Left, Right, Top, Bottom }.All(m => m is >= 0 and <= MaxMarginPercent) &&
+        ShadowDepth is >= 0 and <= MaxShadowDepth && ShadowDirection is >= 0 and <= MaxShadowDegrees &&
+        Darken is >= 0 and <= MaxDarkenPercent &&
         Enum.IsDefined(Background) && Enum.IsDefined(Fit) && Font != null &&
-        new[] { TextColor, EdgeColor, BackgroundColor }.All(c => c is { Length: 7 } && c[0] == '#' && c.Skip(1).All(char.IsAsciiHexDigit));
+        new[] { TextColor, EdgeColor, BackgroundColor }.All(c => c is { Length: HexColorLength } && c[0] == '#' && c.Skip(1).All(char.IsAsciiHexDigit));
 }
 
 public record SlideContent(string Lyrics, string Credit, Guid? SongId = null, bool WholeSong = false)
@@ -103,6 +116,9 @@ public record SlideContent(string Lyrics, string Credit, Guid? SongId = null, bo
 
 public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string Ccli = "")
 {
+    public const int MaxLinesPerSlide = 5;
+    public const int MaxCcliLength = 32;
+
     public bool UniformVerseSize
     {
         get; init;
@@ -145,7 +161,7 @@ public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string
             {
                 return saved with
                 {
-                    LinesPerSlide = saved.LinesPerSlide is >= 1 and <= 5 ? saved.LinesPerSlide : 0,
+                    LinesPerSlide = saved.LinesPerSlide is >= 1 and <= MaxLinesPerSlide ? saved.LinesPerSlide : 0,
                     Style = saved.Style is { Valid: true } ? saved.Style : new(),
                     SongStyles = (saved.SongStyles ?? []).Where(p => p.Value is { Valid: true }).ToDictionary(),
                     LogoFit = Enum.IsDefined(saved.LogoFit) ? saved.LogoFit : PictureFit.Contain
@@ -184,7 +200,7 @@ public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string
         var lyrics = wholeSong
             ? string.Join("\n\n", song.Chart.Sections.Select(s => s.Lyrics).Where(s => !string.IsNullOrWhiteSpace(s)))
             : section.Lyrics;
-        if (!wholeSong && count is >= 1 and <= 5)
+        if (!wholeSong && count is >= 1 and <= MaxLinesPerSlide)
         {
             lyrics = string.Join('\n', lyrics.Split('\n').Skip(Math.Max(0, lineStart)).Take(count));
         }
@@ -192,7 +208,7 @@ public record DisplaySettings(string Monitor = DisplaySettings.NoMonitor, string
         return new(lyrics, Credit(song), song.Id, wholeSong)
         {
             SizingChart = UniformVerseSize && !wholeSong ? song.Chart : null,
-            GroupSize = UniformVerseSize && !wholeSong && count is >= 1 and <= 5 ? count : 0
+            GroupSize = UniformVerseSize && !wholeSong && count is >= 1 and <= MaxLinesPerSlide ? count : 0
         };
     }
 

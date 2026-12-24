@@ -18,6 +18,10 @@ public record Request(string? Device, long Version, bool Take = false, Playlist?
 // These identifiers are also stored in approvals or exchanged with older clients.
 internal static class GroupWire
 {
+    internal const int ConnectionTimeoutSeconds = 12;
+    internal const int ApprovalTimeoutSeconds = 60;
+    internal const int ApprovalGraceSeconds = 10;
+
     internal const string Editor = "Playlist and Azure editor access";
     internal const string Reader = "Playlist and Azure read access";
     internal const string Library = "Two-way local song sync only";
@@ -127,10 +131,15 @@ public record ProjectionCue(Guid SongId, int Part, bool WholeSong = false)
 
 public sealed class Publisher : IDisposable
 {
+    private const int MaxConnections = 32;
+    private const int MaxDeviceNameLength = 48;
+    private const int ApprovalPollMilliseconds = 250;
+    private const int AcceptRetryMilliseconds = 1_000;
+
     private readonly TcpListener listener;
     private readonly CancellationTokenSource lifetime = new();
     private readonly object gate = new();
-    private readonly SemaphoreSlim slots = new(32);
+    private readonly SemaphoreSlim slots = new(MaxConnections);
     private Playlist list;
     private long version = 1;
     private long contentVersion = 1;
@@ -206,7 +215,7 @@ public sealed class Publisher : IDisposable
             return false;
         }
 
-        string name = new((device ?? "").Where(c => char.IsLetterOrDigit(c) || c is ' ' or '-' or '_' or '\'' or '’').Take(48).ToArray());
+        string name = new((device ?? "").Where(c => char.IsLetterOrDigit(c) || c is ' ' or '-' or '_' or '\'' or '’').Take(MaxDeviceNameLength).ToArray());
         string access = grant != null ? grant.Editor ? GroupWire.Editor : GroupWire.Reader
             : songsOnly ? GroupWire.Library
             : catalog != null ? GroupWire.Everything : GroupWire.Playlist;
@@ -244,7 +253,7 @@ public sealed class Publisher : IDisposable
             {
                 while (!decision.IsCompleted)
                 {
-                    await Task.WhenAny(decision, Task.Delay(250, token)).ConfigureAwait(false);
+                    await Task.WhenAny(decision, Task.Delay(ApprovalPollMilliseconds, token)).ConfigureAwait(false);
                     token.ThrowIfCancellationRequested();
                     if (Withdrawn())
                     {
@@ -413,7 +422,7 @@ public sealed class Publisher : IDisposable
                 {
                     // A pending accept can fail when the adapter wakes. Keep the
                     // wildcard listener and its port alive for the next guest.
-                    await Task.Delay(1000, token).ConfigureAwait(false);
+                    await Task.Delay(AcceptRetryMilliseconds, token).ConfigureAwait(false);
                     continue;
                 }
 
@@ -435,7 +444,7 @@ public sealed class Publisher : IDisposable
         try
         {
             socket.NoDelay = true;
-            linked.CancelAfter(TimeSpan.FromSeconds(12));
+            linked.CancelAfter(TimeSpan.FromSeconds(GroupWire.ConnectionTimeoutSeconds));
             using var transport = socket.GetStream();
             using var stream = new SslStream(transport);
             await stream.AuthenticateAsServerAsync(new SslServerAuthenticationOptions
@@ -454,7 +463,7 @@ public sealed class Publisher : IDisposable
             Task? wake = null;
             while (!token.IsCancellationRequested)
             {
-                linked.CancelAfter(TimeSpan.FromSeconds(12));
+                linked.CancelAfter(TimeSpan.FromSeconds(GroupWire.ConnectionTimeoutSeconds));
                 var reading = Frame.Read(stream, WireJson.Default.Request, linked.Token);
                 // One wake per outstanding read coalesces bursts. This loop remains
                 // the only writer, so notifications cannot interleave with a reply.
@@ -466,7 +475,7 @@ public sealed class Publisher : IDisposable
                 var request = await reading.ConfigureAwait(false);
                 if (!joined)
                 {
-                    linked.CancelAfter(TimeSpan.FromSeconds(60));
+                    linked.CancelAfter(TimeSpan.FromSeconds(GroupWire.ApprovalTimeoutSeconds));
                     if (!await Admit(socket, request.Device, identity, linked.Token).ConfigureAwait(false))
                     {
                         await Frame.Send(stream, new Reply(0, false, "", null, GroupWire.Declined), WireJson.Default.Reply, linked.Token);
@@ -475,7 +484,7 @@ public sealed class Publisher : IDisposable
 
                     // The first frame identifies the device. Never apply edits from it.
                     request = new(null, 0, Live: request.Live);
-                    linked.CancelAfter(TimeSpan.FromSeconds(12));
+                    linked.CancelAfter(TimeSpan.FromSeconds(GroupWire.ConnectionTimeoutSeconds));
                 }
 
                 Reply reply;
@@ -537,6 +546,8 @@ public sealed class Publisher : IDisposable
 
 public sealed class Peer(string? profile = null, string? deviceName = null) : IDisposable
 {
+    private const int ReplyTimeoutSeconds = 8;
+
     private readonly TcpClient socket = new() { NoDelay = true };
     private X509Certificate2? identity;
 
@@ -584,7 +595,7 @@ public sealed class Peer(string? profile = null, string? deviceName = null) : ID
         Action? awaitingApproval = null)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        timeout.CancelAfter(TimeSpan.FromSeconds(12));
+        timeout.CancelAfter(TimeSpan.FromSeconds(GroupWire.ConnectionTimeoutSeconds));
         try
         {
             await socket.ConnectAsync(host, port, timeout.Token);
@@ -631,7 +642,7 @@ public sealed class Peer(string? profile = null, string? deviceName = null) : ID
             PublisherId = JoinIdentity.Id(server);
         }
 
-        timeout.CancelAfter(TimeSpan.FromSeconds(70));
+        timeout.CancelAfter(TimeSpan.FromSeconds(GroupWire.ApprovalTimeoutSeconds + GroupWire.ApprovalGraceSeconds));
         await Frame.Send(channel, new Request(deviceName ?? Environment.MachineName, 0, Live: Changed != null), WireJson.Default.Request, timeout.Token);
         awaitingApproval?.Invoke();
         Reply result;
@@ -690,7 +701,7 @@ public sealed class Peer(string? profile = null, string? deviceName = null) : ID
             LocalCatalog.Validate(request.Sync.Changes);
         }
 
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(ReplyTimeoutSeconds));
         var stream = channel ?? throw new InvalidOperationException(Messages.JoinFirst);
         await Frame.Send(stream, request with
         {
@@ -723,7 +734,7 @@ public sealed class Peer(string? profile = null, string? deviceName = null) : ID
 internal static class Pairing
 {
     public static string Pin(X509Certificate certificate) =>
-        certificate.GetCertHashString(HashAlgorithmName.SHA256)[..16];
+        certificate.GetCertHashString(HashAlgorithmName.SHA256)[..Room.PinHexLength];
 
     public static X509Certificate2 CreateCertificate()
     {
@@ -750,6 +761,8 @@ internal static class Pairing
 
 internal static class Frame
 {
+    private const int MaxCombinedPayloadBytes = 4_096;
+
     private const int Limit = 8 * 1024 * 1024;
 
     public static async Task Send<T>(Stream stream, T data, JsonTypeInfo<T> type, CancellationToken token)
@@ -761,7 +774,7 @@ internal static class Frame
         }
 
         // A small selection or cue should travel in one TLS record.
-        bool combine = buffer.Length <= 4096;
+        bool combine = buffer.Length <= MaxCombinedPayloadBytes;
         var packet = new byte[combine ? 4 + buffer.Length : 4];
         BinaryPrimitives.WriteInt32BigEndian(packet, buffer.Length);
         if (combine)

@@ -384,7 +384,7 @@ public sealed partial class Stage
             Text(UiStrings.Key + " " + key, 14, bold: true), TuningButton("♯", UiStrings.RaiseKeyForPlaylist, UiStrings.PageUp, () => ChangeKey(1), CanEdit),
             new Border { Background = Brush.Parse("#D9E2EB"), Width = 1, Height = 24, Margin = new(3, 0) },
             TuningButton("minus", UiStrings.LowerMyCapo, "Ctrl+" + UiStrings.PageDown, () => ChangeCapo(-1), tune.Capo > 0),
-            Text(UiStrings.Capo + " " + tune.Capo, 14, bold: true), TuningButton("plus", UiStrings.RaiseMyCapo, "Ctrl+" + UiStrings.PageUp, () => ChangeCapo(1), tune.Capo < 11));
+            Text(UiStrings.Capo + " " + tune.Capo, 14, bold: true), TuningButton("plus", UiStrings.RaiseMyCapo, "Ctrl+" + UiStrings.PageUp, () => ChangeCapo(1), tune.Capo < Tuning.MaxCapo));
         var paging = Row(compact ? Icon("caret-left", UiStrings.PreviousSong, () => Step(-1), list.Index > 0)
                 : Btn(UiStrings.Previous, () => Step(-1), UiStrings.PreviousSong, light: true, enabled: list.Index > 0, icon: "caret-left"),
             Text(list.Held == null ? $"{list.Index + 1} / {list.Items.Length}" : UiStrings.OffList, 14, "#44556A", true),
@@ -404,11 +404,15 @@ public sealed partial class Stage
 
     private void BindSheetGestures(FittedChart page)
     {
+        const int dragThreshold = 12;
+        const int minSwipeDistance = 48;
+        const double minHorizontalRatio = 1.5;
+
         IPointer? pointer = null;
         Point start = default;
         int section = -1, lineStart = 0;
         bool dragged = false;
-        static bool IsDrag(Point offset) => offset.X * offset.X + offset.Y * offset.Y > 12 * 12;
+        static bool IsDrag(Point offset) => offset.X * offset.X + offset.Y * offset.Y > dragThreshold * dragThreshold;
 
         // Take the press before the nested lyric/chord controls handle it.
         page.AddHandler(PointerPressedEvent, (_, e) =>
@@ -443,7 +447,7 @@ public sealed partial class Stage
 
             var delta = e.GetPosition(page) - start;
             dragged |= IsDrag(delta);
-            bool swipe = Math.Abs(delta.X) >= 48 && Math.Abs(delta.X) > Math.Abs(delta.Y) * 1.5;
+            bool swipe = Math.Abs(delta.X) >= minSwipeDistance && Math.Abs(delta.X) > Math.Abs(delta.Y) * minHorizontalRatio;
             if (e is not PointerReleasedEventArgs && !(swipe && e.Pointer.Type == PointerType.Touch))
             {
                 return;
@@ -496,7 +500,7 @@ public sealed partial class Stage
 
     private void ChangeCapo(int delta)
     {
-        if (list.Current is not { } entry || player.For(entry).Capo + delta is < 0 or > 11)
+        if (list.Current is not { } entry || player.For(entry).Capo + delta is < 0 or > Tuning.MaxCapo)
         {
             return;
         }

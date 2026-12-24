@@ -8,6 +8,9 @@ namespace Worship;
 // to a 1080-line display so the preview remains accurate across different DPI.
 internal sealed class ProjectionSlide : Panel
 {
+    private const int ReferenceHeight = 1_080;
+    private const int MaxLinesForColumnSearch = 1_024;
+
     private readonly TextBlock text = Label(64), credit = Label(24);
     private readonly Image image = new() { ZIndex = -3 };
     private readonly Border tint = new() { ZIndex = -2, Background = Brushes.Black };
@@ -171,7 +174,7 @@ internal sealed class ProjectionSlide : Panel
 
     private (Rect Area, Point Footer, double FooterZoom) Geometry(Size size)
     {
-        double unit = size.Height / 1080;
+        double unit = size.Height / ReferenceHeight;
         double left = size.Width * style.Left / 100, top = size.Height * style.Top / 100;
         double width = size.Width * (100 - style.Left - style.Right) / 100;
         double height = size.Height * (100 - style.Top - style.Bottom) / 100;
@@ -193,7 +196,7 @@ internal sealed class ProjectionSlide : Panel
     {
         var pad = PaddingSize;
         var zoom = Math.Min(area.Width / Math.Max(1, natural.Width + 2 * pad), area.Height / Math.Max(1, natural.Height + 2 * pad));
-        return style.AutoSize ? zoom : Math.Min(zoom, style.FontSize * size.Height / 1080 / text.FontSize);
+        return style.AutoSize ? zoom : Math.Min(zoom, style.FontSize * size.Height / ReferenceHeight / text.FontSize);
     }
 
     private (Chart Chart, int Count, ProjectionStyle Style, Size Size, Rect Area)? sizingKey;
@@ -246,7 +249,7 @@ internal sealed class ProjectionSlide : Panel
     private string FitLyrics(string lyrics, Size size)
     {
         var lines = lyrics.Split('\n');
-        if (lines.Length < 2 || lines.Length > 1024)
+        if (lines.Length < 2 || lines.Length > MaxLinesForColumnSearch)
         {
             return lyrics;
         }
@@ -263,7 +266,7 @@ internal sealed class ProjectionSlide : Panel
         var original = MeasureText(lyrics);
         double best = Scale(original, area, size);
         if (best <= 0 || (original.Width + 2 * PaddingSize) * best >= area.Width - .5 ||
-            (!style.AutoSize && best >= style.FontSize * size.Height / 1080 / text.FontSize))
+            (!style.AutoSize && best >= style.FontSize * size.Height / ReferenceHeight / text.FontSize))
         {
             return lyrics;
         }

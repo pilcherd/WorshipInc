@@ -58,7 +58,7 @@ public sealed partial class Stage
 
     private static Control Colour(string name, string value, Action<string> changed)
     {
-        var field = new TextBox { Text = value, MaxLength = 7, MinWidth = 94 };
+        var field = new TextBox { Text = value, MaxLength = ProjectionStyle.HexColorLength, MinWidth = 94 };
         AutomationProperties.SetName(field, name);
         var chip = new Border
         {
@@ -72,7 +72,7 @@ public sealed partial class Stage
         field.TextChanging += (_, _) =>
         {
             var code = "#" + (field.Text ?? "").TrimStart('#');
-            if (code.Length == 7 && code.Skip(1).All(char.IsAsciiHexDigit))
+            if (code.Length == ProjectionStyle.HexColorLength && code.Skip(1).All(char.IsAsciiHexDigit))
             {
                 chip.Background = Brush.Parse(code);
                 changed(code);

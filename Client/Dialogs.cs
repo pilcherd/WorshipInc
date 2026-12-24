@@ -547,7 +547,7 @@ public sealed partial class Stage
         var size = Text($"{font:0} pt");
         void Zoom(int delta)
         {
-            font = Math.Clamp(font + delta, 12, 32);
+            font = Math.Clamp(font + delta, Library.MinTextSize, Library.MaxTextSize);
             library.TextSize = (int)font;
             size.Text = $"{font:0} pt";
             Persist();

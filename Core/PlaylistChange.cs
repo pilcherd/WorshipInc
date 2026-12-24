@@ -24,7 +24,7 @@ public record PlaylistChange(PlaylistAction Kind, Guid RowId = default, Song? So
 
         if (Kind == PlaylistAction.Add)
         {
-            if (Song == null || Song.IsPrivate || Song.Id == Guid.Empty || string.IsNullOrWhiteSpace(Song.Source) || items.Length >= 1000)
+            if (Song == null || Song.IsPrivate || Song.Id == Guid.Empty || string.IsNullOrWhiteSpace(Song.Source) || items.Length >= Playlist.MaxItems)
             {
                 throw new InvalidDataException(GroupWire.CannotShareSong);
             }

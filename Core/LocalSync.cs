@@ -34,6 +34,9 @@ internal partial class SyncJson : JsonSerializerContext;
 
 internal sealed class LocalCatalog
 {
+    private const int MaxSongsPerPage = 64;
+    private const int MaxCharactersPerPage = 450_000;
+
     private readonly Dictionary<Guid, SongRevision> entries = [];
     private long latest;
     private readonly Dictionary<Guid, (long Sequence, NamedPlaylist List)> playlists = [];
@@ -91,7 +94,7 @@ internal sealed class LocalCatalog
         int chars = 0;
         foreach (var item in changes)
         {
-            if (page.Count == 64 || chars + item.Song.Source.Length > 450_000)
+            if (page.Count == MaxSongsPerPage || chars + item.Song.Source.Length > MaxCharactersPerPage)
             {
                 break;
             }
@@ -105,7 +108,7 @@ internal sealed class LocalCatalog
 
     internal static void Validate(SongRevision[] items)
     {
-        if (items == null || items.Length > 64 || items.Any(c => c?.Song == null || c.Song.Id == Guid.Empty ||
+        if (items == null || items.Length > MaxSongsPerPage || items.Any(c => c?.Song == null || c.Song.Id == Guid.Empty ||
             c.Song.IsPrivate || c.Revision < 0 || c.Song.Chart.Sections.Length == 0))
         {
             throw new InvalidDataException("Invalid local library update.");

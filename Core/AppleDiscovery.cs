@@ -7,6 +7,9 @@ namespace Worship;
 // The worker owns the service references and releases them only outside callbacks.
 internal sealed unsafe class AppleDiscovery : Discovery
 {
+    private const int PollTimeoutMilliseconds = 200;
+    private const int MaxServices = 64;
+
     private volatile bool stopped;
     private readonly List<nint> services = [];
     private readonly HashSet<nint> resolved = [];
@@ -43,7 +46,7 @@ internal sealed unsafe class AppleDiscovery : Discovery
                 int count;
                 fixed (Descriptor* first = fds)
                 {
-                    count = poll(first, (uint)fds.Length, 200);
+                    count = poll(first, (uint)fds.Length, PollTimeoutMilliseconds);
                 }
 
                 if (count <= 0)
@@ -141,7 +144,7 @@ internal sealed unsafe class AppleDiscovery : Discovery
             return;
         }
 
-        if (owner.services.Count >= 64)
+        if (owner.services.Count >= MaxServices)
         {
             return;
         }

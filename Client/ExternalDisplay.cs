@@ -50,7 +50,8 @@ public sealed partial class Stage
     }
 
     private static ComboBox LinePicker(int count, Action<int> changed) =>
-        Choice(UiStrings.LinesPerSlide, [UiStrings.WholeVerse, "1", "2", "3", "4", "5"], count, changed);
+        Choice(UiStrings.LinesPerSlide,
+            [UiStrings.WholeVerse, .. Enumerable.Range(1, DisplaySettings.MaxLinesPerSlide).Select(n => n.ToString())], count, changed);
 
     private void RegroupVerse(int count)
     {
@@ -165,7 +166,7 @@ public sealed partial class Stage
 
         void TextPage()
         {
-            var size = Adjust(UiStrings.LyricFontSize, style.FontSize, 1, 180, n => ChangeStyle(style with { FontSize = n }));
+            var size = Adjust(UiStrings.LyricFontSize, style.FontSize, ProjectionStyle.MinFontSize, ProjectionStyle.MaxFontSize, n => ChangeStyle(style with { FontSize = n }));
             size.IsEnabled = !style.AutoSize;
             var auto = Toggle(UiStrings.AutoFontSize, style.AutoSize, on =>
             {
@@ -176,19 +177,19 @@ public sealed partial class Stage
                 });
             });
             fields.Children.Add(auto);
-            fields.Children.Add(Pair(size, Adjust(UiStrings.CreditFontSize, style.CreditSize, 10, 64, n => ChangeStyle(style with { CreditSize = n }))));
+            fields.Children.Add(Pair(size, Adjust(UiStrings.CreditFontSize, style.CreditSize, ProjectionStyle.MinCreditSize, ProjectionStyle.MaxCreditSize, n => ChangeStyle(style with { CreditSize = n }))));
             fields.Children.Add(Explanation(UiStrings.AutomaticFontSizeHint));
             fields.Children.Add(Pair(
                 Labeled(UiStrings.Horizontal, Choice(UiStrings.HorizontalAlignment, [UiStrings.Left, UiStrings.Centre, UiStrings.Right], style.Horizontal, n => ChangeStyle(style with { Horizontal = n }))),
                 Labeled(UiStrings.Vertical, Choice(UiStrings.VerticalAlignment, [UiStrings.Top, UiStrings.Middle, UiStrings.Bottom], style.Vertical, n => ChangeStyle(style with { Vertical = n })))));
-            fields.Children.Add(Adjust(UiStrings.ExtraLineSpacing, style.LineSpacing, 0, 60, n => ChangeStyle(style with { LineSpacing = n }), "%"));
+            fields.Children.Add(Adjust(UiStrings.ExtraLineSpacing, style.LineSpacing, 0, ProjectionStyle.MaxLineSpacingPercent, n => ChangeStyle(style with { LineSpacing = n }), "%"));
             fields.Children.Add(Text(UiStrings.ScreenMargins, 16, bold: true));
             fields.Children.Add(Pair(
-                Adjust(UiStrings.Left, style.Left, 0, 35, n => ChangeStyle(style with { Left = n }), "%"),
-                Adjust(UiStrings.Right, style.Right, 0, 35, n => ChangeStyle(style with { Right = n }), "%")));
+                Adjust(UiStrings.Left, style.Left, 0, ProjectionStyle.MaxMarginPercent, n => ChangeStyle(style with { Left = n }), "%"),
+                Adjust(UiStrings.Right, style.Right, 0, ProjectionStyle.MaxMarginPercent, n => ChangeStyle(style with { Right = n }), "%")));
             fields.Children.Add(Pair(
-                Adjust(UiStrings.Top, style.Top, 0, 35, n => ChangeStyle(style with { Top = n }), "%"),
-                Adjust(UiStrings.Bottom, style.Bottom, 0, 35, n => ChangeStyle(style with { Bottom = n }), "%")));
+                Adjust(UiStrings.Top, style.Top, 0, ProjectionStyle.MaxMarginPercent, n => ChangeStyle(style with { Top = n }), "%"),
+                Adjust(UiStrings.Bottom, style.Bottom, 0, ProjectionStyle.MaxMarginPercent, n => ChangeStyle(style with { Bottom = n }), "%")));
         }
 
         void AppearancePage()
@@ -206,8 +207,8 @@ public sealed partial class Stage
                 Toggle(UiStrings.Shadow, style.Shadow, on => ChangeStyle(style with { Shadow = on }))));
             fields.Children.Add(Colour(UiStrings.OutlineAndShadowColour, style.EdgeColor, c => ChangeStyle(style with { EdgeColor = c })));
             fields.Children.Add(Pair(
-                Adjust(UiStrings.ShadowDepth, style.ShadowDepth, 0, 10, n => ChangeStyle(style with { ShadowDepth = n })),
-                Adjust(UiStrings.Direction, style.ShadowDirection, 0, 360, n => ChangeStyle(style with { ShadowDirection = n }), "°")));
+                Adjust(UiStrings.ShadowDepth, style.ShadowDepth, 0, ProjectionStyle.MaxShadowDepth, n => ChangeStyle(style with { ShadowDepth = n })),
+                Adjust(UiStrings.Direction, style.ShadowDirection, 0, ProjectionStyle.MaxShadowDegrees, n => ChangeStyle(style with { ShadowDirection = n }), "°")));
         }
 
         async Task ChoosePicture(bool logo)
@@ -263,7 +264,7 @@ public sealed partial class Stage
             if (style.Background != Backdrop.Solid)
             {
                 fields.Children.Add(Labeled(UiStrings.ImageFit, Choice(UiStrings.ImageFit, fits, (int)style.Fit, n => ChangeStyle(style with { Fit = (PictureFit)n }))));
-                fields.Children.Add(Adjust(UiStrings.DarkenImage, style.Darken, 0, 100, n => ChangeStyle(style with { Darken = n }), "%"));
+                fields.Children.Add(Adjust(UiStrings.DarkenImage, style.Darken, 0, ProjectionStyle.MaxDarkenPercent, n => ChangeStyle(style with { Darken = n }), "%"));
             }
 
             fields.Children.Add(Text(UiStrings.StandbyLogo, 16, bold: true));
@@ -314,7 +315,7 @@ public sealed partial class Stage
                 fields.Children.Add(Text(ProjectorStatus, 14, "#08786E", true));
             }
 
-            var number = new TextBox { Text = draft.Ccli, Watermark = UiStrings.LeaveBlankToHideCredits, MaxLength = 32 };
+            var number = new TextBox { Text = draft.Ccli, Watermark = UiStrings.LeaveBlankToHideCredits, MaxLength = DisplaySettings.MaxCcliLength };
             AutomationProperties.SetName(number, UiStrings.CCLILicenceNumber);
             number.TextChanging += (_, _) => { draft = draft with { Ccli = (number.Text ?? "").Trim().TrimStart('#').Trim() }; Refresh(); };
             fields.Children.Add(Labeled(UiStrings.CCLILicenceNumber, number));

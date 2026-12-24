@@ -49,6 +49,10 @@ internal record SharingPreferences(ApprovedDevice[] Devices, SavedPublisher[] Pu
 
 public sealed class ApprovedDevices
 {
+    private const int FingerprintHexLength = 64;
+
+    public const int MaxPublisherNameBytes = 34;
+
     private readonly string path;
     private readonly object gate = new();
     private ApprovedDevice[] entries = [];
@@ -111,8 +115,8 @@ public sealed class ApprovedDevices
         {
             var saved = JsonSerializer.Deserialize(File.ReadAllText(path), WireJson.Default.SharingPreferences);
             if (saved?.Devices == null || saved.Publishers == null ||
-                saved.Devices.Any(e => e is not { Fingerprint.Length: 64, Device.Length: > 0, Access.Length: > 0 }) ||
-                saved.Publishers.Any(e => e is not { Fingerprint.Length: 64, Name.Length: > 0 }))
+                saved.Devices.Any(e => e is not { Fingerprint.Length: FingerprintHexLength, Device.Length: > 0, Access.Length: > 0 }) ||
+                saved.Publishers.Any(e => e is not { Fingerprint.Length: FingerprintHexLength, Name.Length: > 0 }))
             {
                 throw new JsonException();
             }
@@ -140,7 +144,7 @@ public sealed class ApprovedDevices
 
     public void Remember(JoinRequest request)
     {
-        if (request.Fingerprint is not { Length: 64 } id)
+        if (request.Fingerprint is not { Length: FingerprintHexLength } id)
         {
             return;
         }
@@ -209,7 +213,7 @@ public sealed class ApprovedDevices
             throw new ArgumentException(Messages.InvalidDeviceName);
         }
 
-        if (System.Text.Encoding.UTF8.GetByteCount(name) > 34)
+        if (System.Text.Encoding.UTF8.GetByteCount(name) > MaxPublisherNameBytes)
         {
             throw new ArgumentException(Messages.ShorterDeviceName);
         }

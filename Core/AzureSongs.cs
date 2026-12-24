@@ -10,6 +10,8 @@ namespace Worship;
 // This is a bearer credential. Never put it in the catalogue, playlist, diagnostics or discovery.
 public sealed class LibraryAccess
 {
+    public const int MaxUrlLength = 8_192;
+
     internal string Secret
     {
         get;
@@ -37,7 +39,7 @@ public sealed class LibraryAccess
     public LibraryAccess(string input, bool editor)
     {
         var invalid = Messages.InvalidSas;
-        if (input.Length > 8192 || !Uri.TryCreate(input.Trim(), UriKind.Absolute, out var url)
+        if (input.Length > MaxUrlLength || !Uri.TryCreate(input.Trim(), UriKind.Absolute, out var url)
             || url.Scheme != Uri.UriSchemeHttps || !url.IsDefaultPort || url.UserInfo != "" || url.Fragment != ""
             || !Regex.IsMatch(url.Host, @"\A[a-z0-9]{3,24}\.blob\.core\.windows\.net\z")
             || !Regex.IsMatch(url.AbsolutePath, @"\A/[a-z0-9][a-z0-9-]{1,61}[a-z0-9]/?\z"))
@@ -100,6 +102,8 @@ public interface ICloudSongs
 
 public sealed class AzureSongs : ICloudSongs
 {
+    private const int NetworkTimeoutSeconds = 20;
+
     private readonly BlobContainerClient container;
     private readonly bool editor;
     private const string Prefix = "songs/";
@@ -118,7 +122,7 @@ public sealed class AzureSongs : ICloudSongs
         var options = new BlobClientOptions
         {
             Transport = new HttpClientTransport(testTransport == null ? Http : new HttpClient(testTransport)),
-            Retry = { MaxRetries = 1, NetworkTimeout = TimeSpan.FromSeconds(20) },
+            Retry = { MaxRetries = 1, NetworkTimeout = TimeSpan.FromSeconds(NetworkTimeoutSeconds) },
             Diagnostics = { IsLoggingEnabled = false, IsDistributedTracingEnabled = false }
         };
         container = new BlobContainerClient(new Uri(access.Container),
@@ -189,7 +193,7 @@ public sealed class AzureSongs : ICloudSongs
         var response = await blob.DownloadStreamingAsync(options, token);
         await using var data = response.Value.Content;
         using var reader = new StreamReader(data, new UTF8Encoding(false, true));
-        char[] buffer = new char[250001];
+        char[] buffer = new char[Chart.MaxSourceLength + 1];
         int length = await reader.ReadBlockAsync(buffer, token);
         if (length == buffer.Length)
         {

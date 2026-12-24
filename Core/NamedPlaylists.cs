@@ -8,13 +8,15 @@ public record PlaylistRef(Guid Id, Guid Change);
 public record NamedPlaylist(Guid Id, string Name, SavedItem[] Items, int Index, int Part,
     DateTimeOffset Modified, long Revision, Guid Change, bool Deleted = false, int? SequenceStep = null)
 {
+    public const int MaxNameLength = 100;
+
     [JsonIgnore] public PlaylistRef Reference => new(Id, Change);
 
     public void Validate()
     {
         if (Id == Guid.Empty || Change == Guid.Empty || Revision is < 1 or long.MaxValue ||
-            Name == null || Name.Length > 100 || Name.Any(char.IsControl) ||
-            Items == null || Items.Length > 1000 || Items.Any(i => i == null || i.Song == Guid.Empty || i.Shift is < -11 or > 11) ||
+            Name == null || Name.Length > MaxNameLength || Name.Any(char.IsControl) ||
+            Items == null || Items.Length > Playlist.MaxItems || Items.Any(i => i == null || i.Song == Guid.Empty || i.Shift is < -Tuning.MaxShift or > Tuning.MaxShift) ||
             (Deleted ? Items.Length != 0 || Name != "" : string.IsNullOrWhiteSpace(Name) || Items.Length == 0) ||
             Index < 0 || Index >= Math.Max(1, Items.Length) || Part < 0)
         {
@@ -154,12 +156,12 @@ public sealed class PlaylistStore
     public NamedPlaylist Save(string name, Playlist list, PlaylistRef? update = null, bool? isPrivate = null)
     {
         name = name.Trim();
-        if (name.Length is 0 or > 100 || name.Any(char.IsControl))
+        if (name.Length is 0 or > NamedPlaylist.MaxNameLength || name.Any(char.IsControl))
         {
             throw new InvalidOperationException(Messages.PlaylistNameLimit);
         }
 
-        if (list.Items.Length is 0 or > 1000)
+        if (list.Items.Length is 0 or > Playlist.MaxItems)
         {
             throw new InvalidOperationException(Messages.PlaylistLength);
         }

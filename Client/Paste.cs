@@ -49,7 +49,7 @@ public sealed partial class Stage
                 Height = 260,
                 TextWrapping = TextWrapping.Wrap,
                 Watermark = UiStrings.PasteLyricsChordsOrChordPro,
-                Text = text is { Length: <= 250_000 } ? text : null
+                Text = text is { Length: <= Chart.MaxSourceLength } ? text : null
             };
             Dialog(UiStrings.PasteSong, new StackPanel
             {

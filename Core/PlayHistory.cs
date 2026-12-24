@@ -7,6 +7,8 @@ public record SongPlays(int Count, DateOnly LastPlayed);
 // Stored separately from charts so recording a play never edits or syncs the song.
 public sealed class PlayHistory
 {
+    private const int PlayThresholdSeconds = 60;
+
     private readonly string file;
     private readonly TimeProvider clock;
     private readonly Dictionary<Guid, SongPlays> plays;
@@ -50,7 +52,7 @@ public sealed class PlayHistory
         long now = clock.GetTimestamp();
         bool changed = false;
         if (Warning == null && current is Guid id && !counted &&
-            clock.GetElapsedTime(start, now) > TimeSpan.FromSeconds(60))
+            clock.GetElapsedTime(start, now) > TimeSpan.FromSeconds(PlayThresholdSeconds))
         {
             plays[id] = new((For(id)?.Count ?? 0) + 1, DateOnly.FromDateTime(clock.GetLocalNow().Date));
             counted = dirty = changed = true;

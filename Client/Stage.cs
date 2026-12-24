@@ -11,6 +11,17 @@ namespace Worship;
 
 public sealed partial class Stage : UserControl, IDisposable
 {
+    private const int RefreshIntervalMilliseconds = 350;
+    private const int WideWindowWidth = 1_250;
+    private const int MediumWindowWidth = 990;
+    private const int WideSidebarWidth = 300;
+    private const int MediumSidebarWidth = 264;
+    private const int NarrowSidebarWidth = 224;
+    private const int MinSingleLineBrandWidth = 240;
+    private const int MinFullToolbarWidth = 290;
+    private const int MinEnglishPageWidth = 760;
+    private const int MinTranslatedPageWidth = 950;
+
     private readonly Library library;
     private readonly PlayHistory history;
     private readonly Musician player = new();
@@ -20,19 +31,21 @@ public sealed partial class Stage : UserControl, IDisposable
     private readonly Border surface = new();
     private readonly Border modal = new() { Background = Brush.Parse("#9D09172A"), IsVisible = false };
     private readonly TextBlock clock = Text("", 18, "#F5FAFF", true);
-    private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(RefreshIntervalMilliseconds) };
     private Playlist list;
     private PlaylistRef? named;
     private bool full, chords;
-    private double font = 20;
+    private double font = Library.DefaultTextSize;
     private WindowState previous;
-    private double width = 1250;
+    private double width = WideWindowWidth;
 
-    private int sidebar => full ? 0 : width >= 1250 ? 300 : width >= 990 ? 264 : 224;
+    private int sidebar => full ? 0 :
+        width >= WideWindowWidth ? WideSidebarWidth :
+        width >= MediumWindowWidth ? MediumSidebarWidth : NarrowSidebarWidth;
 
     private double pageWidth => width - sidebar - 22;
 
-    private bool compact => pageWidth < (Ui.Language == "en" ? 760 : 950);
+    private bool compact => pageWidth < (Ui.Language == "en" ? MinEnglishPageWidth : MinTranslatedPageWidth);
 
     internal bool SingleView
     {
@@ -476,14 +489,14 @@ public sealed partial class Stage : UserControl, IDisposable
 
     private Control Sidebar()
     {
-        var brand = Text(sidebar < 240 ? "Worship\nInc" : "Worship Inc", sidebar < 240 ? 15 : sidebar < 290 ? 17 : 21, "#FFFFFF", true);
+        var brand = Text(sidebar < MinSingleLineBrandWidth ? "Worship\nInc" : "Worship Inc", sidebar < MinSingleLineBrandWidth ? 15 : sidebar < MinFullToolbarWidth ? 17 : 21, "#FFFFFF", true);
         var settings = Icon("gear-six", UiStrings.Settings, Settings, night: true);
         var playlists = Icon("playlists", UiStrings.Playlists, PlaylistDialog, night: true);
         var paste = Icon("clipboard-plus", UiStrings.PasteSong, async () => await PasteSong(), night: true);
         HoverHint.SetTip(paste, UiStrings.AddANewSongFromTheClipboard);
         var shortcuts = Row(playlists, paste, settings);
         shortcuts.Spacing = 5;
-        if (sidebar < 290)
+        if (sidebar < MinFullToolbarWidth)
         {
             foreach (var button in shortcuts.Children.OfType<Button>())
             {

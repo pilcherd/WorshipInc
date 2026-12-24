@@ -45,6 +45,8 @@ public record Section(string Label, string[] Lines)
 
 public record Chart(string Title, string Artist, string Key, Section[] Sections)
 {
+    public const int MaxSourceLength = 250_000;
+
     public int[] Sequence { get; init; } = Enumerable.Range(0, Sections.Length).ToArray();
 
     public bool HasSequence => !Sequence.SequenceEqual(Enumerable.Range(0, Sections.Length));
@@ -59,7 +61,7 @@ public record Chart(string Title, string Artist, string Key, Section[] Sections)
 
     public static Chart Parse(string source)
     {
-        if (string.IsNullOrWhiteSpace(source) || source.Length > 250_000)
+        if (string.IsNullOrWhiteSpace(source) || source.Length > MaxSourceLength)
         {
             throw new InvalidDataException(Messages.SongLength);
         }

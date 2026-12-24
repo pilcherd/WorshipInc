@@ -7,11 +7,17 @@ namespace Worship;
 internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider clock,
     Func<Discovery> create, Func<LanAddress[]> addresses) : IDisposable
 {
+    private const int InitialRetrySeconds = 2;
+    private const int MaxRetrySeconds = 30;
+    private const int WakeGapSeconds = 8;
+    private const int NetworkCheckSeconds = 5;
+    private const int RegistrationTimeoutSeconds = 12;
+
     private Discovery? active;
     private LanAddress[] networks = [];
     private DateTimeOffset lastTick, checkNetwork, attempt, deadline;
     private bool disposed, registered, wakePending;
-    private int retrySeconds = 2;
+    private int retrySeconds = InitialRetrySeconds;
 
     public string? Status
     {
@@ -42,10 +48,10 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
         var elapsed = now - lastTick;
         lastTick = now;
         // Also cover suspended mobile apps and machines that miss the power event.
-        if (wakePending || elapsed > TimeSpan.FromSeconds(8) || elapsed < TimeSpan.Zero)
+        if (wakePending || elapsed > TimeSpan.FromSeconds(WakeGapSeconds) || elapsed < TimeSpan.Zero)
         {
             wakePending = false;
-            retrySeconds = 2;
+            retrySeconds = InitialRetrySeconds;
             Reset(now, UiStrings.Reconnecting);
             return;
         }
@@ -73,7 +79,7 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
             return;
         }
 
-        checkNetwork = now.AddSeconds(5);
+        checkNetwork = now.AddSeconds(NetworkCheckSeconds);
         if (!networks.ToHashSet().SetEquals(addresses()))
         {
             Reset(now, UiStrings.Reconnecting);
@@ -89,8 +95,8 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
         }
 
         var service = active = create();
-        deadline = now.AddSeconds(12);
-        checkNetwork = now.AddSeconds(5);
+        deadline = now.AddSeconds(RegistrationTimeoutSeconds);
+        checkNetwork = now.AddSeconds(NetworkCheckSeconds);
         service.Registered += () => Dispatcher.UIThread.Post(() =>
         {
             if (active != service)
@@ -99,7 +105,7 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
             }
 
             registered = true;
-            retrySeconds = 2;
+            retrySeconds = InitialRetrySeconds;
             Status = null;
             Changed?.Invoke();
         });
@@ -124,7 +130,7 @@ internal sealed class PlaylistAdvertisement(string name, int port, TimeProvider 
     private void Retry(DateTimeOffset now)
     {
         Reset(now, UiStrings.RetryingBonjour);
-        retrySeconds = Math.Min(30, retrySeconds * 2);
+        retrySeconds = Math.Min(MaxRetrySeconds, retrySeconds * 2);
     }
 
     private void Reset(DateTimeOffset now, string status)

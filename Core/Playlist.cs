@@ -14,6 +14,8 @@ public record Entry(Song Song, int Shift = 0)
 
 public record Playlist(Entry[] Items, int Index = 0, int Part = 0, int? SequenceStep = null)
 {
+    public const int MaxItems = 1_000;
+
     // Removing the live row must not interrupt a performance. While the leader
     // finishes this song, Index points at the next remaining row.
     public Entry? Held
@@ -111,7 +113,7 @@ public record Playlist(Entry[] Items, int Index = 0, int Part = 0, int? Sequence
             return this;
         }
 
-        int shift = (Current.Shift + delta) % 12;
+        int shift = (Current.Shift + delta) % Tuning.SemitonesPerOctave;
         return this with
         {
             Items = Items.Select(e => e.Song.Id == Current.Song.Id ? e with { Shift = shift } : e).ToArray(),
@@ -154,8 +156,8 @@ public record Playlist(Entry[] Items, int Index = 0, int Part = 0, int? Sequence
     public void Validate()
     {
         static bool Invalid(Entry e) => e?.Song == null || e.Song.Id == Guid.Empty || e.Song.IsPrivate ||
-            e.Shift is < -11 or > 11 || e.Song.Chart.Sections.Length == 0;
-        if (Items == null || Items.Length > 1000 || Items.Any(Invalid) || (Held != null && Invalid(Held)) || Clamp() != this)
+            e.Shift is < -Tuning.MaxShift or > Tuning.MaxShift || e.Song.Chart.Sections.Length == 0;
+        if (Items == null || Items.Length > MaxItems || Items.Any(Invalid) || (Held != null && Invalid(Held)) || Clamp() != this)
         {
             throw new InvalidDataException("Invalid shared playlist.");
         }
@@ -195,16 +197,20 @@ public class Musician
 
     public Tuning For(Entry entry) => new(entry.Shift, capos.GetValueOrDefault(entry.Song.Id));
 
-    public void Adjust(Entry entry, int delta) => capos[entry.Song.Id] = Math.Clamp(For(entry).Capo + delta, 0, 11);
+    public void Adjust(Entry entry, int delta) => capos[entry.Song.Id] = Math.Clamp(For(entry).Capo + delta, 0, Tuning.MaxCapo);
 }
 
 public record SavedItem(Guid Song, int Shift);
 
-public record SavedList(SavedItem[] Items, int Index, int Part, bool Chords, int TextSize = 20, PlaylistRef? Named = null,
+public record SavedList(SavedItem[] Items, int Index, int Part, bool Chords, int TextSize = Library.DefaultTextSize, PlaylistRef? Named = null,
     bool HideSequence = false, int? SequenceStep = null, bool KeepScreenAwake = false);
 
 public sealed class Library
 {
+    public const int MinTextSize = 12;
+    public const int MaxTextSize = 32;
+    public const int DefaultTextSize = 20;
+
     private readonly string folder;
     private readonly string state;
 
@@ -235,7 +241,7 @@ public sealed class Library
         get; set;
     }
 
-    public int TextSize { get; set; } = 20;
+    public int TextSize { get; set; } = DefaultTextSize;
 
     public string? Warning
     {
@@ -311,7 +317,7 @@ public sealed class Library
             KeepScreenAwake = saved.KeepScreenAwake;
             LastNamed = Playlists.Active(saved.Named) == null ? null : saved.Named;
             Chords = saved.Chords;
-            TextSize = saved.TextSize is >= 12 and <= 32 ? saved.TextSize : 20;
+            TextSize = saved.TextSize is >= MinTextSize and <= MaxTextSize ? saved.TextSize : DefaultTextSize;
         }
         catch (Exception ex) when (ex is JsonException or IOException or InvalidDataException)
         {
